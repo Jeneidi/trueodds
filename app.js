@@ -5,8 +5,8 @@ const $ = (id) => (hasDOM ? document.getElementById(id) : null);
 const svgNS = "http://www.w3.org/2000/svg";
 const SERIES = [
   { key: "raw", label: "Raw", color: "var(--ink)" },
-  { key: "temperature", label: "Temperature", color: "var(--primary)" },
-  { key: "isotonic", label: "Isotonic", color: "var(--secondary)" },
+  { key: "temperature", label: "Temperature", color: "var(--temp)" },
+  { key: "isotonic", label: "Isotonic", color: "var(--iso)" },
 ];
 
 let data;
@@ -264,8 +264,8 @@ function renderChart(metricSets) {
   const plotBottom = top + plotSize;
   const histogramTop = 430;
   const histogramHeight = 72;
-  const axisColor = "var(--hairline)";
-  const mutedColor = "var(--muted)";
+  const axisColor = "var(--grid)";
+  const mutedColor = "var(--ink)";
 
   for (let tick = 0; tick <= 5; tick += 1) {
     const value = tick / 5;
@@ -285,13 +285,13 @@ function renderChart(metricSets) {
       y1: plotBottom,
       x2: plotRight,
       y2: top,
-      stroke: "var(--reference)",
+      stroke: "var(--ink)",
       "stroke-dasharray": "5 5",
       "stroke-width": 1.5,
     }),
     svgElement("text", { x: (left + plotRight) / 2, y: 416, "text-anchor": "middle", fill: mutedColor, class: "svg-label" }, "Mean predicted probability"),
     svgElement("text", { x: 150, y: (top + plotBottom) / 2, transform: `rotate(-90 150 ${(top + plotBottom) / 2})`, "text-anchor": "middle", fill: mutedColor, class: "svg-label" }, "Observed positive rate"),
-    svgElement("text", { x: left, y: histogramTop - 10, fill: mutedColor, class: "svg-label" }, "Cases per bin")
+    svgElement("text", { x: left, y: 416, fill: mutedColor, class: "svg-label" }, "Cases per bin")
   );
 
   const maxCount = Math.max(
@@ -312,7 +312,7 @@ function renderChart(metricSets) {
       points,
       fill: "none",
       stroke: series.color,
-      "stroke-width": 2.25,
+      "stroke-width": 2.75,
       "stroke-linejoin": "round",
       "stroke-linecap": "round",
     }));
@@ -323,7 +323,7 @@ function renderChart(metricSets) {
           cx: left + bin.meanP * plotSize,
           cy: plotBottom - bin.observed * plotSize,
           r: 3.5,
-          fill: "var(--card)",
+          fill: "var(--page)",
           stroke: series.color,
           "stroke-width": 2,
         }));
@@ -335,7 +335,6 @@ function renderChart(metricSets) {
         width: barWidth,
         height,
         fill: series.color,
-        opacity: 0.78,
       }));
     });
   });

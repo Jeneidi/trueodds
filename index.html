@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="en" data-palette="silver">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TrueOdds | Probability Calibration Lab</title>
   <meta name="description" content="Inspect and recalibrate held-out probabilities from four classifiers with reliability diagrams, proper scores, and cost-sensitive decisions.">
-  <meta name="theme-color" content="#111923">
-  <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111923'/%3E%3Cg transform='translate(4 4) scale(.667)' fill='none' stroke='%23d0d7e2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 14 4-4'/%3E%3Cpath d='M3.34 19a10 10 0 1 1 17.32 0'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#8CC9FF">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%238CC9FF'/%3E%3Cg transform='translate(3 3) scale(.75)' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 14 4-4'/%3E%3Cpath d='M3.34 19a10 10 0 1 1 17.32 0'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="kit.css">
   <link rel="stylesheet" href="site.css">
 </head>
@@ -50,10 +51,7 @@
 
   <main id="main" tabindex="-1">
     <section class="hero wrap" id="top" aria-labelledby="title">
-      <div class="hero-bg" aria-hidden="true">
-        <video class="hero-bg-full" src="media/hero-full.mp4" poster="media/hero-full.jpg" muted loop playsinline preload="auto"></video>
-      </div>
-      <p class="eyebrow">A probability calibration lab</p>
+      <div class="hero-text">
       <h1 id="title" class="display">
         <span class="line"><span>Make every</span></span>
         <span class="line"><span>probability count.</span></span>
@@ -63,12 +61,263 @@
         <a class="btn btn-primary" href="#lab">Run the analysis</a>
         <a class="btn btn-ghost" href="#method">See the method</a>
       </div>
+      </div>
+<svg class="hero-scene scene" viewBox="0 -56 800 696" aria-hidden="true">
+<path class="mid" d="M32 224l-5 20M62 227l-5 20M89 228l-5 20M120 227l-5 20M152 224l-5 20M185 231l-5 20M214 225l-5 20M249 232l-5 20M280 227l-5 20M314 223l-5 20M344 226l-5 20M369 224l-5 20M401 231l-5 20M431 229l-5 20M466 227l-5 20M496 224l-5 20M523 225l-5 20M559 227l-5 20M588 229l-5 20M620 226l-5 20M653 230l-5 20M680 229l-5 20M713 232l-5 20M746 226l-5 20M779 224l-5 20M805 231l-5 20M42 257l-5 20M79 256l-5 20M111 253l-5 20M141 256l-5 20M171 255l-5 20M204 259l-5 20M232 257l-5 20M259 257l-5 20M295 260l-5 20M328 253l-5 20M355 257l-5 20M383 255l-5 20M415 251l-5 20M445 258l-5 20M477 252l-5 20M510 259l-5 20M539 254l-5 20M573 259l-5 20M607 259l-5 20M633 254l-5 20M665 259l-5 20M701 252l-5 20M725 252l-5 20M757 255l-5 20M791 253l-5 20M817 254l-5 20M35 284l-5 20M62 283l-5 20M94 278l-5 20M127 285l-5 20M158 285l-5 20M185 281l-5 20M214 283l-5 20M244 278l-5 20M277 279l-5 20M309 278l-5 20M337 279l-5 20M369 281l-5 20M399 286l-5 20M435 278l-5 20M463 280l-5 20M495 278l-5 20M530 287l-5 20M558 282l-5 20M586 278l-5 20M619 280l-5 20M654 279l-5 20M678 287l-5 20M713 278l-5 20M744 277l-5 20M775 287l-5 20M809 284l-5 20M43 312l-5 20M77 312l-5 20M262 304l-5 20M290 307l-5 20M323 311l-5 20M360 308l-5 20M390 314l-5 20M34 339l-5 20M59 339l-5 20M247 340l-5 20M282 333l-5 20M308 334l-5 20M339 337l-5 20M370 335l-5 20M353 362l-5 20M384 360l-5 20M343 389l-5 20M369 394l-5 20M353 419l-5 20M385 414l-5 20M338 444l-5 20M372 447l-5 20M357 469l-5 20M387 471l-5 20M339 493l-5 20M369 501l-5 20M357 529l-5 20M389 524l-5 20M342 554l-5 20M369 548l-5 20M403 553l-5 20M433 549l-5 20M649 547l-5 20M682 554l-5 20M712 550l-5 20M745 556l-5 20M773 547l-5 20M805 551l-5 20M354 584l-5 20M384 575l-5 20M414 578l-5 20M452 583l-5 20M634 577l-5 20M663 574l-5 20M695 578l-5 20M732 575l-5 20M763 576l-5 20M789 582l-5 20M824 578l-5 20M339 608l-5 20M371 604l-5 20M399 609l-5 20M437 607l-5 20M653 608l-5 20M685 609l-5 20M714 604l-5 20M743 605l-5 20M777 602l-5 20M804 609l-5 20"/>
+<path class="solid" d="M96 212a60 60 0 0 1 8 -119a92 92 0 0 1 146 -58a118 118 0 0 1 212 -16a96 96 0 0 1 160 26a86 86 0 0 1 178 22v145z"/>
+<text class="rev" x="400" y="184" font-size="172">70%</text>
+<g transform="translate(168 545) scale(0.8) rotate(-3)">
+<path class="thick" d="M0 -276V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -343v18"/>
+<path class="solid" d="M0 -328A88 66 0 0 0 -88 -262Q-80 -277 -71 -262A71 66 0 0 1 0 -328z"/>
+<path class="paper" d="M0 -328A71 66 0 0 0 -71 -262Q-49 -277 -27 -262A27 66 0 0 1 0 -328z"/>
+<path class="solid" d="M0 -328A27 66 0 0 0 -27 -262Q0 -277 27 -262A27 66 0 0 0 0 -328z"/>
+<path class="paper" d="M0 -328A27 66 0 0 1 27 -262Q49 -277 71 -262A71 66 0 0 0 0 -328z"/>
+<path class="solid" d="M0 -328A71 66 0 0 1 71 -262Q80 -277 88 -262A88 66 0 0 0 0 -328z"/>
+</g>
+<g transform="translate(318 545) scale(0.8) rotate(3)">
+<path class="thick" d="M0 -317V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -308h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#8CC9FF" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(462 545) scale(0.8) rotate(3)">
+<path class="thick" d="M0 -276V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -343v18"/>
+<path class="solid" d="M0 -328A88 66 0 0 0 -88 -262Q-80 -277 -71 -262A71 66 0 0 1 0 -328z"/>
+<path class="paper" d="M0 -328A71 66 0 0 0 -71 -262Q-49 -277 -27 -262A27 66 0 0 1 0 -328z"/>
+<path class="solid" d="M0 -328A27 66 0 0 0 -27 -262Q0 -277 27 -262A27 66 0 0 0 0 -328z"/>
+<path class="paper" d="M0 -328A27 66 0 0 1 27 -262Q49 -277 71 -262A71 66 0 0 0 0 -328z"/>
+<path class="solid" d="M0 -328A71 66 0 0 1 71 -262Q80 -277 88 -262A88 66 0 0 0 0 -328z"/>
+</g>
+<g transform="translate(612 545) scale(0.8) rotate(-2)">
+<path class="thick" d="M0 -276V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -343v18"/>
+<path class="solid" d="M0 -328A88 66 0 0 0 -88 -262Q-80 -277 -71 -262A71 66 0 0 1 0 -328z"/>
+<path class="paper" d="M0 -328A71 66 0 0 0 -71 -262Q-49 -277 -27 -262A27 66 0 0 1 0 -328z"/>
+<path class="solid" d="M0 -328A27 66 0 0 0 -27 -262Q0 -277 27 -262A27 66 0 0 0 0 -328z"/>
+<path class="paper" d="M0 -328A27 66 0 0 1 27 -262Q49 -277 71 -262A71 66 0 0 0 0 -328z"/>
+<path class="solid" d="M0 -328A71 66 0 0 1 71 -262Q80 -277 88 -262A88 66 0 0 0 0 -328z"/>
+</g>
+<g transform="translate(758 545) scale(0.8) rotate(2)">
+<path class="thick" d="M0 -276V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -343v18"/>
+<path class="solid" d="M0 -328A88 66 0 0 0 -88 -262Q-80 -277 -71 -262A71 66 0 0 1 0 -328z"/>
+<path class="paper" d="M0 -328A71 66 0 0 0 -71 -262Q-49 -277 -27 -262A27 66 0 0 1 0 -328z"/>
+<path class="solid" d="M0 -328A27 66 0 0 0 -27 -262Q0 -277 27 -262A27 66 0 0 0 0 -328z"/>
+<path class="paper" d="M0 -328A27 66 0 0 1 27 -262Q49 -277 71 -262A71 66 0 0 0 0 -328z"/>
+<path class="solid" d="M0 -328A71 66 0 0 1 71 -262Q80 -277 88 -262A88 66 0 0 0 0 -328z"/>
+</g>
+<g transform="translate(92 626) scale(0.92) rotate(2)">
+<path class="thick" d="M0 -276V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -343v18"/>
+<path class="solid" d="M0 -328A88 66 0 0 0 -88 -262Q-80 -277 -71 -262A71 66 0 0 1 0 -328z"/>
+<path class="paper" d="M0 -328A71 66 0 0 0 -71 -262Q-49 -277 -27 -262A27 66 0 0 1 0 -328z"/>
+<path class="solid" d="M0 -328A27 66 0 0 0 -27 -262Q0 -277 27 -262A27 66 0 0 0 0 -328z"/>
+<path class="paper" d="M0 -328A27 66 0 0 1 27 -262Q49 -277 71 -262A71 66 0 0 0 0 -328z"/>
+<path class="solid" d="M0 -328A71 66 0 0 1 71 -262Q80 -277 88 -262A88 66 0 0 0 0 -328z"/>
+</g>
+<g transform="translate(248 626) scale(0.92) rotate(-2)">
+<path class="thick" d="M0 -276V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -343v18"/>
+<path class="solid" d="M0 -328A88 66 0 0 0 -88 -262Q-80 -277 -71 -262A71 66 0 0 1 0 -328z"/>
+<path class="paper" d="M0 -328A71 66 0 0 0 -71 -262Q-49 -277 -27 -262A27 66 0 0 1 0 -328z"/>
+<path class="solid" d="M0 -328A27 66 0 0 0 -27 -262Q0 -277 27 -262A27 66 0 0 0 0 -328z"/>
+<path class="paper" d="M0 -328A27 66 0 0 1 27 -262Q49 -277 71 -262A71 66 0 0 0 0 -328z"/>
+<path class="solid" d="M0 -328A71 66 0 0 1 71 -262Q80 -277 88 -262A88 66 0 0 0 0 -328z"/>
+</g>
+<g transform="translate(392 626) scale(0.92) rotate(-5)">
+<path class="thick" d="M0 -317V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -308h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#8CC9FF" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(538 626) scale(0.92) rotate(2)">
+<path class="thick" d="M0 -276V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -343v18"/>
+<path class="solid" d="M0 -328A88 66 0 0 0 -88 -262Q-80 -277 -71 -262A71 66 0 0 1 0 -328z"/>
+<path class="paper" d="M0 -328A71 66 0 0 0 -71 -262Q-49 -277 -27 -262A27 66 0 0 1 0 -328z"/>
+<path class="solid" d="M0 -328A27 66 0 0 0 -27 -262Q0 -277 27 -262A27 66 0 0 0 0 -328z"/>
+<path class="paper" d="M0 -328A27 66 0 0 1 27 -262Q49 -277 71 -262A71 66 0 0 0 0 -328z"/>
+<path class="solid" d="M0 -328A71 66 0 0 1 71 -262Q80 -277 88 -262A88 66 0 0 0 0 -328z"/>
+</g>
+<g transform="translate(688 626) scale(0.92) rotate(5)">
+<path class="thick" d="M0 -317V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -308h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#8CC9FF" d="M-13 -132L14 -139"/>
+</g>
+<path class="mid" d="M142 552h64M292 552h64M436 552h64M586 552h64M732 552h64M62 634h76M218 634h76M362 634h76M508 634h76M658 634h76"/>
+</svg>
+
+    </section>
+
+    <section class="section wrap" aria-labelledby="meaning-title">
+      <div class="split">
+        <div>
+          <h2 id="meaning-title" class="h2">If it says 75%, it should happen 75% of the time.</h2>
+          <p class="prose">A model can miss that. It can sort the cases well and still hand out percentages that are too sure or too timid. TrueOdds checks the percentages against what happened, then corrects them.</p>
+          <p class="prose">These rows come from the worst of the four models here, naive Bayes, on test cases where it said between 70% and 80%. Each umbrella is one case in ten.</p>
+        </div>
+        <div class="said">
+          <figure><figcaption><b>Said 75%. Happened 39%.</b> The model as it came, 335 cases.</figcaption>
+<svg class="scene tens" viewBox="0 0 880 178" role="img" aria-label="Four of ten umbrellas open">
+<g transform="translate(42 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(130 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(218 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(306 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(390 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(478 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(566 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(654 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(742 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(830 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<path class="mid" d="M0 176H880"/>
+</svg>
+          </figure>
+          <figure><figcaption><b>Said 75%. Happened 74%.</b> After isotonic regression, 536 cases.</figcaption>
+<svg class="scene tens" viewBox="0 0 880 178" role="img" aria-label="Seven of ten umbrellas open">
+<g transform="translate(42 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(130 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(218 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(306 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(394 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(482 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(570 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
+<path class="thick" d="M0 -284v18"/>
+<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
+<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
+<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
+<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
+<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
+</g>
+<g transform="translate(654 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(742 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<g transform="translate(830 170) scale(0.62) rotate(0)">
+<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
+<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
+<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
+</g>
+<path class="mid" d="M0 176H880"/>
+</svg>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section class="section band lab-band" id="lab" aria-labelledby="lab-title">
       <div class="wrap">
-        <div class="section-heading lab-heading">
-          <p class="eyebrow">01 / Live analysis</p>
+        <div class="lab-heading">
           <h2 id="lab-title" class="h2">Calibration Lab</h2>
           <p class="lead">All values below are computed locally from committed classifier outputs. No key, server, or library is used.</p>
         </div>
@@ -76,7 +325,7 @@
         <div class="analysis-shell">
           <div class="analysis-controls" aria-label="Analysis controls">
             <div class="control-field">
-              <label for="model-select">Classifier</label>
+              <label class="label" for="model-select">Classifier</label>
               <select id="model-select" class="control" name="model" autocomplete="off">
                 <option value="logistic">Logistic regression</option>
                 <option value="forest">Random forest</option>
@@ -86,7 +335,7 @@
             </div>
 
             <fieldset class="control-field">
-              <legend>Reliability bins</legend>
+              <legend class="label">Reliability bins</legend>
               <div class="segmented">
                 <label><input type="radio" name="binning" value="width" checked><span>Equal width</span></label>
                 <label><input type="radio" name="binning" value="quantile"><span>Equal frequency</span></label>
@@ -94,8 +343,8 @@
             </fieldset>
 
             <div class="control-field">
-              <label for="bin-count">Bin count <output id="bin-count-value" for="bin-count">10</output></label>
-              <input id="bin-count" class="control" name="bin-count" type="range" min="5" max="20" value="10" autocomplete="off">
+              <label class="label" for="bin-count">Bin count <output id="bin-count-value" for="bin-count">10</output></label>
+              <input id="bin-count" name="bin-count" type="range" min="5" max="20" value="10" autocomplete="off">
             </div>
           </div>
 
@@ -109,11 +358,10 @@
           </div>
 
           <article class="analysis-block" aria-labelledby="reliability-title">
-            <div class="analysis-head">
-              <div>
-                <p class="figure-number">Figure 1</p>
-                <h3 id="reliability-title" class="h3">Reliability Diagram and Bin Counts</h3>
-              </div>
+            <div class="chart-split">
+            <div>
+              <h3 id="reliability-title" class="h3">Reliability Diagram and Bin Counts</h3>
+            <p class="annotation">Points compare mean predicted probability with the observed positive rate. The bars report the sample count behind each point. ECE and MCE change with the selected binning rule.</p>
               <ul class="legend" aria-label="Chart legend">
                 <li><span class="swatch raw"></span>Raw</li>
                 <li><span class="swatch temperature"></span>Temperature</li>
@@ -121,14 +369,13 @@
                 <li><span class="swatch reference"></span>Perfect calibration</li>
               </ul>
             </div>
-            <p class="annotation">Points compare mean predicted probability with the observed positive rate. The bars report the sample count behind each point. ECE and MCE change with the selected binning rule.</p>
-            <svg id="reliability-chart" class="chart" viewBox="0 0 760 540" role="img" aria-labelledby="chart-title chart-description"></svg>
-
+            <svg id="reliability-chart" class="chart" viewBox="136 14 434 500" role="img" aria-labelledby="chart-title chart-description"></svg>
+            </div>
             <details>
               <summary>Reliability Data Table</summary>
               <div class="table-scroll">
                 <table class="data-table" id="reliability-table">
-                  <caption>Values plotted in Figure 1</caption>
+                  <caption>Values plotted in the reliability diagram</caption>
                   <thead><tr><th scope="col">Method</th><th scope="col">Bin</th><th scope="col">Mean probability</th><th scope="col">Observed rate</th><th scope="col">Count</th></tr></thead>
                   <tbody></tbody>
                 </table>
@@ -137,12 +384,7 @@
           </article>
 
           <article class="analysis-block" aria-labelledby="metrics-title">
-            <div class="analysis-head">
-              <div>
-                <p class="figure-number">Table 1</p>
-                <h3 id="metrics-title" class="h3">Held-Out Probability Metrics</h3>
-              </div>
-            </div>
+            <h3 id="metrics-title" class="h3">Held-Out Probability Metrics</h3>
             <p class="annotation">Deltas are against raw predictions. Lower is better except for resolution and AUC. The Murphy rows group identical issued probabilities, independent of the display bins, so REL - RES + UNC reconstructs the Brier score exactly.</p>
             <div class="table-scroll">
               <table class="data-table metrics-table" id="metrics-table">
@@ -154,21 +396,16 @@
           </article>
 
           <article class="analysis-block" aria-labelledby="decision-title">
-            <div class="analysis-head">
-              <div>
-                <p class="figure-number">Decision study</p>
-                <h3 id="decision-title" class="h3">Cost-Sensitive Threshold</h3>
-              </div>
-            </div>
+            <h3 id="decision-title" class="h3">Cost-Sensitive Threshold</h3>
             <p class="annotation">Predict positive when the probability exceeds C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>). Expected cost uses the displayed probabilities. Observed cost uses the held-out labels.</p>
 
             <div class="cost-controls">
               <div class="control-field">
-                <label for="false-positive-cost">False positive cost</label>
+                <label class="label" for="false-positive-cost">False positive cost</label>
                 <input id="false-positive-cost" class="control" name="false-positive-cost" type="number" min="0.1" step="0.1" value="1" inputmode="decimal" autocomplete="off">
               </div>
               <div class="control-field">
-                <label for="false-negative-cost">False negative cost</label>
+                <label class="label" for="false-negative-cost">False negative cost</label>
                 <input id="false-negative-cost" class="control" name="false-negative-cost" type="number" min="0.1" step="0.1" value="1" inputmode="decimal" autocomplete="off">
               </div>
               <div class="threshold-readout">
@@ -189,10 +426,22 @@
       </div>
     </section>
 
+    <section class="section band" aria-labelledby="result-title">
+      <div class="wrap">
+        <h2 id="result-title" class="h2">Honest percentages, same ranking.</h2>
+        <p class="lead">Naive Bayes on the test cases, before and after the fix. Temperature scaling leaves the ranking score exactly the same. Isotonic regression barely moves it.</p>
+        <div class="stats">
+          <div class="stat"><b>0.137</b><span>average gap between said and happened, before</span></div>
+          <div class="stat"><b>0.012</b><span>the same gap after isotonic regression</span></div>
+          <div class="stat"><b>0.888</b><span>ranking score (AUC), before and after either fix</span></div>
+          <div class="stat"><b>9,769</b><span>test cases no model or fix had seen</span></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="method" aria-labelledby="method-title">
       <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">02 / Method</p>
+        <div class="method-heading">
           <h2 id="method-title" class="h2">What the browser computes</h2>
           <p class="lead">The page separates probability quality from ranking quality, and exposes the choices that change its estimates.</p>
         </div>
@@ -208,12 +457,9 @@
     </section>
 
     <section class="section band" id="data" aria-labelledby="data-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">03 / Data</p>
-          <h2 id="data-title" class="h2">UCI Adult Income</h2>
-        </div>
-        <div class="data-copy">
+      <div class="wrap split">
+        <h2 id="data-title" class="h2">UCI Adult Income</h2>
+        <div class="prose data-copy">
           <p>Adult is a public binary-classification dataset derived from 1994 US Census records. The target is whether annual income exceeds $50K. The committed artifact contains only labels and four-decimal probabilities for the calibration and test splits. Raw demographic features are not shipped to the browser.</p>
           <p>Four fixed-seed models provide deliberately different probability shapes: logistic regression, random forest, gradient boosting, and Gaussian naive Bayes. The source dataset is licensed CC BY 4.0. See the README for exact reproduction commands and citations.</p>
           <p><a href="https://archive.ics.uci.edu/dataset/2/adult">Open the UCI dataset record</a></p>
@@ -222,11 +468,8 @@
     </section>
 
     <section class="section" id="limitations" aria-labelledby="limitations-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">04 / Limits</p>
-          <h2 id="limitations-title" class="h2">What these results do not prove</h2>
-        </div>
+      <div class="wrap split">
+        <h2 id="limitations-title" class="h2">What these results do not prove</h2>
         <ul class="limitations-list">
           <li>ECE and MCE are bin-dependent estimates. A different scheme or count can change model comparisons.</li>
           <li>Small bins have high variance. The histogram and table expose counts but do not provide confidence intervals.</li>

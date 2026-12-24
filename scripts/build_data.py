@@ -38,14 +38,18 @@ def load_adult() -> tuple[np.ndarray, np.ndarray]:
     labels: list[int] = []
     for filename in ("adult.data", "adult.test"):
         text = archive.read(filename).decode("utf-8")
-        for row in csv.reader(io.StringIO(text), skipinitialspace=True):
-            if len(row) != 15 or row[0].startswith("|"):
+        for line, row in enumerate(csv.reader(io.StringIO(text), skipinitialspace=True), 1):
+            if not row or row[0].startswith("|"):
                 continue
+            if len(row) != 15 or row[14].rstrip(".") not in ("<=50K", ">50K"):
+                raise ValueError(f"Invalid Adult row at {filename}:{line}")
             values = [np.nan if value == "?" else value for value in row[:14]]
             for index in NUMERIC:
                 values[index] = float(values[index])
             rows.append(values)
             labels.append(int(row[14].rstrip(".") == ">50K"))
+    if len(rows) != 48_842:
+        raise ValueError(f"Expected 48,842 Adult records, got {len(rows)}")
     return np.asarray(rows, dtype=object), np.asarray(labels, dtype=np.int8)
 
 
@@ -146,13 +150,13 @@ def self_check() -> None:
     print("Python self-check: 7/7 passed")
 
 
-def rounded(values: np.ndarray) -> list[float]:
-    return np.round(np.clip(values, 0, 1), 4).tolist()
+def rounded(values: np.ndarray, count: int) -> list[float]:
+    if values.shape != (count,) or not np.all((values >= 0) & (values <= 1)):
+        raise ValueError(f"Expected {count} probabilities in [0, 1]")
+    return np.round(values, 4).tolist()
 
 
-def main() -> None:
-    self_check()
-    x, y = load_adult()
+def split_indices(x: np.ndarray, y: np.ndarray):
     all_indices = np.arange(len(y))
     fit_indices, remaining = train_test_split(
         all_indices, test_size=0.4, random_state=SEED, stratify=y
@@ -160,6 +164,26 @@ def main() -> None:
     calibration_indices, test_indices = train_test_split(
         remaining, test_size=0.5, random_state=SEED, stratify=y[remaining]
     )
+
+    # Keep the original training set. Match all features, including missing values.
+    keys = [tuple(map(str, row)) for row in x]
+    seen = {keys[i] for i in fit_indices}
+
+    def unseen(indices):
+        kept = []
+        for i in indices:
+            if keys[i] not in seen:
+                seen.add(keys[i])
+                kept.append(i)
+        return np.asarray(kept, dtype=int)
+
+    return fit_indices, unseen(calibration_indices), unseen(test_indices)
+
+
+def main() -> None:
+    self_check()
+    x, y = load_adult()
+    fit_indices, calibration_indices, test_indices = split_indices(x, y)
 
     preprocess = ColumnTransformer(
         [
@@ -205,8 +229,6 @@ def main() -> None:
                 random_state=SEED,
             ),
         ),
-        # ponytail: smoothing keeps four-decimal export faithful to rank order;
-        # use a larger artifact precision if sub-decimal tail ranking matters.
         "naive_bayes": ("Gaussian naive Bayes", GaussianNB(var_smoothing=0.1)),
     }
 
@@ -225,26 +247,24 @@ def main() -> None:
         model.fit(x_fit, y[fit_indices])
         calibration_prob = model.predict_proba(x_calibration)[:, 1]
         test_prob = model.predict_proba(x_test)[:, 1]
-        exported_test_prob = np.round(np.clip(test_prob, 0, 1), 4)
+        exported_test_prob = rounded(test_prob, len(test_indices))
         artifact["models"][key] = {
             "label": label,
-            "calibration_prob": rounded(calibration_prob),
-            "test_prob": rounded(test_prob),
+            "calibration_prob": rounded(calibration_prob, len(calibration_indices)),
+            "test_prob": exported_test_prob,
         }
         print(
             f"{label:24} "
-            f"accuracy={accuracy_score(y[test_indices], exported_test_prob >= 0.5):.4f} "
+            f"accuracy={accuracy_score(y[test_indices], np.asarray(exported_test_prob) >= 0.5):.4f} "
             f"brier={brier_score_loss(y[test_indices], exported_test_prob):.4f} "
             f"logloss={log_loss(y[test_indices], np.clip(exported_test_prob, 1e-12, 1 - 1e-12)):.4f} "
             f"auc={roc_auc_score(y[test_indices], exported_test_prob):.4f}"
         )
 
+    payload = json.dumps(artifact, separators=(",", ":"), allow_nan=False)
+    assert len(payload) < 3_000_000
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps(artifact, separators=(",", ":")), encoding="utf-8")
-    assert OUT.stat().st_size < 3_000_000
-    assert len(set(fit_indices) & set(calibration_indices)) == 0
-    assert len(set(fit_indices) & set(test_indices)) == 0
-    assert len(set(calibration_indices) & set(test_indices)) == 0
+    OUT.write_text(payload, encoding="utf-8")
     print(f"Wrote {OUT} ({OUT.stat().st_size / 1_000_000:.2f} MB)")
 
 

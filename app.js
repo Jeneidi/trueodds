@@ -105,8 +105,10 @@ function calibrationBins(yTrue, probability, binCount, scheme) {
   const bins = Array.from({ length: binCount }, () => ({ count: 0, sumP: 0, sumY: 0 }));
   if (scheme === "quantile") {
     const order = probability.map((value, index) => ({ value, index })).sort((a, b) => a.value - b.value);
+    let firstRank = 0;
     order.forEach((item, rank) => {
-      const bin = bins[Math.min(binCount - 1, Math.floor((rank * binCount) / order.length))];
+      if (rank && order[rank - 1].value !== item.value) firstRank = rank;
+      const bin = bins[Math.floor((firstRank * binCount) / order.length)];
       bin.count += 1;
       bin.sumP += item.value;
       bin.sumY += yTrue[item.index];
@@ -211,14 +213,27 @@ function metricsFor(yTrue, probability, binCount, scheme) {
   };
 }
 
-function computeAnalysis(modelKey) {
-  if (cache[modelKey]) return cache[modelKey];
-  const model = data.models[modelKey];
-  const calibrationY = data.calibration.y_true;
-  const testY = data.test.y_true;
+function validateData(artifact, modelKeys) {
+  for (const split of ["calibration", "test"]) {
+    const labels = artifact[split]?.y_true;
+    if (!Array.isArray(labels) || !labels.includes(0) || !labels.includes(1) ||
+        labels.some(y => y !== 0 && y !== 1)) {
+      throw new Error(`Invalid ${split} labels`);
+    }
+    for (const key of modelKeys) {
+      const scores = artifact.models?.[key]?.[`${split}_prob`];
+      if (!Array.isArray(scores) || scores.length !== labels.length ||
+          scores.some(p => !Number.isFinite(p) || p < 0 || p > 1)) {
+        throw new Error(`Invalid ${key} ${split} probabilities`);
+      }
+    }
+  }
+}
+
+function computeAnalysis(model, calibrationY, testY) {
   const temperature = fitTemperature(model.calibration_prob, calibrationY);
   const blocks = fitIsotonic(model.calibration_prob, calibrationY);
-  const result = {
+  return {
     model,
     temperature,
     blocks,
@@ -234,8 +249,6 @@ function computeAnalysis(modelKey) {
     },
     yTrue: testY,
   };
-  cache[modelKey] = result;
-  return result;
 }
 
 function svgElement(name, attributes = {}, text = "") {
@@ -249,11 +262,11 @@ function renderChart(metricSets) {
   const svg = $("reliability-chart");
   svg.textContent = "";
   svg.append(
-    svgElement("title", { id: "chart-title" }, "Reliability diagram with count histogram"),
+    svgElement("title", { id: "chart-title" }, "Predicted and actual shares with group sizes"),
     svgElement(
       "desc",
       { id: "chart-description" },
-      "Raw, temperature-scaled, and isotonic observed rates against mean probabilities, with per-bin counts below."
+      "Compare the original forecast and both adjustments with actual earnings. Bars show the number of people per group."
     )
   );
 
@@ -289,9 +302,9 @@ function renderChart(metricSets) {
       "stroke-dasharray": "5 5",
       "stroke-width": 1.5,
     }),
-    svgElement("text", { x: (left + plotRight) / 2, y: 416, "text-anchor": "middle", fill: mutedColor, class: "svg-label" }, "Mean predicted probability"),
-    svgElement("text", { x: 150, y: (top + plotBottom) / 2, transform: `rotate(-90 150 ${(top + plotBottom) / 2})`, "text-anchor": "middle", fill: mutedColor, class: "svg-label" }, "Observed positive rate"),
-    svgElement("text", { x: left, y: 416, fill: mutedColor, class: "svg-label" }, "Cases per bin")
+    svgElement("text", { x: (left + plotRight) / 2, y: 416, "text-anchor": "middle", fill: mutedColor, class: "svg-label" }, "Average predicted chance"),
+    svgElement("text", { x: 150, y: (top + plotBottom) / 2, transform: `rotate(-90 150 ${(top + plotBottom) / 2})`, "text-anchor": "middle", fill: mutedColor, class: "svg-label" }, "Share above $50K"),
+    svgElement("text", { x: left, y: 416, fill: mutedColor, class: "svg-label" }, "Group sizes")
   );
 
   const maxCount = Math.max(
@@ -517,14 +530,15 @@ function syncUrl() {
 
 function restoreControlsFromUrl() {
   const params = new URLSearchParams(location.search);
-  if (data.models[params.get("model")]) $("model-select").value = params.get("model");
+  if (Object.hasOwn(data.models, params.get("model"))) $("model-select").value = params.get("model");
 
   const bins = Number(params.get("bins"));
   if (bins >= 5 && bins <= 20) $("bin-count").value = String(Math.round(bins));
 
   const binning = params.get("binning");
-  const binningControl = document.querySelector(`input[name="binning"][value="${binning}"]`);
-  if (binningControl) binningControl.checked = true;
+  if (binning === "width" || binning === "quantile") {
+    document.querySelector(`input[name="binning"][value="${binning}"]`).checked = true;
+  }
 
   for (const [parameter, id] of [["fp", "false-positive-cost"], ["fn", "false-negative-cost"]]) {
     const value = Number(params.get(parameter));
@@ -556,14 +570,16 @@ function render() {
 }
 
 function selectModel() {
-  currentAnalysis = computeAnalysis($("model-select").value);
+  const key = $("model-select").value;
+  cache[key] ??= computeAnalysis(data.models[key], data.calibration.y_true, data.test.y_true);
+  currentAnalysis = cache[key];
   $("temperature-value").textContent = `T = ${currentAnalysis.temperature.toFixed(4)}`;
   $("temperature-nll").textContent =
     `${currentAnalysis.calibrationNllRaw.toFixed(4)} to ${currentAnalysis.calibrationNllTemperature.toFixed(4)}`;
   $("isotonic-blocks").textContent = String(currentAnalysis.blocks.length);
   $("calibration-count").textContent = data.calibration.y_true.length.toLocaleString();
   $("fit-strip").hidden = false;
-  $("status").textContent = `${currentAnalysis.model.label}, evaluated on ${data.test.y_true.length.toLocaleString()} untouched test cases.`;
+  $("status").textContent = `${currentAnalysis.model.label}, evaluated on ${data.test.y_true.length.toLocaleString()} cases set aside for testing.`;
   render();
 }
 
@@ -619,10 +635,11 @@ async function init() {
     const response = await fetch("data/adult.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
+    validateData(data, Array.from($("model-select").options, option => option.value));
     restoreControlsFromUrl();
     selectModel();
   } catch (error) {
-    $("status").textContent = `Could not load data/adult.json: ${error.message}. Serve the project over HTTP and rebuild the data artifact if needed.`;
+    $("status").textContent = `We couldn’t load the predictions (${error.message}). Try reopening the project website.`;
     $("status").classList.add("error");
     return;
   }
@@ -646,11 +663,13 @@ if (typeof module !== "undefined") {
     aucByRank,
     binaryNll,
     calibrationError,
+    computeAnalysis,
     decisionStats,
     fitIsotonic,
     fitTemperature,
     metricsFor,
     murphyDecomposition,
     temperatureScale,
+    validateData,
   };
 }

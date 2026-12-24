@@ -1,19 +1,8 @@
 # TrueOdds
 
-**A probability-calibration lab that fits temperature scaling and isotonic regression, live in the browser, against real held-out classifier outputs.**
-
-On the worst-calibrated of four models tested (Gaussian naive Bayes), isotonic regression cuts
-expected calibration error from 0.1368 to 0.0116 on 9,769 untouched test cases, a 91.5% reduction,
-while temperature scaling's strictly monotone transform leaves rank AUC exactly, bit-for-bit
-unchanged at 0.8878. Recalibrating how much a probability can be trusted does not require touching
-how well the model ranks cases, and the results table below shows both the wins and the one case
-where recalibration makes a proper score slightly worse.
-
-![python self-check](https://img.shields.io/badge/python%20self--check-7%2F7-brightgreen)
-![js self-check](https://img.shields.io/badge/js%20self--check-6%2F6-brightgreen)
-![models compared](https://img.shields.io/badge/models%20compared-4-blue)
-![ECE reduction](https://img.shields.io/badge/ECE%20reduction-up%20to%2091.5%25-orange)
-![license](https://img.shields.io/badge/license-MIT-green)
+A model can rank cases well and still give poor odds. TrueOdds checks four classifiers against observed outcomes and recalibrates their probabilities in the browser.
+For Gaussian naive Bayes, isotonic regression cut expected calibration error by **91.6%**, from **0.1369** to **0.0115** on **9,752** held-out cases.
+That model had the largest starting error. This result uses one UCI Adult split and 10 equal-width bins.
 
 ## The problem
 
@@ -27,24 +16,23 @@ post-hoc calibration can make a model worse.
 
 ## How it works
 
-- `scripts/build_data.py` downloads UCI Adult once, does a fixed 60/20/20 split (model fit,
-  recalibrator fit, untouched test), trains four scikit-learn models, and exports only split labels
-  and four-decimal test/calibration probabilities to `data/adult.json`. No raw demographic features
-  ship to the browser.
+- `scripts/build_data.py` downloads UCI Adult, separates training, calibration and test rows,
+  and trains four scikit-learn classifiers. It saves labels, probabilities and dataset metadata
+  in `data/adult.json`. Raw demographic features stay out of the browser.
 - The page fetches that one same-origin JSON file and does the rest with no backend: reliability
   diagrams, ECE/MCE, Brier with the Murphy decomposition, log loss, and rank AUC, for the raw
   probabilities and for two recalibrators.
 - Temperature scaling and isotonic regression (PAVA) are fit live, in the browser, on the
   calibration split only, then applied to the test split. Neither recalibrator, nor the original
   model, ever sees test labels while fitting.
-- A false-positive/false-negative cost panel turns the calibrated probabilities into a decision
-  threshold and an observed cost per 100 cases.
+- The cost panel sets a threshold from the costs of false positives and false negatives.
+  It applies that threshold to each set of probabilities and reports observed cost per 100 cases.
 
 ## Method
 
 - **Reliability diagram:** each point compares the mean issued probability in a bin with its
-  observed positive rate. Both equal-width and equal-frequency bins are available, and the count
-  behind every point appears in a histogram and accessible table.
+  observed positive rate. The histogram and table show the counts. Quantile bins aim for equal counts.
+  Tied scores stay in the bin of their first rank, so some bins can be larger or empty.
 - **ECE and MCE:** `ECE = sum_m |B_m| / n * |acc(B_m) - conf(B_m)|`. MCE is the largest absolute
   bin gap. Both depend on the binning rule, bin count, and sample size. The interface exposes these
   choices because legacy binned ECE is a biased estimator and can change model comparisons.
@@ -52,12 +40,10 @@ post-hoc calibration can make a model worse.
 - **Murphy decomposition:** `BS = REL - RES + UNC`, where reliability measures forecast-event
   disagreement, resolution measures separation between event-rate groups, and
   `UNC = y_bar(1 - y_bar)`. The browser groups identical issued forecast values, rather than the
-  display bins, so the three terms reconstruct Brier exactly within floating-point tolerance (the
-  largest gap observed across all twelve model/recalibrator combinations is 7.2e-15).
+  display bins. Tests check that the reconstruction error stays below `1e-12` for all 12 rows.
 - **Log loss:** mean binary negative log likelihood after clipping only for numerical safety.
-- **AUC:** computed from average ranks with tie handling and no library. Temperature scaling is
-  strictly monotone, so AUC is unchanged exactly. Isotonic regression is non-decreasing but creates
-  ties, so its empirical AUC can move slightly, as it does here (0.8878 to 0.8876 on naive Bayes).
+- **AUC:** computed from average ranks with tie handling and no library. Temperature scaling
+  preserved the ranking here. Isotonic regression can create ties and change AUC.
 - **Temperature scaling:** `p_T = sigmoid(logit(p) / T)`. One positive scalar is selected by
   minimizing calibration-split NLL with a bounded ternary search over `T in [0.05, 20]`.
 - **Isotonic regression:** a pool-adjacent-violators algorithm sorts calibration probabilities and
@@ -72,15 +58,9 @@ single-parameter temperature scaling,
 [Niculescu-Mizil and Caruana (2005)](https://icml.cc/Conferences/2005/proceedings/papers/079_GoodProbabilities_NiculescuMizilCaruana.pdf)
 for independent calibration data and the flexibility versus overfitting tradeoff of isotonic
 regression, and [Murphy (1973)](https://doi.org/10.1175/1520-0450%281973%29012%3C0595%3AANVPOT%3E2.0.CO%3B2)
-for the Brier partition. Current practice was checked against the
-[scikit-learn calibration guide](https://scikit-learn.org/stable/modules/calibration.html) and
-[Kumar et al. (2021)](https://arxiv.org/abs/2012.08668) on bias in binned calibration-error
-estimation.
-
-Research changed two design choices. The Murphy terms use distinct forecast values instead of
-reliability-display bins so the stated three-term identity is exact. The AUC copy also distinguishes
-strictly monotone temperature scaling from tie-producing isotonic steps instead of claiming that
-all calibration preserves ranking exactly.
+for the Brier partition. See the
+[scikit-learn calibration guide](https://scikit-learn.org/stable/modules/calibration.html) for
+separate fitting data and [Roelofs et al. (2022)](https://arxiv.org/abs/2012.08668) for bias in binned estimates.
 
 ## Data
 
@@ -90,55 +70,66 @@ UCI Machine Learning Repository under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), DOI
 [10.24432/C5XW20](https://doi.org/10.24432/C5XW20).
 
-`scripts/build_data.py` downloads the original UCI archive, preprocesses numeric and categorical
-features, and fits four fixed-seed scikit-learn models on 29,305 rows (60%):
+The builder combines both UCI files and makes a stratified 60/20/20 split with seed 2027.
+It keeps all 29,305 training rows. It checks calibration rows next and test rows last.
+It drops a row if all 14 features match a row already kept, regardless of the label.
+This removes 14 calibration rows and 17 test rows. Exact matches cannot identify individuals.
+Only the training rows inform preprocessing and classifier fitting.
 
-- logistic regression
-- random forest
-- gradient boosting
-- Gaussian naive Bayes
-
-Calibration probabilities (9,768 rows, 20%) and test probabilities (9,769 rows, 20%) are exported at
-four decimals. Only split labels and probabilities are committed; raw demographic features are not
-sent to the browser. The artifact is 0.56 MB.
+The comparison uses the original four-decimal predictions for the retained rows.
+Both methods fit on the same 9,754 calibration cases. All scores use the same 9,752 test cases.
+Gaussian naive Bayes uses `var_smoothing=0.1`.
 
 ## Results
 
-These are browser-equivalent test metrics with the default 10 equal-width bins. ECE changes when
-the user changes the scheme or count. `Temp` and `Iso` were fit only on the independent calibration
-split.
+The table uses 10 equal-width bins. Raw is the original model output, Temp is temperature
+scaling and Iso is isotonic regression. Lower scores are better except for rank AUC.
 
 | Model | Probabilities | ECE | Brier | Log loss | Rank AUC |
 |---|---:|---:|---:|---:|---:|
-| Logistic regression | Raw | 0.0089 | 0.1027 | 0.3212 | 0.9048 |
-| Logistic regression | Temp | 0.0101 | 0.1028 | 0.3213 | 0.9048 |
-| Logistic regression | Iso | 0.0077 | 0.1029 | 0.3299 | 0.9045 |
-| Random forest | Raw | 0.0223 | 0.0953 | 0.3040 | 0.9169 |
-| Random forest | Temp | 0.0152 | 0.0945 | 0.3009 | 0.9169 |
-| Random forest | Iso | 0.0087 | 0.0943 | 0.3040 | 0.9163 |
-| Gradient boosting | Raw | 0.0189 | 0.0931 | 0.2982 | 0.9184 |
-| Gradient boosting | Temp | 0.0151 | 0.0930 | 0.2956 | 0.9184 |
-| Gradient boosting | Iso | 0.0127 | 0.0929 | 0.3008 | 0.9182 |
-| Gaussian naive Bayes | Raw | 0.1368 | 0.1515 | 0.7692 | 0.8878 |
-| Gaussian naive Bayes | Temp | 0.1081 | 0.1286 | 0.4156 | 0.8878 |
-| Gaussian naive Bayes | Iso | 0.0116 | 0.1122 | 0.3480 | 0.8876 |
+| Logistic regression | Raw | 0.0089 | 0.1029 | 0.3215 | 0.9047 |
+| Logistic regression | Temp | 0.0101 | 0.1029 | 0.3216 | 0.9047 |
+| Logistic regression | Iso | 0.0074 | 0.1030 | 0.3302 | 0.9044 |
+| Random forest | Raw | 0.0223 | 0.0954 | 0.3043 | 0.9168 |
+| Random forest | Temp | 0.0151 | 0.0946 | 0.3012 | 0.9168 |
+| Random forest | Iso | 0.0088 | 0.0944 | 0.3043 | 0.9162 |
+| Gradient boosting | Raw | 0.0190 | 0.0932 | 0.2984 | 0.9183 |
+| Gradient boosting | Temp | 0.0151 | 0.0931 | 0.2958 | 0.9183 |
+| Gradient boosting | Iso | 0.0127 | 0.0930 | 0.3010 | 0.9181 |
+| Gaussian naive Bayes | Raw | 0.1369 | 0.1516 | 0.7703 | 0.8876 |
+| Gaussian naive Bayes | Temp | 0.1082 | 0.1287 | 0.4159 | 0.8876 |
+| Gaussian naive Bayes | Iso | 0.0115 | 0.1123 | 0.3484 | 0.8873 |
 
-The contrast is intentional. Naive Bayes is strongly overconfident and benefits substantially: ECE
-falls 20.9% under temperature scaling and 91.5% under isotonic regression, and log loss falls from
-0.7692 to 0.3480 under isotonic. Logistic regression is already well calibrated, so either
-recalibrator slightly worsens Brier and log loss on new data (ECE still improves under isotonic).
-That failure mode is part of the result, not an edge case hidden from it.
+The percentage reduction uses unrounded ECE values, `100 * (1 - Iso / Raw)`.
+Isotonic regression lowered ECE for all four models. It increased log loss for logistic
+regression and gradient boosting. Both adjustments made logistic regression's log loss worse.
+
+The [paired predictions](data/paired.csv) behind the site example use the same 335 test
+cases throughout. Their raw naive Bayes probabilities were at least 70% and below 80%.
+The mean forecast fell from 75% to 39%. Income exceeded $50K in 130 cases (39%).
+The first column indexes the test arrays from zero.
 
 ## Reproduce
 
-Train the models and rebuild the committed artifact:
+Check the browser math, all table rows and the paired predictions with Node.js 24.
+These commands use the committed data and run offline.
+
+```bash
+node app.js && node --test tests/app.test.js
+```
+
+To run the Python checks, use Python 3.13 with the pinned packages.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python scripts/build_data.py
+python -B -m unittest discover -s tests
 ```
+
+Run `python scripts/build_data.py` separately to download UCI Adult, retrain the models
+and replace `data/adult.json`. Library versions can affect the rounded predictions.
+CI checks the saved results and split logic. It does not download UCI or retrain models.
 
 Serve the static site:
 
@@ -147,11 +138,7 @@ python3 -m http.server 8080
 ```
 
 Open `http://localhost:8080`. Add `?selftest=1` to run the browser assertions and print a pass/fail
-summary in the console. The same JavaScript math check can run without a browser:
-
-```bash
-node app.js
-```
+summary in the console.
 
 ## Security
 
@@ -161,6 +148,7 @@ storage, load CDN scripts, or send analytics.
 
 ## Limitations
 
+- This is one fixed split of one dataset. Variation across seeds and populations is unmeasured.
 - ECE and MCE are bin-dependent estimators. Small bins have high variance, and this project does
   not add confidence intervals or debiased ECE.
 - Calibration learned on one population can fail after covariate, label, or concept shift.

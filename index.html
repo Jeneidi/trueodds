@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TrueOdds | Probability Calibration Lab</title>
-  <meta name="description" content="Inspect and recalibrate held-out probabilities from four classifiers with reliability diagrams, proper scores, and cost-sensitive decisions.">
+  <title>TrueOdds | How close are the odds?</title>
+  <meta name="description" content="See how closely four models predicted the share of people earning over $50K before and after adjusting the odds.">
   <meta name="theme-color" content="#8CC9FF">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%238CC9FF'/%3E%3Cg transform='translate(3 3) scale(.75)' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 14 4-4'/%3E%3Cpath d='M3.34 19a10 10 0 1 1 17.32 0'/%3E%3C/g%3E%3C/svg%3E">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to calibration lab</a>
+  <a class="skip" href="#main">Skip to forecasts</a>
 
   <header class="site-header">
     <div class="wrap header-row">
@@ -27,6 +27,7 @@
           <li><a href="#method">Method</a></li>
           <li><a href="#data">Data</a></li>
           <li><a href="#limitations">Limits</a></li>
+          <li><a href="#technical">Technical details</a></li>
         </ul>
       </nav>
       <div class="header-actions">
@@ -42,6 +43,7 @@
           <li><a href="#method">Method</a></li>
           <li><a href="#data">Data</a></li>
           <li><a href="#limitations">Limits</a></li>
+          <li><a href="#technical">Technical details</a></li>
           <li><a href="https://github.com/Jeneidi/trueodds" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
         <a class="btn btn-primary mobile-nav-cta" href="#lab">Open the lab</a>
@@ -53,10 +55,10 @@
     <section class="hero wrap" id="top" aria-labelledby="title">
       <div class="hero-text">
       <h1 id="title" class="display">
-        <span class="line"><span>Make every</span></span>
-        <span class="line"><span>probability count.</span></span>
+        <span class="line"><span>Can you trust</span></span>
+        <span class="line"><span>the odds?</span></span>
       </h1>
-      <p class="lead hero-sub">TrueOdds fits temperature scaling and isotonic regression in the browser, then measures what changes on untouched UCI Adult test predictions.</p>
+      <p class="lead hero-sub">TrueOdds shows analysts how often a forecast comes true. In one group, the original forecast said 75% would earn over $50K. The adjusted forecast said 39%. The actual share was 39%.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#lab">Run the analysis</a>
         <a class="btn btn-ghost" href="#method">See the method</a>
@@ -153,12 +155,13 @@
       <div class="split">
         <div>
           <h2 id="meaning-title" class="h2">If it says 75%, it should happen 75% of the time.</h2>
-          <p class="prose">A model can miss that. It can sort the cases well and still hand out percentages that are too sure or too timid. TrueOdds checks the percentages against what happened, then corrects them.</p>
-          <p class="prose">These rows come from the worst of the four models here, naive Bayes, on test cases where it said between 70% and 80%. Each umbrella is one case in ten.</p>
+          <p class="prose">TrueOdds uses past results to adjust the odds. We set aside 9,752 records for testing. We sorted the forecasts into 10 equal ranges from low to high odds. For the model with the largest error, adjusting by group cut the average gap between forecast and reality by 91.6%. It got slightly worse at spotting who was more likely to earn over $50K.</p>
+          <p class="prose">Both rows show the same 335 people. The original forecast gave each person at least a 70% chance but less than 80%. Each forecast below is the average for that group. Four of the ten umbrellas are open because roughly four in ten earned over $50K.</p>
         </div>
         <div class="said">
-          <figure><figcaption><b>Said 75%. Happened 39%.</b> The model as it came, 335 cases.</figcaption>
+          <figure><figcaption><b>Before adjustment, the forecast was 75%. The actual share was 39%.</b> Income exceeded $50K in 130 of 335 cases.</figcaption>
 <svg class="scene tens" viewBox="0 0 880 178" role="img" aria-label="Four of ten umbrellas open">
+<g id="observed-rate">
 <g transform="translate(42 170) scale(0.62) rotate(0)">
 <path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
 <path class="thick" d="M0 -284v18"/>
@@ -226,106 +229,91 @@
 <path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
 </g>
 <path class="mid" d="M0 176H880"/>
+</g>
 </svg>
           </figure>
-          <figure><figcaption><b>Said 75%. Happened 74%.</b> After isotonic regression, 536 cases.</figcaption>
-<svg class="scene tens" viewBox="0 0 880 178" role="img" aria-label="Seven of ten umbrellas open">
-<g transform="translate(42 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
-<path class="thick" d="M0 -284v18"/>
-<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
-<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
-<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
-<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
-<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
-</g>
-<g transform="translate(130 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
-<path class="thick" d="M0 -284v18"/>
-<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
-<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
-<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
-<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
-<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
-</g>
-<g transform="translate(218 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
-<path class="thick" d="M0 -284v18"/>
-<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
-<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
-<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
-<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
-<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
-</g>
-<g transform="translate(306 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
-<path class="thick" d="M0 -284v18"/>
-<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
-<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
-<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
-<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
-<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
-</g>
-<g transform="translate(394 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
-<path class="thick" d="M0 -284v18"/>
-<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
-<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
-<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
-<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
-<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
-</g>
-<g transform="translate(482 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
-<path class="thick" d="M0 -284v18"/>
-<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
-<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
-<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
-<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
-<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
-</g>
-<g transform="translate(570 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -229V-16a11 11 0 0 0 22 0v-5"/>
-<path class="thick" d="M0 -284v18"/>
-<path class="solid" d="M0 -269A66 54 0 0 0 -66 -215Q-60 -230 -53 -215A53 54 0 0 1 0 -269z"/>
-<path class="paper" d="M0 -269A53 54 0 0 0 -53 -215Q-37 -230 -20 -215A20 54 0 0 1 0 -269z"/>
-<path class="solid" d="M0 -269A20 54 0 0 0 -20 -215Q0 -230 20 -215A20 54 0 0 0 0 -269z"/>
-<path class="paper" d="M0 -269A20 54 0 0 1 20 -215Q37 -230 53 -215A53 54 0 0 0 0 -269z"/>
-<path class="solid" d="M0 -269A53 54 0 0 1 53 -215Q60 -230 66 -215A66 54 0 0 0 0 -269z"/>
-</g>
-<g transform="translate(654 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
-<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
-<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
-</g>
-<g transform="translate(742 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
-<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
-<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
-</g>
-<g transform="translate(830 170) scale(0.62) rotate(0)">
-<path class="thick" d="M0 -255V-16a11 11 0 0 0 22 0v-5"/>
-<path class="solid" d="M-3 -246h6L17 -104L11 -92L5 -101L0 -90L-6 -101L-12 -92L-17 -104z"/>
-<path class="mid" style="" stroke="#fff" d="M-13 -132L14 -139"/>
-</g>
-<path class="mid" d="M0 176H880"/>
+          <figure><figcaption><b>After adjustment, the forecast was 39%. The actual share was 39%.</b> Only the forecast changed.</figcaption>
+<svg class="scene tens" viewBox="0 0 880 178" role="img" aria-label="Four of ten umbrellas open">
+<use href="#observed-rate"/>
 </svg>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="section band lab-band" id="lab" aria-labelledby="lab-title">
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="method-heading">
+          <h2 id="method-title" class="h2">How to check a forecast</h2>
+          <p class="lead">Two questions matter. Did the model identify who was more likely to earn over $50K? And did it get the odds right?</p>
+        </div>
+
+        <div class="method-list">
+          <article><h3 class="h3">Start with the original forecast</h3><p>Group people who got similar forecasts. Compare each group’s average forecast with the share who actually earned over $50K.</p></article>
+          <article><h3 class="h3">Try two adjustments</h3><p>One method makes predictions more or less confident by the same rule for everyone. The other looks at past results for people with similar forecasts and uses their actual rate.</p></article>
+          <article><h3 class="h3">Check on separate records</h3><p>Compare both adjustments with the original forecast on the same people. We kept these people’s actual earnings out of the adjustment process.</p></article>
+          <article><h3 class="h3">Check the order, too</h3><p>A model can correctly tell which of two people is more likely to earn over $50K but overstate both chances. Sometimes the adjustment gives two people the same odds even though their original forecasts differed.</p></article>
+          <article><h3 class="h3">Count the cost of mistakes</h3><p>Decide what each kind of mistake costs. You might pay more for missing a high earner than for wrongly predicting a high income. Compare the predicted cost with the cost of the actual mistakes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="data" aria-labelledby="data-title">
+      <div class="wrap split">
+        <h2 id="data-title" class="h2">Income in 1994</h2>
+        <div class="prose data-copy">
+          <p>The records come from the 1994 U.S. Census. Each prediction estimates the chance that a person earned more than $50K that year. Your browser receives saved forecasts and results without the personal details used to make the forecasts.</p>
+          <p>We checked for repeated details such as age and hours worked. If every detail used for prediction matched an earlier record, we left the later one out. The project files include instructions and sources.</p>
+          <p><a href="https://archive.ics.uci.edu/dataset/2/adult">See the original records and license</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limitations" aria-labelledby="limitations-title">
+      <div class="wrap split">
+        <h2 id="limitations-title" class="h2">What these results do not prove</h2>
+        <ul class="limitations-list">
+          <li>You can group similar forecasts together in different ways. The same model may look better in one comparison and worse in another.</li>
+          <li>Results for small groups can vary widely by chance. The chart and table show group sizes without estimating how much the results could vary.</li>
+          <li>We used one group to learn the adjustments and another to test them. We did this once. Results could change if we regrouped the records or studied different people.</li>
+          <li>With few examples, an adjustment may follow a pattern that never repeats. It may also give the same odds to people who previously had different forecasts. Two models scored worse after the group adjustment on a test that penalizes confident mistakes most heavily.</li>
+          <li>These historical records have known limits in how they represent society and different groups. These models are unsuitable for making decisions about anyone’s income.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section band center" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title" class="h2">Check the results</h2>
+        <p class="lead">You can see the original predictions and follow the steps we used to check them.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Jeneidi/trueodds" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://mjeneidi.com" target="_blank" rel="noopener">More projects</a>
+        </div>
+      </div>
+    </section>
+    <section id="technical" class="section band" aria-labelledby="result-title">
+      <div class="wrap">
+        <h2 id="result-title" class="h2">Technical details</h2>
+        <p class="lead">For the 335 Gaussian naive Bayes predictions between 70% (inclusive) and 80% (exclusive), the averages were as follows. Raw forecast 75%. Observed 39%. Isotonic forecast 39%. Observed 39%. This model had the largest initial error of the four models. On one UCI Adult split with 10 equal-width bins, isotonic regression cut expected calibration error by 91.6%. Rank AUC fell from 0.8876 to 0.8873.</p>
+        <div class="stats">
+          <div class="stat"><b>0.1369</b><span>raw expected calibration error</span></div>
+          <div class="stat"><b>0.0115</b><span>error after isotonic regression</span></div>
+          <div class="stat"><b>0.1082</b><span>error after temperature scaling</span></div>
+          <div class="stat"><b>9,752</b><span>held-out cases for all three scores</span></div>
+        </div>
+      </div>
+    <div class="section band lab-band" id="lab" aria-labelledby="lab-title">
       <div class="wrap">
         <div class="lab-heading">
-          <h2 id="lab-title" class="h2">Calibration Lab</h2>
-          <p class="lead">All values below are computed locally from committed classifier outputs. No key, server, or library is used.</p>
+          <h2 id="lab-title" class="h2">Compare forecasts</h2>
+          <p class="lead">Your browser compares saved forecasts without an account. Choose Gaussian naive Bayes to see the model from the example above.</p>
         </div>
 
         <div class="analysis-shell">
           <div class="analysis-controls" aria-label="Analysis controls">
             <div class="control-field">
-              <label class="label" for="model-select">Classifier</label>
+              <label class="label" for="model-select">Prediction model</label>
               <select id="model-select" class="control" name="model" autocomplete="off">
                 <option value="logistic">Logistic regression</option>
                 <option value="forest">Random forest</option>
@@ -335,20 +323,20 @@
             </div>
 
             <fieldset class="control-field">
-              <legend class="label">Reliability bins</legend>
+              <legend class="label">Group predictions by</legend>
               <div class="segmented">
                 <label><input type="radio" name="binning" value="width" checked><span>Equal width</span></label>
-                <label><input type="radio" name="binning" value="quantile"><span>Equal frequency</span></label>
+                <label><input type="radio" name="binning" value="quantile"><span>Similar counts</span></label>
               </div>
             </fieldset>
 
             <div class="control-field">
-              <label class="label" for="bin-count">Bin count <output id="bin-count-value" for="bin-count">10</output></label>
+              <label class="label" for="bin-count">Number of groups <output id="bin-count-value" for="bin-count">10</output></label>
               <input id="bin-count" name="bin-count" type="range" min="5" max="20" value="10" autocomplete="off">
             </div>
           </div>
 
-          <p class="status" id="status" role="status">Loading held-out predictions...</p>
+          <p class="status" id="status" role="status">Loading test predictions...</p>
 
           <div class="fit-strip" id="fit-strip" hidden>
             <div><span>Temperature</span><strong id="temperature-value"></strong></div>
@@ -360,8 +348,8 @@
           <article class="analysis-block" aria-labelledby="reliability-title">
             <div class="chart-split">
             <div>
-              <h3 id="reliability-title" class="h3">Reliability Diagram and Bin Counts</h3>
-            <p class="annotation">Points compare mean predicted probability with the observed positive rate. The bars report the sample count behind each point. ECE and MCE change with the selected binning rule.</p>
+              <h3 id="reliability-title" class="h3">Predicted and actual shares</h3>
+            <p class="annotation">Each dot compares the average forecast with the share who earned over $50K. Bars show how many people each dot represents. Groups with similar counts keep tied scores together, so sizes can vary.</p>
               <ul class="legend" aria-label="Chart legend">
                 <li><span class="swatch raw"></span>Raw</li>
                 <li><span class="swatch temperature"></span>Temperature</li>
@@ -385,31 +373,31 @@
 
           <article class="analysis-block" aria-labelledby="metrics-title">
             <h3 id="metrics-title" class="h3">Held-Out Probability Metrics</h3>
-            <p class="annotation">Deltas are against raw predictions. Lower is better except for resolution and AUC. The Murphy rows group identical issued probabilities, independent of the display bins, so REL - RES + UNC reconstructs the Brier score exactly.</p>
+            <p class="annotation">Changes are relative to the original predictions. Higher resolution and AUC are better. Uncertainty depends only on the labels. The reconstruction gap checks the arithmetic. Lower is better for the other scores.</p>
             <div class="table-scroll">
               <table class="data-table metrics-table" id="metrics-table">
-                <caption>Raw and recalibrated metrics on the untouched test split</caption>
-                <thead><tr><th scope="col">Metric</th><th scope="col">Raw</th><th scope="col">Temperature</th><th scope="col">Delta</th><th scope="col">Isotonic</th><th scope="col">Delta</th></tr></thead>
+                <caption>Raw and recalibrated metrics on the held-out test split</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Raw</th><th scope="col">Temperature</th><th scope="col">Change</th><th scope="col">Isotonic</th><th scope="col">Change</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
           </article>
 
           <article class="analysis-block" aria-labelledby="decision-title">
-            <h3 id="decision-title" class="h3">Cost-Sensitive Threshold</h3>
-            <p class="annotation">Predict positive when the probability exceeds C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>). Expected cost uses the displayed probabilities. Observed cost uses the held-out labels.</p>
+            <h3 id="decision-title" class="h3">How the cost of mistakes changes the cutoff</h3>
+            <p class="annotation">Predict positive when the probability is at least C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>). Expected cost uses the displayed probabilities. Observed cost uses the held-out labels.</p>
 
             <div class="cost-controls">
               <div class="control-field">
-                <label class="label" for="false-positive-cost">False positive cost</label>
+                <label class="label" for="false-positive-cost">Cost of a false alarm</label>
                 <input id="false-positive-cost" class="control" name="false-positive-cost" type="number" min="0.1" step="0.1" value="1" inputmode="decimal" autocomplete="off">
               </div>
               <div class="control-field">
-                <label class="label" for="false-negative-cost">False negative cost</label>
+                <label class="label" for="false-negative-cost">Cost of a missed case</label>
                 <input id="false-negative-cost" class="control" name="false-negative-cost" type="number" min="0.1" step="0.1" value="1" inputmode="decimal" autocomplete="off">
               </div>
               <div class="threshold-readout">
-                <span>Optimal threshold</span>
+                <span>Cost threshold</span>
                 <strong id="optimal-threshold">0.5000</strong>
               </div>
             </div>
@@ -417,76 +405,22 @@
             <div class="table-scroll">
               <table class="data-table" id="decision-table">
                 <caption>Expected and observed cost per 100 test cases</caption>
-                <thead><tr><th scope="col">Method</th><th scope="col">Predicted positive</th><th scope="col">False positive</th><th scope="col">False negative</th><th scope="col">Expected cost / 100</th><th scope="col">Observed cost / 100</th><th scope="col">Observed delta</th></tr></thead>
+                <thead><tr><th scope="col">Method</th><th scope="col">Predicted positive</th><th scope="col">False positive</th><th scope="col">False negative</th><th scope="col">Expected cost / 100</th><th scope="col">Observed cost / 100</th><th scope="col">Change in actual cost</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
           </article>
         </div>
       </div>
-    </section>
-
-    <section class="section band" aria-labelledby="result-title">
+    </div>
       <div class="wrap">
-        <h2 id="result-title" class="h2">Honest percentages, same ranking.</h2>
-        <p class="lead">Naive Bayes on the test cases, before and after the fix. Temperature scaling leaves the ranking score exactly the same. Isotonic regression barely moves it.</p>
-        <div class="stats">
-          <div class="stat"><b>0.137</b><span>average gap between said and happened, before</span></div>
-          <div class="stat"><b>0.012</b><span>the same gap after isotonic regression</span></div>
-          <div class="stat"><b>0.888</b><span>ranking score (AUC), before and after either fix</span></div>
-          <div class="stat"><b>9,769</b><span>test cases no model or fix had seen</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="method" aria-labelledby="method-title">
-      <div class="wrap">
-        <div class="method-heading">
-          <h2 id="method-title" class="h2">What the browser computes</h2>
-          <p class="lead">The page separates probability quality from ranking quality, and exposes the choices that change its estimates.</p>
-        </div>
-
         <div class="method-list">
+          <article><h3 class="h3">Source and predictions</h3><p>UCI Adult (CC BY 4.0) supplies 1994 Census data. The file contains split labels, metadata and four-decimal predictions from logistic regression, random forest, gradient boosting and Gaussian naive Bayes.</p></article>
           <article><h3 class="h3">Reliability, ECE, and MCE</h3><p>Each bin compares its observed positive rate <var>acc(B<sub>m</sub>)</var> with its mean probability <var>conf(B<sub>m</sub>)</var>. <code>ECE = sum |B_m|/n * |acc(B_m) - conf(B_m)|</code>. Both estimators depend on bin edges, bin count, and sample size.</p></article>
           <article><h3 class="h3">Brier score and Murphy decomposition</h3><p><code>BS = n^-1 sum (p_i - y_i)^2 = REL - RES + UNC</code>. The browser groups identical issued probabilities so the three terms reconstruct Brier exactly within floating-point tolerance.</p></article>
           <article><h3 class="h3">Temperature scaling</h3><p>The browser applies <code>sigmoid(logit(p) / T)</code> and selects the single positive scalar <var>T</var> that minimizes calibration-split negative log likelihood with a bounded search over <code>T in [0.05, 20]</code>.</p></article>
-          <article><h3 class="h3">Isotonic regression</h3><p>PAVA sorts calibration probabilities, pools adjacent blocks whenever their fitted event rates decrease, and returns a non-decreasing step function. Its flexibility can overfit small calibration sets.</p></article>
-          <article><h3 class="h3">Log loss, AUC, and decisions</h3><p>Log loss is mean binary negative log likelihood. AUC uses average ranks with ties. Temperature scaling preserves AUC because it is strictly monotone, while isotonic steps can create ties. The decision threshold follows the supplied false-positive and false-negative costs.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section band" id="data" aria-labelledby="data-title">
-      <div class="wrap split">
-        <h2 id="data-title" class="h2">UCI Adult Income</h2>
-        <div class="prose data-copy">
-          <p>Adult is a public binary-classification dataset derived from 1994 US Census records. The target is whether annual income exceeds $50K. The committed artifact contains only labels and four-decimal probabilities for the calibration and test splits. Raw demographic features are not shipped to the browser.</p>
-          <p>Four fixed-seed models provide deliberately different probability shapes: logistic regression, random forest, gradient boosting, and Gaussian naive Bayes. The source dataset is licensed CC BY 4.0. See the README for exact reproduction commands and citations.</p>
-          <p><a href="https://archive.ics.uci.edu/dataset/2/adult">Open the UCI dataset record</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="limitations" aria-labelledby="limitations-title">
-      <div class="wrap split">
-        <h2 id="limitations-title" class="h2">What these results do not prove</h2>
-        <ul class="limitations-list">
-          <li>ECE and MCE are bin-dependent estimates. A different scheme or count can change model comparisons.</li>
-          <li>Small bins have high variance. The histogram and table expose counts but do not provide confidence intervals.</li>
-          <li>Calibration learned on one population does not transfer reliably after dataset shift.</li>
-          <li>Isotonic regression can overfit when calibration data is scarce and can reduce ranking resolution by creating ties.</li>
-          <li>UCI Adult is a historical benchmark with documented social and demographic limitations. These models are not suitable for income decisions.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section band center" aria-labelledby="cta-title">
-      <div class="wrap">
-        <h2 id="cta-title" class="h2">Read the code.</h2>
-        <p class="lead">Tests, evaluation, and every decision are documented in the repository.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/Jeneidi/trueodds" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn btn-ghost" href="https://mjeneidi.com" target="_blank" rel="noopener">More projects</a>
+          <article><h3 class="h3">Isotonic regression</h3><p>PAVA sorts calibration probabilities, pools adjacent blocks whenever their fitted event rates decrease, and returns a non-decreasing step function. Its flexibility can overfit small calibration sets. Isotonic regression raised log loss for logistic regression and gradient boosting here.</p></article>
+          <article><h3 class="h3">Log loss, AUC, and decisions</h3><p>Log loss is mean binary negative log likelihood. AUC uses average ranks with ties. Temperature scaling preserved AUC here. Isotonic steps can create ties. The decision threshold follows the supplied false-positive and false-negative costs.</p></article>
         </div>
       </div>
     </section>

@@ -72,3 +72,27 @@ One final run. A change to the method after it needs new data and a note here. N
   matches "NO INJURY / DRIVE AWAY", so every case was positive. The label now looks for "injury and". The other
   nine sources gave identical scores before and after, and the method was not touched. With nine sources the
   lead was 1.22 (-1.04 to 3.68).
+
+## Second round, written before its scores
+
+A reviewer reran the project and left small points. Two of them need new scores. The first final run is spent,
+so nothing below may be chosen on it.
+
+**1. Order.** The averaged two-class curve can go backwards: a higher original chance becomes a lower one. The
+reviewer counted this in 9 of 1,449 final fits. The fix pools the backward stretch into its weighted mean
+(`ordered=True` in `trueodds.py`). It changes nothing when the curve already rises, or above two classes.
+
+- Decided on development data only: 120 two-class tasks in 14 families, 100 to 1,000 labels.
+- Kept only if the top of the 95% interval of (ordered minus first version) is at most 0.05 points and the share
+  "worse by more than 1 point" rises by at most 0.1 percentage points. Otherwise it is dropped and the page explains.
+- If kept, both versions are scored once on the final data and every published number is updated. The settings,
+  priors and rivals do not change. This is a rerun on data already seen, not a new hidden test.
+
+**2. The advice.** The site's check says "adjust", "leave alone" or "no clear gain". No number so far tests it. It is scored
+as its own policy: apply the correction only when the check says "adjust". The rule is the one already on the site
+(five folds, 95% range over cases) and is not tuned. Development first, then the final two-class tasks, labelled as an extra
+check. The reviewer had already scored the advice on the final data and reported that it held up, so this is a confirmation.
+Reported: the average change, the share made worse, how often it says "adjust", and how often that was right.
+
+**3. Reporting only, from saved scores.** Boosted trees alone, the median family, the result without the
+software defect families that touch both sides, and the shares worse by more than 5 points.

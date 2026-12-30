@@ -72,10 +72,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=("dev", "final"))
     parser.add_argument("--methods", nargs="*", default=list(METHODS))
+    parser.add_argument("--classes", choices=("two", "all"), default="all")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
-    tasks = [t for t in task_index() if t["split"] == args.split]
+    tasks = [t for t in task_index() if t["split"] == args.split and (args.classes == "all" or t["classes"] == 2)]
     writer = None
     with open(args.out, "w", newline="") as handle, ProcessPoolExecutor(args.workers) as pool:
         jobs = [pool.submit(score_task, t, args.methods) for t in tasks]

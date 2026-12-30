@@ -90,3 +90,7 @@ summary { min-height: 44px; padding-block: 0.6rem; font-weight: 700; cursor: poi
   .chart text { font-size: 13px; }
   .data-table { font-size: 1rem; }
 }
+
+/* The lab is nested in this section, so the blue part needs its own space below. */
+#technical > .wrap:first-child { padding-bottom: clamp(3rem, 6.5vw, 6rem); }
+#lab { border-top: var(--rule); }

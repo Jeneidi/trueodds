@@ -55,6 +55,7 @@ summary { min-height: 44px; padding-block: 0.6rem; font-weight: 700; cursor: poi
 .threshold-readout strong { display: block; margin-top: 0.4rem; font-size: 4rem; font-stretch: 68%; font-weight: 800; line-height: 0.8; letter-spacing: -0.02em; }
 
 /* Check your own model */
+.own-form #own-format { margin: 0.25rem 0 0.75rem; }
 .own-form .label:not(:first-child) { margin-top: 1.25rem; }
 .own-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
 .own-actions .btn { flex: 1 1 14rem; }
@@ -63,6 +64,7 @@ summary { min-height: 44px; padding-block: 0.6rem; font-weight: 700; cursor: poi
 .own-message.error { color: var(--red); }
 .own-strip { grid-template-columns: 1fr 1fr; justify-content: stretch; }
 #own-map { width: 100%; margin-block: 1.5rem; }
+#own-order { margin: 0 0 1.5rem; }
 .stats + .table-scroll { margin-top: clamp(2rem, 4vw, 3.25rem); }
 .data-table.result-table { width: 100%; }
 .data-table.result-table :is(th, td) { white-space: normal; vertical-align: bottom; }

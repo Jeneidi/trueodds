@@ -123,6 +123,15 @@ def advice(rows, path):
             word: {"fits": len(g), "helped": round(100 * float(np.mean([v < 0 for v in g])), 1),
                    "mean": round(float(np.mean(g)), 2), "worst": round(max(g), 2)}
             for word in sorted({r["said"] for r in fits}) if (g := [r["gain"] for r in fits if r["said"] == word])}
+    # How often "adjust" was right. The interval resamples whole families, since their fits are alike.
+    right = defaultdict(list)
+    for r in rows:
+        if r["method"] == "anchored" and r["said"] == "adjust":
+            right[r["family"]].append(r["gain"] < 0)
+    count = np.array([(sum(v), len(v)) for _, v in sorted(right.items())])
+    draws = count[np.random.default_rng(0).integers(0, len(count), (10_000, len(count)))].sum(1)
+    out["adjust_right"] = {"families": len(count), "percent": [round(float(v), 1) for v in (
+        100 * count[:, 0].sum() / count[:, 1].sum(), *np.percentile(100 * draws[:, 0] / draws[:, 1], [2.5, 97.5]))]}
     return out
 
 

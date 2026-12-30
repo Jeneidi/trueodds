@@ -106,3 +106,10 @@ software defect families that touch both sides, and the shares worse by more tha
 - **Advice: unchanged.** Correcting only on "adjust" gave -3.02 points against -3.17 for always correcting, and -1.98 for the
   cautious picker. It made the model worse in 1.6% of fits against 40%. "Adjust" was right in 86% of 125 fits, 74% with 100 labels.
   The final two-class tasks are scored next, once, with the same rule.
+
+### After the final advice run
+
+Run once on 483 two-class tasks, 4,347 checks, with the rule above. Following the check gave -1.05 points against -1.36 for
+always correcting and -0.61 for the cautious picker, and made the model worse in 0.7% of fits. "Adjust" was right in 90% of
+299 fits (83% to 95%, resampling families). The worst miss was 18 points, with 100 labels. Nothing was changed afterwards.
+Also added after the results: the strongest rival, two existing methods joined by a reviewer. The lead over it is 0.72 (0.31 to 1.09).

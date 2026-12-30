@@ -248,17 +248,38 @@ function applyAnchored(probability, { knots, fits }) {
   });
 }
 
-// Reads "probability, outcome" lines. A first line that is not numbers is a header.
+// Columns that common exports use. Without a header the order is probability, outcome.
+const PROBABILITY_NAMES = /^(p|prob|probability|proba|score|chance|forecast|prediction|predicted|original|y_?(prob|proba|score|pred|pred_proba))$/i;
+const OUTCOME_NAMES = /^(y|outcome|label|target|actual|observed|y_?(true|test))$/i;
+
+const readOutcome = (cell) => (/^(1(\.0*)?|true)$/i.test(cell) ? 1 : /^(0(\.0*)?|false)$/i.test(cell) ? 0 : undefined);
+const isValue = (cell) => cell !== "" && (!Number.isNaN(Number(cell)) || /^(nan|na|null|none|inf|true|false)$/i.test(cell));
+
+// Reads "probability, outcome" lines. A first line with names and no values is a header.
 function parseCases(text) {
   const p = [];
   const y = [];
-  text.split(/\r?\n/).forEach((line, index) => {
+  let columns = 2;
+  let pAt = 0;
+  let yAt = 1;
+  const lines = text.split(/\r?\n/);
+  const first = lines.findIndex((line) => line.trim());
+  lines.forEach((line, index) => {
     if (!line.trim()) return;
-    const cells = line.split(/[,;\t]/).map((cell) => cell.trim());
-    const [score, label] = cells.map(Number);
-    if (index === 0 && !Number.isFinite(score)) return;
-    if (cells.length !== 2 || !cells[0] || !(score >= 0 && score <= 1) || !["0", "1"].includes(cells[1])) {
-      throw new Error(`Line ${index + 1} should look like 0.73,1`);
+    const cells = line.split(/[,;\t]/).map((cell) => cell.trim().replace(/^(["'])(.*)\1$/, "$2").trim());
+    if (index === first && /[a-z]/i.test(line) && !cells.some(isValue)) {
+      columns = cells.length;
+      const named = [PROBABILITY_NAMES, OUTCOME_NAMES].map((names) => cells.findIndex((cell) => names.test(cell)));
+      if (!named.includes(-1)) [pAt, yAt] = named;
+      else if (columns !== 2) throw new Error("Name two of the columns probability and outcome, or keep only those two");
+      return;
+    }
+    const score = Number(cells[pAt]);
+    const label = cells.length === columns ? readOutcome(cells[yAt]) : undefined;
+    if (!cells[pAt] || !(score >= 0 && score <= 1) || label === undefined) {
+      throw new Error(columns === 2
+        ? `Line ${index + 1} should look like 0.73,1`
+        : `Line ${index + 1} needs ${columns} columns, with a probability from 0 to 1 and an outcome of 1 or 0`);
     }
     p.push(score);
     y.push(label);
@@ -269,7 +290,8 @@ function parseCases(text) {
   return { p, y };
 }
 
-// Five-fold check: every case is scored by a correction that never saw it.
+// Five-fold check: every case is scored by a correction that never saw it. The same as check() in
+// trueodds.py. Error is the squared gap summed over both outcomes, times 1,000, as in the results table.
 function checkCases({ p, y }) {
   const held = p.slice();
   // Position alone could follow a sorted file, so folds use a fixed scramble.
@@ -282,10 +304,12 @@ function checkCases({ p, y }) {
     const test = p.map((_, i) => i).filter((i) => fold[i] === f);
     applyAnchored(test.map((i) => p[i]), model).forEach((value, j) => { held[test[j]] = value; });
   }
-  const lead = p.map((value, i) => (value - y[i]) ** 2 - (held[i] - y[i]) ** 2);
-  const mean = lead.reduce((a, b) => a + b, 0) / lead.length;
-  const spread = Math.sqrt(lead.reduce((a, b) => a + (b - mean) ** 2, 0) / lead.length / lead.length);
-  return { held, before: brierScore(y, p), after: brierScore(y, held), low: mean - 1.96 * spread, high: mean + 1.96 * spread };
+  const change = p.map((value, i) => 2000 * ((held[i] - y[i]) ** 2 - (value - y[i]) ** 2));
+  const mean = change.reduce((a, b) => a + b, 0) / change.length;
+  const half = 1.96 * Math.sqrt(change.reduce((a, b) => a + (b - mean) ** 2, 0) / change.length / change.length);
+  const [low, high] = [mean - half, mean + half];
+  const advice = high < 0 ? "adjust" : low > 0 ? "leave alone" : "no clear gain";
+  return { advice, held, before: 2000 * brierScore(y, p), after: 2000 * brierScore(y, held), low, high };
 }
 
 function calibrationBins(yTrue, probability, binCount, scheme) {
@@ -823,12 +847,15 @@ function runOwnCheck(event) {
     cases = parseCases($("own-cases").value);
     const result = checkCases(cases);
     const model = fitAnchored(cases.p, cases.y);
-    const verdict = result.low > 0 ? "Adjust these odds." : result.high < 0 ? "Leave these odds alone." : "No clear gain. Leave these odds alone for now.";
-    message.textContent = verdict;
-    const change = 1000 * (result.after - result.before);
-    $("own-before").textContent = (1000 * result.before).toFixed(1);
-    $("own-after").textContent = (1000 * result.after).toFixed(1);
-    $("own-range").textContent = `Change ${change > 0 ? "+" : ""}${change.toFixed(1)} points, 95% range ${(-1000 * result.high).toFixed(1)} to ${(-1000 * result.low).toFixed(1)}. ${cases.p.length.toLocaleString("en-US")} cases, each scored by a correction that never saw it.`;
+    message.textContent = {
+      adjust: "Adjust these odds.",
+      "leave alone": "Leave these odds alone.",
+      "no clear gain": "No clear gain. Leave these odds alone for now.",
+    }[result.advice];
+    const change = result.after - result.before;
+    $("own-before").textContent = result.before.toFixed(1);
+    $("own-after").textContent = result.after.toFixed(1);
+    $("own-range").textContent = `Change ${change > 0 ? "+" : ""}${change.toFixed(1)} points, 95% range ${result.low.toFixed(1)} to ${result.high.toFixed(1)}. ${cases.p.length.toLocaleString("en-US")} cases, each scored by a correction that never saw it.`;
     const steps = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95];
     const moved = applyAnchored(steps, model);
     const body = document.querySelector("#own-map tbody");
@@ -838,6 +865,8 @@ function runOwnCheck(event) {
       appendCells(row, [`${Math.round(100 * value)}%`, `${(100 * moved[i]).toFixed(1)}%`]);
       body.appendChild(row);
     });
+    const fine = applyAnchored(Array.from({ length: 101 }, (_, i) => i / 100), model);
+    $("own-order").hidden = fine.every((value, i) => i === 0 || value > fine[i - 1] - 0.0005);
     const adjusted = applyAnchored(cases.p, model);
     const lines = ["original,adjusted,outcome", ...cases.p.map((value, i) => `${value},${adjusted[i].toFixed(6)},${cases.y[i]}`)];
     URL.revokeObjectURL($("own-download").href);

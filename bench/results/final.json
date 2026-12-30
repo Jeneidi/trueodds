@@ -1,4 +1,1021 @@
 {
+ "advice": {
+  "adjust_right": {
+   "families": 32,
+   "percent": [
+    90.3,
+    83.4,
+    95.1
+   ]
+  },
+  "policies": {
+   "brier": {
+    "advice": {
+     "families": 44,
+     "mean": -1.05,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "anchored": {
+     "families": 44,
+     "mean": -1.36,
+     "ours_minus": [
+      0.31,
+      0.17,
+      0.46
+     ]
+    },
+    "picker_cautious": {
+     "families": 44,
+     "mean": -0.61,
+     "ours_minus": [
+      -0.44,
+      -0.63,
+      -0.27
+     ]
+    },
+    "raw": {
+     "families": 44,
+     "mean": 0.0,
+     "ours_minus": [
+      -1.05,
+      -2.0,
+      -0.4
+     ]
+    },
+    "temperature": {
+     "families": 44,
+     "mean": -0.32,
+     "ours_minus": [
+      -0.73,
+      -1.66,
+      -0.14
+     ]
+    }
+   },
+   "by_group": {
+    "cv-binary": {
+     "advice": {
+      "families": 1,
+      "mean": -0.47,
+      "ours_minus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "anchored": {
+      "families": 1,
+      "mean": -1.32,
+      "ours_minus": [
+       0.84,
+       0.84,
+       0.84
+      ]
+     },
+     "picker_cautious": {
+      "families": 1,
+      "mean": -0.03,
+      "ours_minus": [
+       -0.44,
+       -0.44,
+       -0.44
+      ]
+     },
+     "raw": {
+      "families": 1,
+      "mean": 0.0,
+      "ours_minus": [
+       -0.47,
+       -0.47,
+       -0.47
+      ]
+     },
+     "temperature": {
+      "families": 1,
+      "mean": -0.5,
+      "ours_minus": [
+       0.03,
+       0.03,
+       0.03
+      ]
+     }
+    },
+    "more classes": {},
+    "tabarena-binary": {
+     "advice": {
+      "families": 26,
+      "mean": -1.56,
+      "ours_minus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "anchored": {
+      "families": 26,
+      "mean": -1.97,
+      "ours_minus": [
+       0.42,
+       0.22,
+       0.63
+      ]
+     },
+     "picker_cautious": {
+      "families": 26,
+      "mean": -1.25,
+      "ours_minus": [
+       -0.31,
+       -0.58,
+       -0.07
+      ]
+     },
+     "raw": {
+      "families": 26,
+      "mean": 0.0,
+      "ours_minus": [
+       -1.56,
+       -3.14,
+       -0.49
+      ]
+     },
+     "temperature": {
+      "families": 26,
+      "mean": -0.6,
+      "ours_minus": [
+       -0.96,
+       -2.53,
+       0.03
+      ]
+     }
+    },
+    "tabrepo-binary": {
+     "advice": {
+      "families": 22,
+      "mean": -0.42,
+      "ours_minus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "anchored": {
+      "families": 22,
+      "mean": -0.54,
+      "ours_minus": [
+       0.13,
+       -0.03,
+       0.3
+      ]
+     },
+     "picker_cautious": {
+      "families": 22,
+      "mean": 0.21,
+      "ours_minus": [
+       -0.63,
+       -0.86,
+       -0.4
+      ]
+     },
+     "raw": {
+      "families": 22,
+      "mean": 0.0,
+      "ours_minus": [
+       -0.42,
+       -0.77,
+       -0.13
+      ]
+     },
+     "temperature": {
+      "families": 22,
+      "mean": 0.2,
+      "ours_minus": [
+       -0.61,
+       -1.02,
+       -0.25
+      ]
+     }
+    },
+    "two classes": {
+     "advice": {
+      "families": 44,
+      "mean": -1.05,
+      "ours_minus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "anchored": {
+      "families": 44,
+      "mean": -1.36,
+      "ours_minus": [
+       0.31,
+       0.17,
+       0.46
+      ]
+     },
+     "picker_cautious": {
+      "families": 44,
+      "mean": -0.61,
+      "ours_minus": [
+       -0.44,
+       -0.63,
+       -0.27
+      ]
+     },
+     "raw": {
+      "families": 44,
+      "mean": 0.0,
+      "ours_minus": [
+       -1.05,
+       -2.0,
+       -0.4
+      ]
+     },
+     "temperature": {
+      "families": 44,
+      "mean": -0.32,
+      "ours_minus": [
+       -0.73,
+       -1.66,
+       -0.14
+      ]
+     }
+    }
+   },
+   "by_size": {
+    "100": {
+     "brier": {
+      "advice": {
+       "families": 44,
+       "mean": -0.53,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": -0.97,
+       "ours_minus": [
+        0.44,
+        0.13,
+        0.76
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": 0.42,
+       "ours_minus": [
+        -0.95,
+        -1.46,
+        -0.5
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        -0.53,
+        -1.43,
+        0.0
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": 0.53,
+       "ours_minus": [
+        -1.07,
+        -2.06,
+        -0.34
+       ]
+      }
+     },
+     "worse": {
+      "advice": {
+       "families": 44,
+       "mean": 0.34,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": 46.91,
+       "ours_minus": [
+        -46.57,
+        -52.4,
+        -41.03
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": 10.99,
+       "ours_minus": [
+        -10.65,
+        -14.81,
+        -7.32
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        0.34,
+        0.08,
+        0.66
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": 65.73,
+       "ours_minus": [
+        -65.38,
+        -71.08,
+        -59.35
+       ]
+      }
+     },
+     "worse_by_1": {
+      "advice": {
+       "families": 44,
+       "mean": 0.23,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": 5.4,
+       "ours_minus": [
+        -5.17,
+        -7.64,
+        -3.03
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": 9.71,
+       "ours_minus": [
+        -9.49,
+        -13.25,
+        -6.43
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        0.23,
+        0.0,
+        0.51
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": 37.96,
+       "ours_minus": [
+        -37.73,
+        -43.34,
+        -31.98
+       ]
+      }
+     }
+    },
+    "1000": {
+     "brier": {
+      "advice": {
+       "families": 44,
+       "mean": -1.49,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": -1.71,
+       "ours_minus": [
+        0.22,
+        0.14,
+        0.31
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": -1.51,
+       "ours_minus": [
+        0.02,
+        -0.07,
+        0.11
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        -1.49,
+        -2.48,
+        -0.73
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": -0.93,
+       "ours_minus": [
+        -0.55,
+        -1.48,
+        0.02
+       ]
+      }
+     },
+     "worse": {
+      "advice": {
+       "families": 44,
+       "mean": 1.24,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": 30.23,
+       "ours_minus": [
+        -28.99,
+        -34.49,
+        -23.62
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": 7.29,
+       "ours_minus": [
+        -6.05,
+        -8.01,
+        -4.12
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        1.24,
+        0.36,
+        2.58
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": 42.99,
+       "ours_minus": [
+        -41.75,
+        -47.42,
+        -35.83
+       ]
+      }
+     },
+     "worse_by_1": {
+      "advice": {
+       "families": 44,
+       "mean": 0.76,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": 2.29,
+       "ours_minus": [
+        -1.53,
+        -2.59,
+        -0.7
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": 3.97,
+       "ours_minus": [
+        -3.2,
+        -4.69,
+        -1.79
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        0.76,
+        0.04,
+        2.0
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": 5.4,
+       "ours_minus": [
+        -4.64,
+        -6.75,
+        -2.83
+       ]
+      }
+     }
+    },
+    "300": {
+     "brier": {
+      "advice": {
+       "families": 44,
+       "mean": -1.13,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": -1.39,
+       "ours_minus": [
+        0.26,
+        0.13,
+        0.4
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": -0.73,
+       "ours_minus": [
+        -0.4,
+        -0.64,
+        -0.19
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        -1.13,
+        -2.11,
+        -0.42
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": -0.56,
+       "ours_minus": [
+        -0.57,
+        -1.49,
+        0.02
+       ]
+      }
+     },
+     "worse": {
+      "advice": {
+       "families": 44,
+       "mean": 0.43,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": 38.7,
+       "ours_minus": [
+        -38.27,
+        -43.39,
+        -33.17
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": 8.39,
+       "ours_minus": [
+        -7.96,
+        -10.27,
+        -5.77
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        0.43,
+        0.07,
+        0.89
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": 54.31,
+       "ours_minus": [
+        -53.88,
+        -59.32,
+        -48.0
+       ]
+      }
+     },
+     "worse_by_1": {
+      "advice": {
+       "families": 44,
+       "mean": 0.16,
+       "ours_minus": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "anchored": {
+       "families": 44,
+       "mean": 3.11,
+       "ours_minus": [
+        -2.95,
+        -4.83,
+        -1.37
+       ]
+      },
+      "picker_cautious": {
+       "families": 44,
+       "mean": 7.05,
+       "ours_minus": [
+        -6.88,
+        -8.98,
+        -4.92
+       ]
+      },
+      "raw": {
+       "families": 44,
+       "mean": 0.0,
+       "ours_minus": [
+        0.16,
+        0.0,
+        0.42
+       ]
+      },
+      "temperature": {
+       "families": 44,
+       "mean": 16.74,
+       "ours_minus": [
+        -16.58,
+        -20.6,
+        -12.72
+       ]
+      }
+     }
+    }
+   },
+   "calibration_error": {
+    "advice": {
+     "families": 44,
+     "mean": 0.55,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "anchored": {
+     "families": 44,
+     "mean": 0.4,
+     "ours_minus": [
+      0.15,
+      0.08,
+      0.22
+     ]
+    },
+    "picker_cautious": {
+     "families": 44,
+     "mean": 1.28,
+     "ours_minus": [
+      -0.73,
+      -1.0,
+      -0.49
+     ]
+    },
+    "raw": {
+     "families": 44,
+     "mean": 1.06,
+     "ours_minus": [
+      -0.51,
+      -0.98,
+      -0.18
+     ]
+    },
+    "temperature": {
+     "families": 44,
+     "mean": 0.9,
+     "ours_minus": [
+      -0.35,
+      -0.8,
+      -0.06
+     ]
+    }
+   },
+   "logloss": {
+    "advice": {
+     "families": 44,
+     "mean": -3.79,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "anchored": {
+     "families": 44,
+     "mean": -5.9,
+     "ours_minus": [
+      2.11,
+      1.27,
+      3.09
+     ]
+    },
+    "picker_cautious": {
+     "families": 44,
+     "mean": 0.76,
+     "ours_minus": [
+      -4.55,
+      -6.69,
+      -2.62
+     ]
+    },
+    "raw": {
+     "families": 44,
+     "mean": 0.0,
+     "ours_minus": [
+      -3.79,
+      -6.81,
+      -1.58
+     ]
+    },
+    "temperature": {
+     "families": 44,
+     "mean": -2.27,
+     "ours_minus": [
+      -1.52,
+      -3.59,
+      0.3
+     ]
+    }
+   },
+   "worse": {
+    "advice": {
+     "families": 44,
+     "mean": 0.67,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "anchored": {
+     "families": 44,
+     "mean": 38.62,
+     "ours_minus": [
+      -37.94,
+      -42.48,
+      -33.61
+     ]
+    },
+    "picker_cautious": {
+     "families": 44,
+     "mean": 8.89,
+     "ours_minus": [
+      -8.22,
+      -10.3,
+      -6.4
+     ]
+    },
+    "raw": {
+     "families": 44,
+     "mean": 0.0,
+     "ours_minus": [
+      0.67,
+      0.31,
+      1.15
+     ]
+    },
+    "temperature": {
+     "families": 44,
+     "mean": 54.34,
+     "ours_minus": [
+      -53.67,
+      -58.55,
+      -48.49
+     ]
+    }
+   },
+   "worse_by_1": {
+    "advice": {
+     "families": 44,
+     "mean": 0.38,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "anchored": {
+     "families": 44,
+     "mean": 3.6,
+     "ours_minus": [
+      -3.22,
+      -4.44,
+      -2.11
+     ]
+    },
+    "picker_cautious": {
+     "families": 44,
+     "mean": 6.91,
+     "ours_minus": [
+      -6.52,
+      -8.36,
+      -4.94
+     ]
+    },
+    "raw": {
+     "families": 44,
+     "mean": 0.0,
+     "ours_minus": [
+      0.38,
+      0.09,
+      0.83
+     ]
+    },
+    "temperature": {
+     "families": 44,
+     "mean": 20.03,
+     "ours_minus": [
+      -19.65,
+      -22.74,
+      -16.66
+     ]
+    }
+   },
+   "worse_by_5": {
+    "advice": {
+     "families": 44,
+     "mean": 0.08,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "anchored": {
+     "families": 44,
+     "mean": 0.79,
+     "ours_minus": [
+      -0.71,
+      -1.21,
+      -0.3
+     ]
+    },
+    "picker_cautious": {
+     "families": 44,
+     "mean": 3.31,
+     "ours_minus": [
+      -3.24,
+      -3.97,
+      -2.53
+     ]
+    },
+    "raw": {
+     "families": 44,
+     "mean": 0.0,
+     "ours_minus": [
+      0.08,
+      0.0,
+      0.17
+     ]
+    },
+    "temperature": {
+     "families": 44,
+     "mean": 3.31,
+     "ours_minus": [
+      -3.24,
+      -4.41,
+      -2.19
+     ]
+    }
+   }
+  },
+  "said": {
+   "100": {
+    "adjust": {
+     "fits": 41,
+     "helped": 82.9,
+     "mean": -18.3,
+     "worst": 18.1
+    },
+    "cannot check": {
+     "fits": 50,
+     "helped": 52.0,
+     "mean": -0.05,
+     "worst": 0.25
+    },
+    "leave alone": {
+     "fits": 139,
+     "helped": 53.2,
+     "mean": 0.14,
+     "worst": 12.02
+    },
+    "no clear gain": {
+     "fits": 1219,
+     "helped": 52.8,
+     "mean": -0.54,
+     "worst": 35.97
+    }
+   },
+   "1000": {
+    "adjust": {
+     "fits": 171,
+     "helped": 91.2,
+     "mean": -13.3,
+     "worst": 4.12
+    },
+    "leave alone": {
+     "fits": 79,
+     "helped": 53.2,
+     "mean": -0.01,
+     "worst": 0.14
+    },
+    "no clear gain": {
+     "fits": 1199,
+     "helped": 67.8,
+     "mean": -0.27,
+     "worst": 7.22
+    }
+   },
+   "300": {
+    "adjust": {
+     "fits": 87,
+     "helped": 92.0,
+     "mean": -20.06,
+     "worst": 3.0
+    },
+    "cannot check": {
+     "fits": 8,
+     "helped": 87.5,
+     "mean": -0.02,
+     "worst": 0.0
+    },
+    "leave alone": {
+     "fits": 134,
+     "helped": 53.0,
+     "mean": -0.02,
+     "worst": 0.23
+    },
+    "no clear gain": {
+     "fits": 1220,
+     "helped": 60.6,
+     "mean": -0.32,
+     "worst": 7.93
+    }
+   },
+   "all": {
+    "adjust": {
+     "fits": 299,
+     "helped": 90.3,
+     "mean": -15.95,
+     "worst": 18.1
+    },
+    "cannot check": {
+     "fits": 58,
+     "helped": 56.9,
+     "mean": -0.05,
+     "worst": 0.25
+    },
+    "leave alone": {
+     "fits": 352,
+     "helped": 53.1,
+     "mean": 0.04,
+     "worst": 12.02
+    },
+    "no clear gain": {
+     "fits": 3638,
+     "helped": 60.4,
+     "mean": -0.38,
+     "worst": 35.97
+    }
+   }
+  },
+  "tasks": 483
+ },
  "brier": {
   "anchored": {
    "families": 67,
@@ -90,6 +1107,15 @@
     -0.73
    ]
   },
+  "picker_cautious + svs": {
+   "families": 67,
+   "mean": -3.33,
+   "ours_minus": [
+    -0.72,
+    -1.09,
+    -0.31
+   ]
+  },
   "platt": {
    "families": 67,
    "mean": 2.22,
@@ -173,6 +1199,188 @@
   }
  },
  "by_group": {
+  "boosted trees": {
+   "anchored": {
+    "families": 38,
+    "mean": -0.2,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 38,
+    "mean": 4.22,
+    "ours_minus": [
+     -4.42,
+     -5.56,
+     -3.44
+    ]
+   },
+   "isotonic": {
+    "families": 38,
+    "mean": 7.53,
+    "ours_minus": [
+     -7.73,
+     -9.24,
+     -6.28
+    ]
+   },
+   "no_averaging": {
+    "families": 38,
+    "mean": 1.31,
+    "ours_minus": [
+     -1.51,
+     -2.13,
+     -0.85
+    ]
+   },
+   "no_bends": {
+    "families": 38,
+    "mean": -0.14,
+    "ours_minus": [
+     -0.06,
+     -0.28,
+     0.06
+    ]
+   },
+   "no_class_terms": {
+    "families": 38,
+    "mean": -0.2,
+    "ours_minus": [
+     0.0,
+     -0.03,
+     0.03
+    ]
+   },
+   "no_keep": {
+    "families": 38,
+    "mean": -0.13,
+    "ours_minus": [
+     -0.07,
+     -0.13,
+     0.0
+    ]
+   },
+   "no_prior": {
+    "families": 38,
+    "mean": 4.17,
+    "ours_minus": [
+     -4.37,
+     -6.08,
+     -2.95
+    ]
+   },
+   "picker": {
+    "families": 38,
+    "mean": 1.73,
+    "ours_minus": [
+     -1.93,
+     -2.39,
+     -1.48
+    ]
+   },
+   "picker_cautious": {
+    "families": 38,
+    "mean": 0.54,
+    "ours_minus": [
+     -0.74,
+     -1.02,
+     -0.47
+    ]
+   },
+   "picker_cautious + svs": {
+    "families": 38,
+    "mean": 0.8,
+    "ours_minus": [
+     -1.0,
+     -1.4,
+     -0.64
+    ]
+   },
+   "platt": {
+    "families": 38,
+    "mean": 6.09,
+    "ours_minus": [
+     -6.29,
+     -9.58,
+     -3.69
+    ]
+   },
+   "quadratic": {
+    "families": 22,
+    "mean": 3.66,
+    "ours_minus": [
+     -3.59,
+     -4.53,
+     -2.67
+    ]
+   },
+   "quadratic + sms": {
+    "families": 38,
+    "mean": 3.16,
+    "ours_minus": [
+     -3.36,
+     -4.09,
+     -2.66
+    ]
+   },
+   "quadratic + svs": {
+    "families": 38,
+    "mean": 2.48,
+    "ours_minus": [
+     -2.68,
+     -3.41,
+     -2.0
+    ]
+   },
+   "raw": {
+    "families": 38,
+    "mean": 0.0,
+    "ours_minus": [
+     -0.2,
+     -0.6,
+     0.09
+    ]
+   },
+   "sms": {
+    "families": 16,
+    "mean": 2.47,
+    "ours_minus": [
+     -3.05,
+     -4.11,
+     -2.03
+    ]
+   },
+   "svs": {
+    "families": 16,
+    "mean": 0.85,
+    "ours_minus": [
+     -1.42,
+     -2.15,
+     -0.8
+    ]
+   },
+   "temperature": {
+    "families": 38,
+    "mean": 0.49,
+    "ours_minus": [
+     -0.69,
+     -0.95,
+     -0.46
+    ]
+   },
+   "venn_abers": {
+    "families": 22,
+    "mean": 7.48,
+    "ours_minus": [
+     -7.4,
+     -8.36,
+     -6.43
+    ]
+   }
+  },
   "cv-binary": {
    "anchored": {
     "families": 1,
@@ -256,6 +1464,15 @@
     ]
    },
    "picker_cautious": {
+    "families": 1,
+    "mean": -0.03,
+    "ours_minus": [
+     -1.29,
+     -1.29,
+     -1.29
+    ]
+   },
+   "picker_cautious + svs": {
     "families": 1,
     "mean": -0.03,
     "ours_minus": [
@@ -419,6 +1636,15 @@
      -2.83
     ]
    },
+   "picker_cautious + svs": {
+    "families": 4,
+    "mean": -33.09,
+    "ours_minus": [
+     3.45,
+     0.39,
+     6.44
+    ]
+   },
    "platt": {
     "families": 4,
     "mean": -26.53,
@@ -574,6 +1800,15 @@
      -0.78
     ]
    },
+   "picker_cautious + svs": {
+    "families": 25,
+    "mean": -8.07,
+    "ours_minus": [
+     -0.65,
+     -1.61,
+     0.46
+    ]
+   },
    "platt": {
     "families": 25,
     "mean": 3.71,
@@ -635,6 +1870,188 @@
      -1.22,
      -1.94,
      -0.64
+    ]
+   }
+  },
+  "no software defects": {
+   "anchored": {
+    "families": 65,
+    "mean": -4.16,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 65,
+    "mean": -0.34,
+    "ours_minus": [
+     -3.82,
+     -4.63,
+     -3.11
+    ]
+   },
+   "isotonic": {
+    "families": 65,
+    "mean": 3.22,
+    "ours_minus": [
+     -7.38,
+     -8.36,
+     -6.43
+    ]
+   },
+   "no_averaging": {
+    "families": 65,
+    "mean": -2.72,
+    "ours_minus": [
+     -1.44,
+     -1.83,
+     -1.04
+    ]
+   },
+   "no_bends": {
+    "families": 65,
+    "mean": -3.98,
+    "ours_minus": [
+     -0.17,
+     -0.35,
+     -0.03
+    ]
+   },
+   "no_class_terms": {
+    "families": 65,
+    "mean": -4.03,
+    "ours_minus": [
+     -0.13,
+     -0.3,
+     -0.01
+    ]
+   },
+   "no_keep": {
+    "families": 65,
+    "mean": -4.12,
+    "ours_minus": [
+     -0.04,
+     -0.08,
+     0.01
+    ]
+   },
+   "no_prior": {
+    "families": 65,
+    "mean": -0.73,
+    "ours_minus": [
+     -3.43,
+     -4.42,
+     -2.57
+    ]
+   },
+   "picker": {
+    "families": 65,
+    "mean": -2.17,
+    "ours_minus": [
+     -1.98,
+     -2.36,
+     -1.65
+    ]
+   },
+   "picker_cautious": {
+    "families": 65,
+    "mean": -3.05,
+    "ours_minus": [
+     -1.11,
+     -1.67,
+     -0.73
+    ]
+   },
+   "picker_cautious + svs": {
+    "families": 65,
+    "mean": -3.43,
+    "ours_minus": [
+     -0.73,
+     -1.1,
+     -0.3
+    ]
+   },
+   "platt": {
+    "families": 65,
+    "mean": 2.23,
+    "ours_minus": [
+     -6.39,
+     -9.46,
+     -3.91
+    ]
+   },
+   "quadratic": {
+    "families": 42,
+    "mean": 1.74,
+    "ours_minus": [
+     -3.25,
+     -3.75,
+     -2.78
+    ]
+   },
+   "quadratic + sms": {
+    "families": 65,
+    "mean": -1.49,
+    "ours_minus": [
+     -2.67,
+     -3.3,
+     -1.99
+    ]
+   },
+   "quadratic + svs": {
+    "families": 65,
+    "mean": -1.9,
+    "ours_minus": [
+     -2.26,
+     -2.82,
+     -1.66
+    ]
+   },
+   "raw": {
+    "families": 65,
+    "mean": 0.0,
+    "ours_minus": [
+     -4.16,
+     -7.07,
+     -1.95
+    ]
+   },
+   "sms": {
+    "families": 25,
+    "mean": -6.97,
+    "ours_minus": [
+     -1.55,
+     -3.06,
+     0.1
+    ]
+   },
+   "svs": {
+    "families": 25,
+    "mean": -8.07,
+    "ours_minus": [
+     -0.46,
+     -1.54,
+     0.78
+    ]
+   },
+   "temperature": {
+    "families": 65,
+    "mean": -3.03,
+    "ours_minus": [
+     -1.12,
+     -1.8,
+     -0.65
+    ]
+   },
+   "venn_abers": {
+    "families": 42,
+    "mean": 5.23,
+    "ours_minus": [
+     -6.73,
+     -7.43,
+     -6.08
     ]
    }
   },
@@ -721,6 +2138,15 @@
     ]
    },
    "picker_cautious": {
+    "families": 26,
+    "mean": -1.25,
+    "ours_minus": [
+     -0.72,
+     -0.93,
+     -0.54
+    ]
+   },
+   "picker_cautious + svs": {
     "families": 26,
     "mean": -1.25,
     "ours_minus": [
@@ -884,6 +2310,15 @@
      -0.05
     ]
    },
+   "picker_cautious + svs": {
+    "families": 5,
+    "mean": 0.43,
+    "ours_minus": [
+     -0.48,
+     -1.1,
+     -0.0
+    ]
+   },
    "platt": {
     "families": 5,
     "mean": 2.6,
@@ -1031,6 +2466,15 @@
     ]
    },
    "picker_cautious": {
+    "families": 22,
+    "mean": 0.21,
+    "ours_minus": [
+     -0.75,
+     -1.04,
+     -0.47
+    ]
+   },
+   "picker_cautious + svs": {
     "families": 22,
     "mean": 0.21,
     "ours_minus": [
@@ -1194,6 +2638,15 @@
      -0.6
     ]
    },
+   "picker_cautious + svs": {
+    "families": 16,
+    "mean": -4.47,
+    "ours_minus": [
+     -1.72,
+     -2.58,
+     -1.02
+    ]
+   },
    "platt": {
     "families": 16,
     "mean": 11.61,
@@ -1341,6 +2794,15 @@
     ]
    },
    "picker_cautious": {
+    "families": 44,
+    "mean": -0.61,
+    "ours_minus": [
+     -0.75,
+     -0.93,
+     -0.57
+    ]
+   },
+   "picker_cautious + svs": {
     "families": 44,
     "mean": -0.61,
     "ours_minus": [
@@ -1505,6 +2967,15 @@
       -0.34,
       -0.7,
       -0.09
+     ]
+    },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": -4.96,
+     "ours_minus": [
+      -0.27,
+      -0.76,
+      0.06
      ]
     },
     "platt": {
@@ -1680,6 +3151,15 @@
       19.46
      ]
     },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 15.39,
+     "ours_minus": [
+      9.48,
+      4.24,
+      14.98
+     ]
+    },
     "platt": {
      "families": 67,
      "mean": 35.48,
@@ -1851,6 +3331,15 @@
       -1.19,
       -2.3,
       -0.17
+     ]
+    },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 3.32,
+     "ours_minus": [
+      -1.4,
+      -2.64,
+      -0.36
      ]
     },
     "platt": {
@@ -2028,6 +3517,15 @@
       -1.26
      ]
     },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": -2.03,
+     "ours_minus": [
+      -1.41,
+      -1.94,
+      -0.85
+     ]
+    },
     "platt": {
      "families": 67,
      "mean": 9.94,
@@ -2201,6 +3699,15 @@
       37.91
      ]
     },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 29.13,
+     "ours_minus": [
+      16.38,
+      8.31,
+      24.35
+     ]
+    },
     "platt": {
      "families": 67,
      "mean": 86.47,
@@ -2372,6 +3879,15 @@
       -7.26,
       -11.99,
       -3.14
+     ]
+    },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 21.12,
+     "ours_minus": [
+      -16.36,
+      -22.56,
+      -10.63
      ]
     },
     "platt": {
@@ -2549,6 +4065,15 @@
       -0.21
      ]
     },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": -4.38,
+     "ours_minus": [
+      -0.2,
+      -0.6,
+      0.19
+     ]
+    },
     "platt": {
      "families": 67,
      "mean": -3.31,
@@ -2722,6 +4247,15 @@
       27.61
      ]
     },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 20.17,
+     "ours_minus": [
+      10.2,
+      3.68,
+      16.45
+     ]
+    },
     "platt": {
      "families": 67,
      "mean": 55.37,
@@ -2893,6 +4427,15 @@
       -2.51,
       -5.09,
       -0.62
+     ]
+    },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 7.73,
+     "ours_minus": [
+      -5.56,
+      -8.49,
+      -2.99
      ]
     },
     "platt": {
@@ -3070,6 +4613,15 @@
       -0.57
      ]
     },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": -3.58,
+     "ours_minus": [
+      -0.55,
+      -0.9,
+      -0.14
+     ]
+    },
     "platt": {
      "families": 67,
      "mean": 0.01,
@@ -3241,6 +4793,15 @@
       29.27,
       24.71,
       34.06
+     ]
+    },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 23.95,
+     "ours_minus": [
+      13.1,
+      6.2,
+      19.97
      ]
     },
     "platt": {
@@ -3416,6 +4977,15 @@
       -1.68
      ]
     },
+    "picker_cautious + svs": {
+     "families": 67,
+     "mean": 13.78,
+     "ours_minus": [
+      -11.02,
+      -14.96,
+      -7.38
+     ]
+    },
     "platt": {
      "families": 67,
      "mean": 53.02,
@@ -3589,6 +5159,15 @@
     -0.82,
     -1.14,
     -0.57
+   ]
+  },
+  "picker_cautious + svs": {
+   "families": 67,
+   "mean": 1.48,
+   "ours_minus": [
+    -0.62,
+    -0.88,
+    -0.36
    ]
   },
   "platt": {
@@ -3791,6 +5370,15 @@
     -7.12
    ]
   },
+  "picker_cautious + svs": {
+   "families": 67,
+   "mean": -25.69,
+   "ours_minus": [
+    -4.85,
+    -6.87,
+    -2.5
+   ]
+  },
   "platt": {
    "families": 67,
    "mean": -13.13,
@@ -3872,6 +5460,10 @@
     -12.97
    ]
   }
+ },
+ "spread": {
+  "median": -0.58,
+  "without_five_largest": -1.51
  },
  "worse": {
   "anchored": {
@@ -3962,6 +5554,15 @@
     28.0,
     23.81,
     32.23
+   ]
+  },
+  "picker_cautious + svs": {
+   "families": 67,
+   "mean": 24.42,
+   "ours_minus": [
+    13.23,
+    6.65,
+    19.69
    ]
   },
   "platt": {
@@ -4137,6 +5738,15 @@
     -2.38
    ]
   },
+  "picker_cautious + svs": {
+   "families": 67,
+   "mean": 14.21,
+   "ours_minus": [
+    -10.98,
+    -14.74,
+    -7.51
+   ]
+  },
   "platt": {
    "families": 67,
    "mean": 51.61,
@@ -4216,6 +5826,188 @@
     -74.78,
     -78.0,
     -71.31
+   ]
+  }
+ },
+ "worse_by_5": {
+  "anchored": {
+   "families": 67,
+   "mean": 0.6,
+   "ours_minus": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "beta": {
+   "families": 67,
+   "mean": 20.12,
+   "ours_minus": [
+    -19.52,
+    -22.41,
+    -16.86
+   ]
+  },
+  "isotonic": {
+   "families": 67,
+   "mean": 39.61,
+   "ours_minus": [
+    -39.01,
+    -43.3,
+    -34.46
+   ]
+  },
+  "no_averaging": {
+   "families": 67,
+   "mean": 10.53,
+   "ours_minus": [
+    -9.93,
+    -12.17,
+    -7.82
+   ]
+  },
+  "no_bends": {
+   "families": 67,
+   "mean": 0.45,
+   "ours_minus": [
+    0.15,
+    -0.03,
+    0.39
+   ]
+  },
+  "no_class_terms": {
+   "families": 67,
+   "mean": 0.56,
+   "ours_minus": [
+    0.04,
+    -0.11,
+    0.21
+   ]
+  },
+  "no_keep": {
+   "families": 67,
+   "mean": 1.01,
+   "ours_minus": [
+    -0.41,
+    -0.68,
+    -0.18
+   ]
+  },
+  "no_prior": {
+   "families": 67,
+   "mean": 18.79,
+   "ours_minus": [
+    -18.19,
+    -21.83,
+    -14.84
+   ]
+  },
+  "picker": {
+   "families": 67,
+   "mean": 10.55,
+   "ours_minus": [
+    -9.95,
+    -11.41,
+    -8.51
+   ]
+  },
+  "picker_cautious": {
+   "families": 67,
+   "mean": 3.43,
+   "ours_minus": [
+    -2.83,
+    -3.77,
+    -2.05
+   ]
+  },
+  "picker_cautious + svs": {
+   "families": 67,
+   "mean": 4.44,
+   "ours_minus": [
+    -3.84,
+    -5.07,
+    -2.74
+   ]
+  },
+  "platt": {
+   "families": 67,
+   "mean": 25.35,
+   "ours_minus": [
+    -24.75,
+    -29.9,
+    -20.09
+   ]
+  },
+  "quadratic": {
+   "families": 44,
+   "mean": 19.84,
+   "ours_minus": [
+    -19.05,
+    -22.08,
+    -16.18
+   ]
+  },
+  "quadratic + sms": {
+   "families": 67,
+   "mean": 18.74,
+   "ours_minus": [
+    -18.14,
+    -20.81,
+    -15.59
+   ]
+  },
+  "quadratic + svs": {
+   "families": 67,
+   "mean": 15.21,
+   "ours_minus": [
+    -14.61,
+    -17.28,
+    -12.11
+   ]
+  },
+  "raw": {
+   "families": 67,
+   "mean": 0.0,
+   "ours_minus": [
+    0.6,
+    0.29,
+    0.98
+   ]
+  },
+  "sms": {
+   "families": 25,
+   "mean": 16.24,
+   "ours_minus": [
+    -16.01,
+    -20.98,
+    -11.16
+   ]
+  },
+  "svs": {
+   "families": 25,
+   "mean": 6.5,
+   "ours_minus": [
+    -6.28,
+    -9.08,
+    -3.69
+   ]
+  },
+  "temperature": {
+   "families": 67,
+   "mean": 3.51,
+   "ours_minus": [
+    -2.91,
+    -3.92,
+    -1.99
+   ]
+  },
+  "venn_abers": {
+   "families": 44,
+   "mean": 42.79,
+   "ours_minus": [
+    -42.0,
+    -45.58,
+    -38.17
    ]
   }
  }

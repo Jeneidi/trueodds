@@ -7,7 +7,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "bench"))
-from trueodds import Anchored  # noqa: E402
+from trueodds import Anchored, check  # noqa: E402
 import report  # noqa: E402
 import shift  # noqa: E402
 
@@ -30,6 +30,12 @@ class AnchoredTests(unittest.TestCase):
         fixed = Anchored().fit(p, y).predict(np.array([0.1, 0.5, 0.9]))
         truth = 1 / (1 + np.exp(-0.4 * np.log(np.array([0.1, 0.5, 0.9]) / np.array([0.9, 0.5, 0.1]))))
         np.testing.assert_allclose(fixed, truth, atol=0.02)
+
+    def test_the_check_tells_bad_odds_from_good(self):
+        self.assertEqual(check(*cases(1000, 0.4))["advice"], "adjust")
+        self.assertNotEqual(check(*cases(1000, 1))["advice"], "adjust")
+        with self.assertRaises(ValueError):
+            check([0.5] * 60, [1] + [0] * 59)
 
     def test_many_classes_and_a_class_never_seen(self):
         rng = np.random.default_rng(1)

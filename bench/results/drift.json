@@ -1572,5 +1572,97 @@
     10.0
    ]
   }
+ },
+ "worse_by_5": {
+  "chained anchored": {
+   "families": 10,
+   "mean": 3.33,
+   "ours_minus": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fresh anchored": {
+   "families": 10,
+   "mean": 4.67,
+   "ours_minus": [
+    -1.33,
+    -2.67,
+    0.0
+   ]
+  },
+  "fresh beta": {
+   "families": 10,
+   "mean": 8.67,
+   "ours_minus": [
+    -5.33,
+    -9.0,
+    -2.0
+   ]
+  },
+  "fresh isotonic": {
+   "families": 10,
+   "mean": 21.33,
+   "ours_minus": [
+    -18.0,
+    -28.67,
+    -9.0
+   ]
+  },
+  "fresh temperature": {
+   "families": 10,
+   "mean": 3.33,
+   "ours_minus": [
+    0.0,
+    -7.0,
+    8.67
+   ]
+  },
+  "old anchored": {
+   "families": 10,
+   "mean": 0.0,
+   "ours_minus": [
+    3.33,
+    0.0,
+    10.0
+   ]
+  },
+  "old beta": {
+   "families": 10,
+   "mean": 0.0,
+   "ours_minus": [
+    3.33,
+    0.0,
+    10.0
+   ]
+  },
+  "pooled anchored": {
+   "families": 10,
+   "mean": 0.0,
+   "ours_minus": [
+    3.33,
+    0.0,
+    10.0
+   ]
+  },
+  "pooled beta": {
+   "families": 10,
+   "mean": 0.0,
+   "ours_minus": [
+    3.33,
+    0.0,
+    10.0
+   ]
+  },
+  "raw": {
+   "families": 10,
+   "mean": 0.0,
+   "ours_minus": [
+    3.33,
+    0.0,
+    10.0
+   ]
+  }
  }
 }

@@ -58,7 +58,8 @@
         <span class="line"><span>Can you trust</span></span>
         <span class="line"><span>the odds?</span></span>
       </h1>
-      <p class="lead hero-sub">Fixing a model’s odds with a small sample often makes them worse. With 100 to 1,000 past cases, a common fix made them clearly worse 72% of the time. TrueOdds did so 3% of the time, and cut the average error.</p>
+      <p class="lead hero-sub">Fixing a model’s odds with a small sample often makes them worse. With 100 to 1,000 past cases, a common fix made them clearly worse 72% of the time. The best rivals did so 8% to 14% of the time, and TrueOdds 3% of the time.</p>
+      <p class="annotation">Clearly worse means the error (Brier score, summed over classes) rose by more than 0.001.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#check">Check your model</a>
         <a class="btn btn-ghost" href="#results">See the test</a>
@@ -245,12 +246,14 @@
       <div class="wrap split">
         <div>
           <h2 id="check-title" class="h2">Should you adjust your model?</h2>
-          <p class="prose">Paste what your model said and what happened. You get one answer: adjust the odds or leave them alone. If adjusting helps, you can download the new odds.</p>
+          <p class="prose">Paste what your model said and what happened. You get one answer: adjust the odds or leave them alone. You can also download the new odds.</p>
+          <p class="prose">We tested this advice on 483 models. When it said adjust, the correction helped on new cases 90% of the time (83% with 100 past cases). Following it made a model worse in 0.7% of tries. It is careful, so it often says there is no clear gain.</p>
           <p class="prose">Everything runs in your browser. Nothing is uploaded. Works for yes or no outcomes with 50 to 20,000 cases. The Python version also takes more than two outcomes.</p>
         </div>
         <form id="own-form" class="own-form">
           <label class="label" for="own-cases">One case per line: probability, outcome (1 or 0)</label>
-          <textarea id="own-cases" class="control mono" rows="7" spellcheck="false" autocomplete="off" placeholder="0.73,1&#10;0.12,0&#10;0.55,0"></textarea>
+          <p class="annotation" id="own-format">CSV exports work too. If there are more columns, name two of them probability and outcome.</p>
+          <textarea id="own-cases" aria-describedby="own-format" class="control mono" rows="7" spellcheck="false" autocomplete="off" placeholder="0.73,1&#10;0.12,0&#10;0.55,0"></textarea>
           <label class="label" for="own-file">Or open a CSV file</label>
           <input id="own-file" class="control" type="file" accept=".csv,.txt,text/csv,text/plain">
           <div class="own-actions">
@@ -264,12 +267,13 @@
               <div><span>Error after</span><strong id="own-after"></strong></div>
             </div>
             <p id="own-range" class="annotation"></p>
-            <p class="annotation">Error is the Brier score times 1,000. Lower is better.</p>
+            <p class="annotation">Error is the Brier score times 1,000, summed over both outcomes, on the same scale as the results below. Lower is better.</p>
             <table class="data-table" id="own-map">
               <caption>What each original chance becomes</caption>
               <thead><tr><th scope="col">Your model says</th><th scope="col">Adjusted</th></tr></thead>
               <tbody></tbody>
             </table>
+            <p id="own-order" class="annotation" hidden>In places the adjusted odds go down while yours go up. That is not a slip. Your past cases lean that way, though with few cases it can be chance. We tried forcing a steady rise and it added error on development data.</p>
             <a class="btn btn-ghost" id="own-download" download="adjusted-odds.csv" href="#check">Download adjusted odds</a>
           </div>
         </form>
@@ -292,6 +296,7 @@
             <thead><tr><th scope="col">Method</th><th scope="col">Change in error</th><th scope="col">Made worse</th><th scope="col">Clearly worse</th></tr></thead>
             <tbody>
               <tr><th scope="row">TrueOdds</th><td>-4.05</td><td>38%</td><td>3%</td></tr>
+              <tr><th scope="row">Strongest rival: the next method for two classes, vector scaling above two</th><td>-3.33</td><td>24%</td><td>14%</td></tr>
               <tr><th scope="row">Best of five by cross-validation, only if clearly better</th><td>-2.96</td><td>10%</td><td>8%</td></tr>
               <tr><th scope="row">Temperature scaling</th><td>-2.94</td><td>52%</td><td>19%</td></tr>
               <tr><th scope="row">Quadratic and vector scaling</th><td>-1.70</td><td>62%</td><td>39%</td></tr>
@@ -301,7 +306,7 @@
             </tbody>
           </table>
         </div>
-        <p class="annotation">Error is the Brier score times 1,000, summed over classes. Lower is better. Clearly worse means by more than 1 point. TrueOdds leads the closest method by 1.09 points (95% range 0.73 to 1.65).</p>
+        <p class="annotation">Error is the Brier score times 1,000, summed over classes. Lower is better. Clearly worse means by more than 1 point. These numbers are for always applying the correction. TrueOdds leads the strongest rival by 0.72 points (95% range 0.31 to 1.09).</p>
       </div>
     </section>
 
@@ -338,6 +343,8 @@
       <div class="wrap split">
         <h2 id="limitations-title" class="h2">What these results do not prove</h2>
         <ul class="limitations-list">
+          <li>On boosted trees the average gain was 0.2 points and not clear (95% range -0.09 to 0.60). The other fixes made them worse on average.</li>
+          <li>Half the dataset families gained less than 0.6 points. The big gains come from models that start badly calibrated.</li>
           <li>TrueOdds still made the model worse 38% of the time, mostly by a little. It is safer, not free.</li>
           <li>With more than two outcomes, structured vector scaling comes close. On four vision datasets it did better.</li>
           <li>With thousands of past cases the best published methods do about as well.</li>

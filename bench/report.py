@@ -5,12 +5,18 @@ import gzip
 import json
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 
 SMALL = (100, 300, 1000)
-# The best-ranked published methods cover two classes or more than two, so they are joined.
-JOINED = {"quadratic + sms": ("quadratic", "sms"), "quadratic + svs": ("quadratic", "svs")}
+BOOSTED = ("CatBoost", "LightGBM", "XGBoost")
+# NASA software defect sets. Another one, pc2, is on the development side.
+SOFTWARE_DEFECTS = ("mc\\d", "jm1")
+# The best-ranked published methods cover two classes or more than two, so they are joined: (two, more).
+# The last pair was put together by a reviewer after the results were known. It is the closest rival.
+JOINED = {"quadratic + sms": ("quadratic", "sms"), "quadratic + svs": ("quadratic", "svs"),
+          "picker_cautious + svs": ("picker_cautious", "svs")}
 
 
 def read(path):
@@ -20,7 +26,8 @@ def read(path):
         r["size"], r["classes"] = int(r["size"]), int(r["classes"])
         for k in ("brier", "logloss", "cal_error"):
             r[k] = float(r[k])
-    extra = [{**r, "method": name} for name, parts in JOINED.items() for r in rows if r["method"] in parts]
+    extra = [{**r, "method": name} for name, parts in JOINED.items() for r in rows
+             if r["method"] == parts[r["classes"] > 2]]
     return rows + extra
 
 
@@ -77,15 +84,45 @@ def summarise(rows, ours="anchored"):
         "calibration_error": lambda r: 1000 * r["cal_error"],
         "worse": lambda r: 100.0 * (r["gain"] > 1e-9),
         "worse_by_1": lambda r: 100.0 * (r["gain"] > 1),
+        "worse_by_5": lambda r: 100.0 * (r["gain"] > 5),
     }
     out = {name: compare(rows, f, ours) for name, f in views.items()}
     sizes = sorted({r["size"] for r in rows})
     out["by_size"] = {str(s): {n: compare(rows, views[n], ours, (s,)) for n in ("brier", "worse", "worse_by_1")}
                       for s in sizes}
     groups = {"two classes": lambda r: r["classes"] == 2, "more classes": lambda r: r["classes"] > 2}
+    if ours == "anchored":
+        groups["boosted trees"] = lambda r: r["model"] in BOOSTED
+        groups["no software defects"] = lambda r: r["family"] not in SOFTWARE_DEFECTS
     for source in sorted({r["source"] for r in rows}):
         groups[source] = lambda r, source=source: r["source"] == source
     out["by_group"] = {g: compare([r for r in rows if keep(r)], views["brier"], ours) for g, keep in groups.items()}
+    return out
+
+
+def spread(rows, method="anchored"):
+    """How uneven the gain is across families. Needs the gains that summarise() adds."""
+    gains = sorted(by_family([r for r in rows if r["method"] == method], lambda r: r["gain"])[method].values())
+    return {"median": round(float(np.median(gains)), 2),
+            "without_five_largest": round(float(np.mean(gains[5:])), 2)}
+
+
+def advice(rows, path):
+    """The site's check as its own policy: correct only when it says adjust. Two classes."""
+    key = ("source", "dataset", "model", "size", "repeat")
+    with gzip.open(path, "rt") as handle:
+        said = {tuple(r[k] for k in key): r["advice"] for r in csv.DictReader(handle)}
+    rows = [{**r, "said": said[tuple(str(r[k]) for k in key)]} for r in rows
+            if r["classes"] == 2 and r["size"] in SMALL and r["method"] in ("raw", "anchored", "picker_cautious", "temperature")]
+    follow = [{**r, "method": "advice"} for r in rows
+              if r["method"] == ("anchored" if r["said"] == "adjust" else "raw")]
+    out = {"tasks": len({tuple(r[k] for k in key[:3]) for r in rows}), "policies": summarise(rows + follow, "advice"), "said": {}}
+    for size in ("all", *SMALL):
+        fits = [r for r in rows if r["method"] == "anchored" and size in ("all", r["size"])]
+        out["said"][str(size)] = {
+            word: {"fits": len(g), "helped": round(100 * float(np.mean([v < 0 for v in g])), 1),
+                   "mean": round(float(np.mean(g)), 2), "worst": round(max(g), 2)}
+            for word in sorted({r["said"] for r in fits}) if (g := [r["gain"] for r in fits if r["said"] == word])}
     return out
 
 
@@ -105,7 +142,15 @@ if __name__ == "__main__":
         result["calibration_error_removed"] = {
             m: share_removed(all_rows, m) for m in ("anchored", "temperature", "picker_cautious", "beta", "isotonic")}
         print(result["calibration_error_removed"])
-    for name in ("brier", "logloss", "calibration_error", "worse", "worse_by_1"):
+        result["spread"] = spread(all_rows)
+        print(result["spread"])
+        saved = Path(paths[0]).with_name("advice.csv.gz")
+        if saved.exists():
+            result["advice"] = advice(all_rows, saved)
+            print(json.dumps(result["advice"]["said"], indent=1))
+            for name in ("brier", "worse", "worse_by_1", "worse_by_5"):
+                show(f"advice policy, two classes, {name}", result["advice"]["policies"][name])
+    for name in ("brier", "logloss", "calibration_error", "worse", "worse_by_1", "worse_by_5"):
         show(name, result[name])
     for size, tables in result["by_size"].items():
         show(f"brier, labels {size}", tables["brier"])

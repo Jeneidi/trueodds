@@ -96,3 +96,13 @@ Reported: the average change, the share made worse, how often it says "adjust", 
 
 **3. Reporting only, from saved scores.** Boosted trees alone, the median family, the result without the
 software defect families that touch both sides, and the shares worse by more than 5 points.
+
+### Outcome on development data, written before the final advice run
+
+- **Order: dropped.** Forcing the curve to rise changed 38 of 1,200 fits and added 0.07 points (0.00 to 0.19) at 100 to 1,000 labels.
+  The top of the interval is above the 0.05 limit. Almost all of it is one linear model that really does rank some
+  cases backwards. The method stays exactly as frozen for the first final run, so no published number changes. The tested code is
+  in commit 2c048cc. The page now explains the effect when it shows.
+- **Advice: unchanged.** Correcting only on "adjust" gave -3.02 points against -3.17 for always correcting, and -1.98 for the
+  cautious picker. It made the model worse in 1.6% of fits against 40%. "Adjust" was right in 86% of 125 fits, 74% with 100 labels.
+  The final two-class tasks are scored next, once, with the same rule.

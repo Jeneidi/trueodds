@@ -151,7 +151,6 @@ METHODS = {
     "picker": picker(brier),
     "picker_cautious": picker(brier, cautious=True),
     "anchored": anchored(),
-    "anchored_first": anchored(ordered=False),  # as frozen for the first final run, before the order fix
     # The method with one part taken out at a time.
     "no_prior": anchored(scales=[30.0], bends=[0.0], keep=0),
     "no_averaging": anchored(scales=[1.0], bends=[1.0], keep=0),

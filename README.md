@@ -1,68 +1,140 @@
 # TrueOdds
 
-A model can rank cases well and still give poor odds. TrueOdds checks four classifiers against observed outcomes and recalibrates their probabilities in the browser.
-For Gaussian naive Bayes, isotonic regression cut expected calibration error by **91.6%**, from **0.1369** to **0.0115** on **9,752** held-out cases.
-That model had the largest starting error. This result uses one UCI Adult split and 10 equal-width bins.
+You have a model and a few hundred labelled cases. Should you adjust its odds, and how?
+Most fixes trust a small sample too much and make a good model worse. TrueOdds starts from the model's own odds and moves only as far as the evidence supports.
 
-## The problem
+**With 100 to 1,000 labels, isotonic regression made the model clearly worse 72% of the time. TrueOdds did so 3% of the time and had the lowest average error of the methods that cover every dataset.** That is on 67 dataset families kept out of all design choices, with 716 trained models that include TabPFN, TabICL and deep vision networks.
 
-Classification accuracy does not say whether a predicted probability can support a threshold,
-expected-value calculation, or triage rule. A model can rank cases well and still hand out
-probabilities that are systematically too confident or too timid. TrueOdds separates ranking
-quality from probability quality: four models are fit offline on UCI Adult, their calibration and
-test probabilities are committed as data, and every recalibrator and metric is then computed in
-vanilla JavaScript. The result shows what calibration changes, what it leaves alone, and when
-post-hoc calibration can make a model worse.
+Paste your own model's odds at [the site](https://trueodds.mjeneidi.com) to check them in your browser, or use Python:
+
+```python
+from trueodds import Anchored
+
+fixed = Anchored().fit(past_probabilities, past_outcomes).predict(new_probabilities)
+```
+
+`trueodds.py` is one file and needs only NumPy. It takes one column for yes or no outcomes, or one column per class.
+
+## Result
+
+Average over 100, 300 and 1,000 labels. The first column is the change in Brier score times 1,000 against
+the untouched model, so lower is better. "Clearly worse" means more than 1 point worse.
+The last column is how far TrueOdds is ahead, with a 95% interval that resamples whole dataset families.
+
+| Method | Change | Worse | Clearly worse | TrueOdds ahead by |
+|---|---:|---:|---:|---:|
+| **TrueOdds (anchored)** | -4.05 | 38% | 3% |  |
+| Cautious picker: best of five by cross-validation, only if clearly better | -2.96 | 10% | 8% | 1.09 (0.73 to 1.65) |
+| Temperature scaling | -2.94 | 52% | 19% | 1.11 (0.65 to 1.79) |
+| Picker: best of five by cross-validation | -2.08 | 31% | 23% | 1.97 (1.65 to 2.35) |
+| Quadratic scaling (two classes), structured vector scaling (more) | -1.70 | 62% | 39% | 2.35 (1.75 to 2.92) |
+| Quadratic scaling (two classes), structured matrix scaling (more) | -1.30 | 65% | 44% | 2.75 (2.06 to 3.38) |
+| Beta calibration | -0.28 | 66% | 48% | 3.78 (3.09 to 4.58) |
+| Leave the model alone | 0.00 | 0% | 0% | 4.05 (1.90 to 6.84) |
+| Platt scaling | +2.22 | 72% | 52% | 6.27 (3.84 to 9.40) |
+| Isotonic regression (the old TrueOdds headline) | +3.27 | 80% | 72% | 7.32 (6.39 to 8.27) |
+
+TrueOdds also removed 75% (60% to 86%) of the squared calibration error, measured with the
+[debiased estimator](https://arxiv.org/abs/1909.10155) on equal-count bins.
+
+By number of labels:
+
+| Labels | TrueOdds | Cautious picker | Temperature | Quadratic / matrix | Isotonic |
+|---|---:|---:|---:|---:|---:|
+| 100 | -3.44 | -1.52 | -1.96 | +3.12 | +10.36 |
+| 300 | -4.13 | -3.20 | -3.29 | -2.67 | +1.72 |
+| 1000 | -4.58 | -4.18 | -3.57 | -4.36 | -2.26 |
+| All, up to 10,000 | -5.22 | -4.88 | -3.70 | -5.39 | -4.43 |
+
+### Where it does not win
+
+- **Above two classes**, structured vector scaling is close: TrueOdds leads by 0.65 (-0.46 to 1.61), so the lead is not clear.
+- **On the four vision datasets with 4 to 10 classes**, structured vector scaling is better by 3.45 (0.39 to 6.44).
+- **With all calibration cases**, it ties with quadratic plus matrix scaling, which is 0.17 ahead (-0.41 to 0.72).
+- **It still makes the model worse 38% of the time, mostly by a little.** The cautious picker does so less often (10%) because it usually changes nothing, but its misses are larger.
+- **If the model is already good, the gain is small.** On modern tabular models with more than two classes it was 0.05 points.
+
+### When the world drifts
+
+Ten city record sets (crashes, inspections, 311 calls, animal shelters, ambulances). The model was trained and
+calibrated up to two years after the start. More than a year later 100 to 1,000 fresh labels arrive, and the test is
+the period after that. TrueOdds learns from the old labels, then from the fresh ones starting at that result.
+
+| Method | Change | TrueOdds ahead by |
+|---|---:|---:|
+| **TrueOdds, old labels then fresh ones** | -30.41 |  |
+| Beta calibration on fresh labels | -29.12 | 1.29 (-0.79 to 3.50) |
+| TrueOdds on fresh labels only | -27.51 | 2.90 (1.69 to 4.14) |
+| Isotonic on fresh labels | -22.93 | 7.48 (5.13 to 9.93) |
+| Beta calibration on old and fresh labels together | -20.64 | 9.77 (-1.16 to 26.06) |
+| Keep the old beta correction | -16.17 | 14.24 (-0.64 to 37.94) |
+| Temperature scaling on fresh labels | -16.12 | 14.29 (-0.47 to 34.16) |
+| Leave the model alone | 0.00 | 30.41 (7.41 to 60.49) |
+
+The lead over refitting beta calibration on fresh labels is not clear, so I do not claim one.
+With ten sources the intervals are wide.
 
 ## How it works
 
-- `scripts/build_data.py` downloads UCI Adult, separates training, calibration and test rows,
-  and trains four scikit-learn classifiers. It saves labels, probabilities and dataset metadata
-  in `data/adult.json`. Raw demographic features stay out of the browser.
-- The page fetches that one same-origin JSON file and does the rest with no backend: reliability
-  diagrams, ECE/MCE, Brier with the Murphy decomposition, log loss, and rank AUC, for the raw
-  probabilities and for two recalibrators.
-- Temperature scaling and isotonic regression (PAVA) are fit live, in the browser, on the
-  calibration split only, then applied to the test split. Neither recalibrator, nor the original
-  model, ever sees test labels while fitting.
-- The cost panel sets a threshold from the costs of false positives and false negatives.
-  It applies that threshold to each set of probabilities and reports observed cost per 100 cases.
+1. **Start from the model.** The correction is added to the model's own log odds.
+2. **Pull toward "no change".** A prior keeps the correction small until the labels disagree with it.
+3. **Average, do not pick.** 18 corrections from timid to bold, some with bends, plus "leave it alone", are
+   weighted by how well each explains the labels (Laplace evidence).
 
-## Method
+This is Bayesian logistic calibration with a prior centred on the identity. The parts are known. The
+contribution is the combination, settings that carried over to unseen datasets, and the test. Removing one part at a time on the final data:
 
-- **Reliability diagram:** each point compares the mean issued probability in a bin with its
-  observed positive rate. The histogram and table show the counts. Quantile bins aim for equal counts.
-  Tied scores stay in the bin of their first rank, so some bins can be larger or empty.
-- **ECE and MCE:** `ECE = sum_m |B_m| / n * |acc(B_m) - conf(B_m)|`. MCE is the largest absolute
-  bin gap. Both depend on the binning rule, bin count, and sample size. The interface exposes these
-  choices because legacy binned ECE is a biased estimator and can change model comparisons.
-- **Brier score:** `BS = n^-1 sum_i (p_i - y_i)^2`.
-- **Murphy decomposition:** `BS = REL - RES + UNC`, where reliability measures forecast-event
-  disagreement, resolution measures separation between event-rate groups, and
-  `UNC = y_bar(1 - y_bar)`. The browser groups identical issued forecast values, rather than the
-  display bins. Tests check that the reconstruction error stays below `1e-12` for all 12 rows.
-- **Log loss:** mean binary negative log likelihood after clipping only for numerical safety.
-- **AUC:** computed from average ranks with tie handling and no library. Temperature scaling
-  preserved the ranking here. Isotonic regression can create ties and change AUC.
-- **Temperature scaling:** `p_T = sigmoid(logit(p) / T)`. One positive scalar is selected by
-  minimizing calibration-split NLL with a bounded ternary search over `T in [0.05, 20]`.
-- **Isotonic regression:** a pool-adjacent-violators algorithm sorts calibration probabilities and
-  repeatedly merges adjacent blocks whose fitted event rates decrease. The resulting step function
-  is applied to test probabilities.
-- **Decision threshold:** with false-positive cost `C_FP` and false-negative cost `C_FN`, predict
-  positive when `p >= C_FP / (C_FP + C_FN)`. The page reports probability-implied expected cost
-  and observed held-out cost per 100 cases.
+| Part removed | Error added |
+|---|---:|
+| The pull toward "no change" (a nearly free fit instead) | 3.38 (2.54 to 4.36) |
+| Averaging (one fixed middle strength instead) | 1.47 (1.08 to 1.84) |
+| Bends | 0.17 (0.03 to 0.35) |
+| A small extra slope and bias (per class above two classes) | 0.12 (0.01 to 0.29) |
+| The extra vote for "leave it alone" | 0.04 (0.00 to 0.08) |
 
-The implementation follows [Guo et al. (2017)](https://proceedings.mlr.press/v70/guo17a.html) for
-single-parameter temperature scaling,
-[Niculescu-Mizil and Caruana (2005)](https://icml.cc/Conferences/2005/proceedings/papers/079_GoodProbabilities_NiculescuMizilCaruana.pdf)
-for independent calibration data and the flexibility versus overfitting tradeoff of isotonic
-regression, and [Murphy (1973)](https://doi.org/10.1175/1520-0450%281973%29012%3C0595%3AANVPOT%3E2.0.CO%3B2)
-for the Brier partition. See the
-[scikit-learn calibration guide](https://scikit-learn.org/stable/modules/calibration.html) for
-separate fitting data and [Roelofs et al. (2022)](https://arxiv.org/abs/2012.08668) for bias in binned estimates.
+## How the test was kept fair
 
-## Data
+- [PLAN.md](PLAN.md) and the frozen method were committed before any final prediction was read.
+- Settings were chosen on 24 other dataset families with classical models only. `bench/split.csv` lists both sides.
+- Predictions come from [CalArena](https://huggingface.co/datasets/probkit/CalArena), so nobody here trained or tuned the models.
+  I had read its published rankings of existing methods, and used them to choose rivals.
+- Structured scaling and quadratic scaling run from their authors' package. On 128 development tasks every rival's
+  average Brier score matched CalArena's own published scores within about 0.1 point.
+- In the drift test, outcomes recorded too late to be known are dropped.
+
+## Reproduce
+
+Check every published number from the saved scores, offline:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python bench/report.py bench/results/final.csv.gz /tmp/final.json
+python bench/report.py bench/results/drift.csv.gz /tmp/drift.json
+python -B -m unittest discover -s tests
+node --test tests/app.test.js
+```
+
+Rerun the whole benchmark (Python 3.13, about 240 MB of downloads, roughly two hours of processor time):
+
+```bash
+pip install -r bench/requirements.txt
+python bench/data.py
+python bench/run.py final --out final.csv
+python bench/shift.py final && python bench/shift.py final drift.csv
+```
+
+City records can be corrected by their owners, so a new download may differ slightly from the saved drift scores.
+
+The site is static: `python3 -m http.server 8080`, then open `http://localhost:8080`. It has no backend, stores
+nothing and sends nothing. A test checks that the browser and Python versions give the same odds.
+
+## The lab and the first study
+
+The lab on the site runs raw, temperature, isotonic and anchored odds on UCI Adult and lets you change the number of
+labels, the bins and the cost of each mistake. Adult was a development dataset, so it is a demonstration, not evidence.
+
+### Adult data
 
 [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult) contains 48,842 census-derived records and
 a binary target for annual income above $50K. Becker and Kohavi published the dataset through the
@@ -80,9 +152,11 @@ The comparison uses the original four-decimal predictions for the retained rows.
 Both methods fit on the same 9,754 calibration cases. All scores use the same 9,752 test cases.
 Gaussian naive Bayes uses `var_smoothing=0.1`.
 
-## Results
+### The first study: UCI Adult
 
-The table uses 10 equal-width bins. Raw is the original model output, Temp is temperature
+This was the original TrueOdds result. Isotonic regression cut expected calibration error for Gaussian
+naive Bayes by 91.6%, from 0.1369 to 0.0115, on 9,752 held-out cases. That is an easy win: the model
+starts badly wrong and the fix had 9,754 labels. The table uses 10 equal-width bins. Raw is the original model output, Temp is temperature
 scaling and Iso is isotonic regression. Lower scores are better except for rank AUC.
 
 | Model | Probabilities | ECE | Brier | Log loss | Rank AUC |
@@ -109,56 +183,19 @@ cases throughout. Their raw naive Bayes probabilities were at least 70% and belo
 The mean forecast fell from 75% to 39%. Income exceeded $50K in 130 cases (39%).
 The first column indexes the test arrays from zero.
 
-## Reproduce
+## Limits
 
-Check the browser math, all table rows and the paired predictions with Node.js 24.
-These commands use the committed data and run offline.
+- The benchmark is tabular data plus four vision datasets, with 2 to 26 classes and at least 1,000 calibration cases to draw from.
+- Brier points are summed over classes. For two classes that is twice the usual Brier score, which the site shows.
+- The labels used to adjust must look like the cases you will score. The drift test shows how much old labels can miss.
+- It corrects average odds. It does not check calibration inside subgroups of people.
+- UCI Adult is a historical benchmark with known social limits. Nothing here is a system for decisions about people's income.
 
-```bash
-node app.js && node --test tests/app.test.js
-```
+## Data and licences
 
-To run the Python checks, use Python 3.13 with the pinned packages.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -B -m unittest discover -s tests
-```
-
-Run `python scripts/build_data.py` separately to download UCI Adult, retrain the models
-and replace `data/adult.json`. Library versions can affect the rounded predictions.
-CI checks the saved results and split logic. It does not download UCI or retrain models.
-
-Serve the static site:
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://localhost:8080`. Add `?selftest=1` to run the browser assertions and print a pass/fail
-summary in the console.
-
-## Security
-
-TrueOdds has no backend, database, model API, LLM, or BYOK mode. The page fetches one committed
-same-origin JSON artifact and performs all analysis locally. It does not collect user data, use
-storage, load CDN scripts, or send analytics.
-
-## Limitations
-
-- This is one fixed split of one dataset. Variation across seeds and populations is unmeasured.
-- ECE and MCE are bin-dependent estimators. Small bins have high variance, and this project does
-  not add confidence intervals or debiased ECE.
-- Calibration learned on one population can fail after covariate, label, or concept shift.
-- Isotonic regression can overfit a small calibration set and can reduce ranking resolution by
-  introducing tied probabilities, which is why its AUC in the results table above moves slightly
-  even though it never sees test labels.
-- Four-decimal export is sufficient for this demonstration but is not appropriate when decisions
-  depend on finer probability differences.
-- UCI Adult is a historical benchmark with documented social and demographic limitations. These
-  models are a calibration study, not a system for income or employment decisions.
+- [CalArena](https://huggingface.co/datasets/probkit/CalArena) predictions, CC BY 4.0 ([paper](https://arxiv.org/abs/2605.30188)). `bench/results` holds scores only.
+- City records: Chicago, Austin, New York, San Francisco, Dallas, Norfolk, Los Angeles, Kansas City, Sonoma County and Montgomery County open data portals, each under its own terms. Only scores are stored here.
+- Methods: [structured scaling](https://arxiv.org/abs/2511.03685), [beta calibration](https://proceedings.mlr.press/v54/kull17a.html), [Venn-Abers](https://arxiv.org/abs/1511.00213), [temperature scaling](https://proceedings.mlr.press/v70/guo17a.html).
 
 ## License
 

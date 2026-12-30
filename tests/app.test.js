@@ -3,8 +3,11 @@
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const test = require("node:test");
-const { calibrationError, computeAnalysis, decisionStats, metricsFor, validateData } = require("../app");
+const { applyAnchored, calibrationError, checkCases, computeAnalysis, decisionStats, fitAnchored, metricsFor, parseCases, validateData } = require("../app");
 const data = require("../data/adult.json");
+const fixture = require("./anchored_fixture.json");
+const final = require("../bench/results/final.json");
+const drift = require("../bench/results/drift.json");
 const readme = readFileSync("README.md", "utf8");
 const site = readFileSync("index.html", "utf8");
 const y = data.test.y_true;
@@ -43,6 +46,8 @@ test("held-out predictions", () => {
   assert.deepEqual(scores.raw, model.test_prob);
   assert.deepEqual(scores.isotonic, [0, 0.5, 0.5, 1]);
   assert.deepEqual(scores, fit([0, 1, 0, 1]));
+  const few = computeAnalysis(bayes, cal, y, 100);
+  assert.deepEqual(few.probabilities, computeAnalysis(bayes, cal.slice(0, 100), y).probabilities);
 });
 
 test("same cases", () => {
@@ -91,7 +96,7 @@ test("published scores", () => {
   assert.ok(site.includes(temperature.ece.toFixed(4)));
   assert.ok(site.includes(`from ${raw.auc.toFixed(4)} to ${isotonic.auc.toFixed(4)}`));
   const reduction = (100 * (1 - isotonic.ece / raw.ece)).toFixed(1) + "%";
-  for (const text of [readme.split("\n").slice(0, 5).join(" "), site]) {
+  for (const text of [readme, site]) {
     for (const value of [raw.ece.toFixed(4), isotonic.ece.toFixed(4), reduction, y.length.toLocaleString("en-US")]) {
       assert.ok(text.includes(value), value);
     }
@@ -103,4 +108,48 @@ test("threshold equality", () => {
   assert.equal(stats.predictedPositive, 1);
   assert.equal(stats.observedCost, 200);
   assert.ok(site.includes("at least C<sub>FP</sub>"));
+});
+
+test("browser and Python give the same anchored odds", () => {
+  for (const [name, expected] of Object.entries(fixture.expected)) {
+    const [key, n] = name.split("/");
+    const fit = fitAnchored(data.models[key].calibration_prob.slice(0, n), cal.slice(0, n));
+    applyAnchored(fixture.ask, fit).forEach((p, i) => assert.ok(Math.abs(p - expected[i]) < 2e-6, `${name} ${p} ${expected[i]}`));
+  }
+});
+
+test("pasted cases", () => {
+  const good = "p,y\n" + "0.7,1\n0.2;0\n".repeat(30);
+  assert.deepEqual(parseCases(good).p.length, 60);
+  for (const bad of ["0.7,1", good + "1.2,1", good + "0.4,2", good + "0.4", good + ",1", "0.5,1\n".repeat(60)]) {
+    assert.throws(() => parseCases(bad));
+  }
+});
+
+test("the check scores each case without using its outcome", () => {
+  const p = bayes.calibration_prob.slice(0, 300);
+  const before = checkCases({ p, y: cal.slice(0, 300) });
+  assert.ok(before.after < before.before && before.low > 0);
+  const flipped = cal.slice(0, 300);
+  flipped[7] = 1 - flipped[7];
+  assert.equal(checkCases({ p, y: flipped }).held[7], before.held[7]);
+});
+
+test("published benchmark numbers match the saved scores", () => {
+  const signed = v => (v > 0 ? "+" : "") + v.toFixed(2);
+  const { brier, worse, worse_by_1: clearly } = final;
+  for (const [method, name] of [["anchored", "TrueOdds"], ["picker_cautious", "Cautious picker"],
+    ["temperature", "Temperature scaling"], ["quadratic + svs", "structured vector scaling (more)"],
+    ["beta", "Beta calibration"], ["isotonic", "Isotonic regression"]]) {
+    const cells = [signed(brier[method].mean), worse[method].mean.toFixed(0) + "%", clearly[method].mean.toFixed(0) + "%"];
+    assert.ok(readme.split("\n").some(line => line.includes(name) && line.includes(cells.join(" | "))), method);
+    assert.ok(site.includes(cells.map(c => `<td>${c}</td>`).join("")), method);
+  }
+  for (const text of [readme, site]) {
+    assert.ok(text.includes(`${clearly.anchored.mean.toFixed(0)}% of the time`));
+    assert.ok(text.includes(`${clearly.isotonic.mean.toFixed(0)}% of the time`));
+    assert.ok(text.includes(final.calibration_error_removed.anchored[0].toFixed(0) + "%"));
+  }
+  assert.ok(readme.includes(signed(drift.brier["chained anchored"].mean)));
+  assert.ok(readme.includes(signed(drift.brier["fresh beta"].mean)));
 });

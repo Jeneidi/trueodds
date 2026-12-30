@@ -74,7 +74,7 @@ SOURCES = {
                      is_in("results", "fail"), ["results"],
                      ["facility_type", "risk", "zip", "inspection_type"], ""),
     "chicago_crashes": ("final", "data.cityofchicago.org", "85ca-t3if", "crash_date", "2018-01",
-                        is_in("crash_type", "injury"), ["crash_type"],
+                        is_in("crash_type", "injury and"), ["crash_type"],
                         ["posted_speed_limit", "traffic_control_device", "weather_condition", "lighting_condition",
                          "first_crash_type", "trafficway_type", "roadway_surface_cond", "prim_contributory_cause",
                          "num_units", "street_direction"], ""),
@@ -217,7 +217,7 @@ if __name__ == "__main__":
             fetch(n)
             print(n, flush=True)
         sys.exit()
-    with open(sys.argv[2], "w", newline="") as handle, ProcessPoolExecutor(2) as pool:
+    with open(sys.argv[2], "w", newline="") as handle, ProcessPoolExecutor(4) as pool:
         writer = None
         for n, sizes, rows in pool.map(score_source, chosen):
             print(n, sizes, flush=True)

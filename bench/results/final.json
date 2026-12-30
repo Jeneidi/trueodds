@@ -1,0 +1,4222 @@
+{
+ "brier": {
+  "anchored": {
+   "families": 67,
+   "mean": -4.05,
+   "ours_minus": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "beta": {
+   "families": 67,
+   "mean": -0.28,
+   "ours_minus": [
+    -3.78,
+    -4.58,
+    -3.09
+   ]
+  },
+  "isotonic": {
+   "families": 67,
+   "mean": 3.27,
+   "ours_minus": [
+    -7.32,
+    -8.27,
+    -6.39
+   ]
+  },
+  "no_averaging": {
+   "families": 67,
+   "mean": -2.58,
+   "ours_minus": [
+    -1.47,
+    -1.84,
+    -1.08
+   ]
+  },
+  "no_bends": {
+   "families": 67,
+   "mean": -3.88,
+   "ours_minus": [
+    -0.17,
+    -0.35,
+    -0.03
+   ]
+  },
+  "no_class_terms": {
+   "families": 67,
+   "mean": -3.93,
+   "ours_minus": [
+    -0.12,
+    -0.29,
+    -0.01
+   ]
+  },
+  "no_keep": {
+   "families": 67,
+   "mean": -4.01,
+   "ours_minus": [
+    -0.04,
+    -0.08,
+    0.0
+   ]
+  },
+  "no_prior": {
+   "families": 67,
+   "mean": -0.67,
+   "ours_minus": [
+    -3.38,
+    -4.36,
+    -2.54
+   ]
+  },
+  "picker": {
+   "families": 67,
+   "mean": -2.08,
+   "ours_minus": [
+    -1.97,
+    -2.35,
+    -1.65
+   ]
+  },
+  "picker_cautious": {
+   "families": 67,
+   "mean": -2.96,
+   "ours_minus": [
+    -1.09,
+    -1.65,
+    -0.73
+   ]
+  },
+  "platt": {
+   "families": 67,
+   "mean": 2.22,
+   "ours_minus": [
+    -6.27,
+    -9.4,
+    -3.84
+   ]
+  },
+  "quadratic": {
+   "families": 44,
+   "mean": 1.88,
+   "ours_minus": [
+    -3.34,
+    -3.85,
+    -2.86
+   ]
+  },
+  "quadratic + sms": {
+   "families": 67,
+   "mean": -1.3,
+   "ours_minus": [
+    -2.75,
+    -3.38,
+    -2.06
+   ]
+  },
+  "quadratic + svs": {
+   "families": 67,
+   "mean": -1.7,
+   "ours_minus": [
+    -2.35,
+    -2.92,
+    -1.75
+   ]
+  },
+  "raw": {
+   "families": 67,
+   "mean": 0.0,
+   "ours_minus": [
+    -4.05,
+    -6.84,
+    -1.9
+   ]
+  },
+  "sms": {
+   "families": 25,
+   "mean": -6.97,
+   "ours_minus": [
+    -1.55,
+    -3.06,
+    0.1
+   ]
+  },
+  "svs": {
+   "families": 25,
+   "mean": -8.07,
+   "ours_minus": [
+    -0.46,
+    -1.54,
+    0.78
+   ]
+  },
+  "temperature": {
+   "families": 67,
+   "mean": -2.94,
+   "ours_minus": [
+    -1.11,
+    -1.79,
+    -0.65
+   ]
+  },
+  "venn_abers": {
+   "families": 44,
+   "mean": 5.24,
+   "ours_minus": [
+    -6.7,
+    -7.36,
+    -6.08
+   ]
+  }
+ },
+ "by_group": {
+  "cv-binary": {
+   "anchored": {
+    "families": 1,
+    "mean": -1.32,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 1,
+    "mean": -1.37,
+    "ours_minus": [
+     0.05,
+     0.05,
+     0.05
+    ]
+   },
+   "isotonic": {
+    "families": 1,
+    "mean": 0.88,
+    "ours_minus": [
+     -2.2,
+     -2.2,
+     -2.2
+    ]
+   },
+   "no_averaging": {
+    "families": 1,
+    "mean": -1.51,
+    "ours_minus": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "no_bends": {
+    "families": 1,
+    "mean": -1.22,
+    "ours_minus": [
+     -0.1,
+     -0.1,
+     -0.1
+    ]
+   },
+   "no_class_terms": {
+    "families": 1,
+    "mean": -1.18,
+    "ours_minus": [
+     -0.14,
+     -0.14,
+     -0.14
+    ]
+   },
+   "no_keep": {
+    "families": 1,
+    "mean": -1.51,
+    "ours_minus": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "no_prior": {
+    "families": 1,
+    "mean": -1.76,
+    "ours_minus": [
+     0.44,
+     0.44,
+     0.44
+    ]
+   },
+   "picker": {
+    "families": 1,
+    "mean": -0.35,
+    "ours_minus": [
+     -0.97,
+     -0.97,
+     -0.97
+    ]
+   },
+   "picker_cautious": {
+    "families": 1,
+    "mean": -0.03,
+    "ours_minus": [
+     -1.29,
+     -1.29,
+     -1.29
+    ]
+   },
+   "platt": {
+    "families": 1,
+    "mean": -1.88,
+    "ours_minus": [
+     0.57,
+     0.57,
+     0.57
+    ]
+   },
+   "quadratic": {
+    "families": 1,
+    "mean": -1.77,
+    "ours_minus": [
+     0.45,
+     0.45,
+     0.45
+    ]
+   },
+   "quadratic + sms": {
+    "families": 1,
+    "mean": -1.77,
+    "ours_minus": [
+     0.45,
+     0.45,
+     0.45
+    ]
+   },
+   "quadratic + svs": {
+    "families": 1,
+    "mean": -1.77,
+    "ours_minus": [
+     0.45,
+     0.45,
+     0.45
+    ]
+   },
+   "raw": {
+    "families": 1,
+    "mean": 0.0,
+    "ours_minus": [
+     -1.32,
+     -1.32,
+     -1.32
+    ]
+   },
+   "temperature": {
+    "families": 1,
+    "mean": -0.5,
+    "ours_minus": [
+     -0.82,
+     -0.82,
+     -0.82
+    ]
+   },
+   "venn_abers": {
+    "families": 1,
+    "mean": 7.11,
+    "ours_minus": [
+     -8.42,
+     -8.42,
+     -8.42
+    ]
+   }
+  },
+  "cv-multiclass": {
+   "anchored": {
+    "families": 4,
+    "mean": -29.65,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 4,
+    "mean": -22.31,
+    "ours_minus": [
+     -7.34,
+     -11.1,
+     -3.72
+    ]
+   },
+   "isotonic": {
+    "families": 4,
+    "mean": -21.9,
+    "ours_minus": [
+     -7.75,
+     -11.31,
+     -4.19
+    ]
+   },
+   "no_averaging": {
+    "families": 4,
+    "mean": -30.22,
+    "ours_minus": [
+     0.57,
+     -0.5,
+     2.42
+    ]
+   },
+   "no_bends": {
+    "families": 4,
+    "mean": -29.29,
+    "ours_minus": [
+     -0.36,
+     -0.8,
+     -0.04
+    ]
+   },
+   "no_class_terms": {
+    "families": 4,
+    "mean": -27.63,
+    "ours_minus": [
+     -2.02,
+     -3.86,
+     -0.46
+    ]
+   },
+   "no_keep": {
+    "families": 4,
+    "mean": -29.75,
+    "ours_minus": [
+     0.1,
+     -0.06,
+     0.29
+    ]
+   },
+   "no_prior": {
+    "families": 4,
+    "mean": -24.34,
+    "ours_minus": [
+     -5.3,
+     -9.64,
+     0.0
+    ]
+   },
+   "picker": {
+    "families": 4,
+    "mean": -25.2,
+    "ours_minus": [
+     -4.45,
+     -7.74,
+     -2.43
+    ]
+   },
+   "picker_cautious": {
+    "families": 4,
+    "mean": -23.03,
+    "ours_minus": [
+     -6.62,
+     -12.9,
+     -2.83
+    ]
+   },
+   "platt": {
+    "families": 4,
+    "mean": -26.53,
+    "ours_minus": [
+     -3.12,
+     -7.6,
+     0.45
+    ]
+   },
+   "quadratic + sms": {
+    "families": 4,
+    "mean": -33.52,
+    "ours_minus": [
+     3.87,
+     -0.16,
+     7.91
+    ]
+   },
+   "quadratic + svs": {
+    "families": 4,
+    "mean": -33.09,
+    "ours_minus": [
+     3.45,
+     0.39,
+     6.44
+    ]
+   },
+   "raw": {
+    "families": 4,
+    "mean": 0.0,
+    "ours_minus": [
+     -29.65,
+     -53.76,
+     -5.54
+    ]
+   },
+   "sms": {
+    "families": 4,
+    "mean": -33.52,
+    "ours_minus": [
+     3.87,
+     -0.16,
+     7.91
+    ]
+   },
+   "svs": {
+    "families": 4,
+    "mean": -33.09,
+    "ours_minus": [
+     3.45,
+     0.39,
+     6.44
+    ]
+   },
+   "temperature": {
+    "families": 4,
+    "mean": -26.03,
+    "ours_minus": [
+     -3.61,
+     -5.73,
+     -1.51
+    ]
+   }
+  },
+  "more classes": {
+   "anchored": {
+    "families": 25,
+    "mean": -8.72,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 25,
+    "mean": -3.02,
+    "ours_minus": [
+     -5.7,
+     -7.48,
+     -4.17
+    ]
+   },
+   "isotonic": {
+    "families": 25,
+    "mean": -0.68,
+    "ours_minus": [
+     -8.03,
+     -10.1,
+     -6.11
+    ]
+   },
+   "no_averaging": {
+    "families": 25,
+    "mean": -8.13,
+    "ours_minus": [
+     -0.59,
+     -1.15,
+     0.02
+    ]
+   },
+   "no_bends": {
+    "families": 25,
+    "mean": -8.34,
+    "ours_minus": [
+     -0.37,
+     -0.78,
+     -0.07
+    ]
+   },
+   "no_class_terms": {
+    "families": 25,
+    "mean": -8.38,
+    "ours_minus": [
+     -0.34,
+     -0.79,
+     -0.02
+    ]
+   },
+   "no_keep": {
+    "families": 25,
+    "mean": -8.72,
+    "ours_minus": [
+     -0.0,
+     -0.06,
+     0.06
+    ]
+   },
+   "no_prior": {
+    "families": 25,
+    "mean": -2.55,
+    "ours_minus": [
+     -6.16,
+     -8.27,
+     -4.23
+    ]
+   },
+   "picker": {
+    "families": 25,
+    "mean": -6.88,
+    "ours_minus": [
+     -1.84,
+     -2.64,
+     -1.23
+    ]
+   },
+   "picker_cautious": {
+    "families": 25,
+    "mean": -7.0,
+    "ours_minus": [
+     -1.71,
+     -3.13,
+     -0.78
+    ]
+   },
+   "platt": {
+    "families": 25,
+    "mean": 3.71,
+    "ours_minus": [
+     -12.42,
+     -19.74,
+     -6.46
+    ]
+   },
+   "quadratic + sms": {
+    "families": 25,
+    "mean": -6.97,
+    "ours_minus": [
+     -1.74,
+     -3.12,
+     -0.2
+    ]
+   },
+   "quadratic + svs": {
+    "families": 25,
+    "mean": -8.07,
+    "ours_minus": [
+     -0.65,
+     -1.61,
+     0.46
+    ]
+   },
+   "raw": {
+    "families": 25,
+    "mean": 0.0,
+    "ours_minus": [
+     -8.72,
+     -15.56,
+     -3.4
+    ]
+   },
+   "sms": {
+    "families": 25,
+    "mean": -6.97,
+    "ours_minus": [
+     -1.74,
+     -3.12,
+     -0.2
+    ]
+   },
+   "svs": {
+    "families": 25,
+    "mean": -8.07,
+    "ours_minus": [
+     -0.65,
+     -1.61,
+     0.46
+    ]
+   },
+   "temperature": {
+    "families": 25,
+    "mean": -7.49,
+    "ours_minus": [
+     -1.22,
+     -1.94,
+     -0.64
+    ]
+   }
+  },
+  "tabarena-binary": {
+   "anchored": {
+    "families": 26,
+    "mean": -1.97,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 26,
+    "mean": 0.4,
+    "ours_minus": [
+     -2.38,
+     -2.92,
+     -1.91
+    ]
+   },
+   "isotonic": {
+    "families": 26,
+    "mean": 4.66,
+    "ours_minus": [
+     -6.64,
+     -7.85,
+     -5.45
+    ]
+   },
+   "no_averaging": {
+    "families": 26,
+    "mean": -0.09,
+    "ours_minus": [
+     -1.88,
+     -2.4,
+     -1.4
+    ]
+   },
+   "no_bends": {
+    "families": 26,
+    "mean": -1.96,
+    "ours_minus": [
+     -0.01,
+     -0.09,
+     0.07
+    ]
+   },
+   "no_class_terms": {
+    "families": 26,
+    "mean": -1.97,
+    "ours_minus": [
+     -0.01,
+     -0.03,
+     0.02
+    ]
+   },
+   "no_keep": {
+    "families": 26,
+    "mean": -1.93,
+    "ours_minus": [
+     -0.04,
+     -0.12,
+     0.02
+    ]
+   },
+   "no_prior": {
+    "families": 26,
+    "mean": -0.27,
+    "ours_minus": [
+     -1.71,
+     -2.16,
+     -1.32
+    ]
+   },
+   "picker": {
+    "families": 26,
+    "mean": -0.04,
+    "ours_minus": [
+     -1.94,
+     -2.46,
+     -1.51
+    ]
+   },
+   "picker_cautious": {
+    "families": 26,
+    "mean": -1.25,
+    "ours_minus": [
+     -0.72,
+     -0.93,
+     -0.54
+    ]
+   },
+   "platt": {
+    "families": 26,
+    "mean": 0.48,
+    "ours_minus": [
+     -2.45,
+     -2.97,
+     -1.95
+    ]
+   },
+   "quadratic": {
+    "families": 26,
+    "mean": 1.02,
+    "ours_minus": [
+     -2.99,
+     -3.48,
+     -2.54
+    ]
+   },
+   "quadratic + sms": {
+    "families": 26,
+    "mean": 1.02,
+    "ours_minus": [
+     -2.99,
+     -3.48,
+     -2.54
+    ]
+   },
+   "quadratic + svs": {
+    "families": 26,
+    "mean": 1.02,
+    "ours_minus": [
+     -2.99,
+     -3.48,
+     -2.54
+    ]
+   },
+   "raw": {
+    "families": 26,
+    "mean": 0.0,
+    "ours_minus": [
+     -1.97,
+     -3.61,
+     -0.79
+    ]
+   },
+   "temperature": {
+    "families": 26,
+    "mean": -0.6,
+    "ours_minus": [
+     -1.38,
+     -2.93,
+     -0.44
+    ]
+   },
+   "venn_abers": {
+    "families": 26,
+    "mean": 4.09,
+    "ours_minus": [
+     -6.07,
+     -6.76,
+     -5.33
+    ]
+   }
+  },
+  "tabarena-multiclass": {
+   "anchored": {
+    "families": 5,
+    "mean": -0.05,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 5,
+    "mean": 1.84,
+    "ours_minus": [
+     -1.88,
+     -2.71,
+     -0.97
+    ]
+   },
+   "isotonic": {
+    "families": 5,
+    "mean": 5.04,
+    "ours_minus": [
+     -5.09,
+     -7.87,
+     -2.32
+    ]
+   },
+   "no_averaging": {
+    "families": 5,
+    "mean": 0.5,
+    "ours_minus": [
+     -0.55,
+     -1.28,
+     0.12
+    ]
+   },
+   "no_bends": {
+    "families": 5,
+    "mean": -0.04,
+    "ours_minus": [
+     -0.01,
+     -0.05,
+     0.03
+    ]
+   },
+   "no_class_terms": {
+    "families": 5,
+    "mean": -0.03,
+    "ours_minus": [
+     -0.02,
+     -0.02,
+     -0.01
+    ]
+   },
+   "no_keep": {
+    "families": 5,
+    "mean": -0.01,
+    "ours_minus": [
+     -0.04,
+     -0.08,
+     0.0
+    ]
+   },
+   "no_prior": {
+    "families": 5,
+    "mean": 2.52,
+    "ours_minus": [
+     -2.57,
+     -4.36,
+     -0.78
+    ]
+   },
+   "picker": {
+    "families": 5,
+    "mean": 0.41,
+    "ours_minus": [
+     -0.46,
+     -0.7,
+     -0.2
+    ]
+   },
+   "picker_cautious": {
+    "families": 5,
+    "mean": 0.11,
+    "ours_minus": [
+     -0.16,
+     -0.28,
+     -0.05
+    ]
+   },
+   "platt": {
+    "families": 5,
+    "mean": 2.6,
+    "ours_minus": [
+     -2.65,
+     -4.13,
+     -1.17
+    ]
+   },
+   "quadratic + sms": {
+    "families": 5,
+    "mean": 1.07,
+    "ours_minus": [
+     -1.12,
+     -2.07,
+     -0.42
+    ]
+   },
+   "quadratic + svs": {
+    "families": 5,
+    "mean": 0.43,
+    "ours_minus": [
+     -0.48,
+     -1.1,
+     -0.0
+    ]
+   },
+   "raw": {
+    "families": 5,
+    "mean": 0.0,
+    "ours_minus": [
+     -0.05,
+     -0.08,
+     -0.03
+    ]
+   },
+   "sms": {
+    "families": 5,
+    "mean": 1.07,
+    "ours_minus": [
+     -1.12,
+     -2.07,
+     -0.42
+    ]
+   },
+   "svs": {
+    "families": 5,
+    "mean": 0.43,
+    "ours_minus": [
+     -0.48,
+     -1.1,
+     -0.0
+    ]
+   },
+   "temperature": {
+    "families": 5,
+    "mean": 0.36,
+    "ours_minus": [
+     -0.41,
+     -0.6,
+     -0.21
+    ]
+   }
+  },
+  "tabrepo-binary": {
+   "anchored": {
+    "families": 22,
+    "mean": -0.54,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 22,
+    "mean": 2.46,
+    "ours_minus": [
+     -3.01,
+     -3.66,
+     -2.33
+    ]
+   },
+   "isotonic": {
+    "families": 22,
+    "mean": 6.46,
+    "ours_minus": [
+     -7.0,
+     -8.31,
+     -5.63
+    ]
+   },
+   "no_averaging": {
+    "families": 22,
+    "mean": 1.46,
+    "ours_minus": [
+     -2.0,
+     -2.66,
+     -1.36
+    ]
+   },
+   "no_bends": {
+    "families": 22,
+    "mean": -0.42,
+    "ours_minus": [
+     -0.12,
+     -0.38,
+     0.06
+    ]
+   },
+   "no_class_terms": {
+    "families": 22,
+    "mean": -0.52,
+    "ours_minus": [
+     -0.02,
+     -0.09,
+     0.04
+    ]
+   },
+   "no_keep": {
+    "families": 22,
+    "mean": -0.46,
+    "ours_minus": [
+     -0.08,
+     -0.14,
+     -0.02
+    ]
+   },
+   "no_prior": {
+    "families": 22,
+    "mean": 1.46,
+    "ours_minus": [
+     -2.01,
+     -2.54,
+     -1.48
+    ]
+   },
+   "picker": {
+    "families": 22,
+    "mean": 1.56,
+    "ours_minus": [
+     -2.1,
+     -2.57,
+     -1.63
+    ]
+   },
+   "picker_cautious": {
+    "families": 22,
+    "mean": 0.21,
+    "ours_minus": [
+     -0.75,
+     -1.04,
+     -0.47
+    ]
+   },
+   "platt": {
+    "families": 22,
+    "mean": 2.54,
+    "ours_minus": [
+     -3.09,
+     -3.72,
+     -2.47
+    ]
+   },
+   "quadratic": {
+    "families": 22,
+    "mean": 3.11,
+    "ours_minus": [
+     -3.65,
+     -4.48,
+     -2.82
+    ]
+   },
+   "quadratic + sms": {
+    "families": 22,
+    "mean": 3.11,
+    "ours_minus": [
+     -3.65,
+     -4.48,
+     -2.82
+    ]
+   },
+   "quadratic + svs": {
+    "families": 22,
+    "mean": 3.11,
+    "ours_minus": [
+     -3.65,
+     -4.48,
+     -2.82
+    ]
+   },
+   "raw": {
+    "families": 22,
+    "mean": 0.0,
+    "ours_minus": [
+     -0.54,
+     -1.0,
+     -0.15
+    ]
+   },
+   "temperature": {
+    "families": 22,
+    "mean": 0.2,
+    "ours_minus": [
+     -0.74,
+     -1.14,
+     -0.41
+    ]
+   },
+   "venn_abers": {
+    "families": 22,
+    "mean": 6.24,
+    "ours_minus": [
+     -6.78,
+     -7.6,
+     -5.94
+    ]
+   }
+  },
+  "tabrepo-multiclass": {
+   "anchored": {
+    "families": 16,
+    "mean": -6.19,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 16,
+    "mean": 0.29,
+    "ours_minus": [
+     -6.48,
+     -8.76,
+     -4.63
+    ]
+   },
+   "isotonic": {
+    "families": 16,
+    "mean": 2.83,
+    "ours_minus": [
+     -9.02,
+     -11.8,
+     -6.52
+    ]
+   },
+   "no_averaging": {
+    "families": 16,
+    "mean": -5.3,
+    "ours_minus": [
+     -0.89,
+     -1.6,
+     -0.13
+    ]
+   },
+   "no_bends": {
+    "families": 16,
+    "mean": -5.7,
+    "ours_minus": [
+     -0.49,
+     -1.12,
+     -0.04
+    ]
+   },
+   "no_class_terms": {
+    "families": 16,
+    "mean": -6.17,
+    "ours_minus": [
+     -0.02,
+     -0.13,
+     0.07
+    ]
+   },
+   "no_keep": {
+    "families": 16,
+    "mean": -6.17,
+    "ours_minus": [
+     -0.02,
+     -0.09,
+     0.07
+    ]
+   },
+   "no_prior": {
+    "families": 16,
+    "mean": 1.31,
+    "ours_minus": [
+     -7.5,
+     -10.28,
+     -5.04
+    ]
+   },
+   "picker": {
+    "families": 16,
+    "mean": -4.58,
+    "ours_minus": [
+     -1.61,
+     -2.04,
+     -1.2
+    ]
+   },
+   "picker_cautious": {
+    "families": 16,
+    "mean": -5.22,
+    "ours_minus": [
+     -0.97,
+     -1.37,
+     -0.6
+    ]
+   },
+   "platt": {
+    "families": 16,
+    "mean": 11.61,
+    "ours_minus": [
+     -17.8,
+     -28.14,
+     -9.44
+    ]
+   },
+   "quadratic + sms": {
+    "families": 16,
+    "mean": -2.85,
+    "ours_minus": [
+     -3.34,
+     -4.61,
+     -2.21
+    ]
+   },
+   "quadratic + svs": {
+    "families": 16,
+    "mean": -4.47,
+    "ours_minus": [
+     -1.72,
+     -2.58,
+     -1.02
+    ]
+   },
+   "raw": {
+    "families": 16,
+    "mean": 0.0,
+    "ours_minus": [
+     -6.19,
+     -10.97,
+     -2.44
+    ]
+   },
+   "sms": {
+    "families": 16,
+    "mean": -2.85,
+    "ours_minus": [
+     -3.34,
+     -4.61,
+     -2.21
+    ]
+   },
+   "svs": {
+    "families": 16,
+    "mean": -4.47,
+    "ours_minus": [
+     -1.72,
+     -2.58,
+     -1.02
+    ]
+   },
+   "temperature": {
+    "families": 16,
+    "mean": -5.31,
+    "ours_minus": [
+     -0.88,
+     -1.51,
+     -0.44
+    ]
+   }
+  },
+  "two classes": {
+   "anchored": {
+    "families": 44,
+    "mean": -1.36,
+    "ours_minus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "beta": {
+    "families": 44,
+    "mean": 1.31,
+    "ours_minus": [
+     -2.66,
+     -3.14,
+     -2.21
+    ]
+   },
+   "isotonic": {
+    "families": 44,
+    "mean": 5.54,
+    "ours_minus": [
+     -6.9,
+     -7.83,
+     -5.95
+    ]
+   },
+   "no_averaging": {
+    "families": 44,
+    "mean": 0.6,
+    "ours_minus": [
+     -1.95,
+     -2.38,
+     -1.55
+    ]
+   },
+   "no_bends": {
+    "families": 44,
+    "mean": -1.31,
+    "ours_minus": [
+     -0.05,
+     -0.17,
+     0.05
+    ]
+   },
+   "no_class_terms": {
+    "families": 44,
+    "mean": -1.34,
+    "ours_minus": [
+     -0.01,
+     -0.05,
+     0.02
+    ]
+   },
+   "no_keep": {
+    "families": 44,
+    "mean": -1.3,
+    "ours_minus": [
+     -0.06,
+     -0.11,
+     -0.01
+    ]
+   },
+   "no_prior": {
+    "families": 44,
+    "mean": 0.48,
+    "ours_minus": [
+     -1.83,
+     -2.19,
+     -1.47
+    ]
+   },
+   "picker": {
+    "families": 44,
+    "mean": 0.68,
+    "ours_minus": [
+     -2.03,
+     -2.41,
+     -1.69
+    ]
+   },
+   "picker_cautious": {
+    "families": 44,
+    "mean": -0.61,
+    "ours_minus": [
+     -0.75,
+     -0.93,
+     -0.57
+    ]
+   },
+   "platt": {
+    "families": 44,
+    "mean": 1.2,
+    "ours_minus": [
+     -2.56,
+     -2.98,
+     -2.15
+    ]
+   },
+   "quadratic": {
+    "families": 44,
+    "mean": 1.88,
+    "ours_minus": [
+     -3.24,
+     -3.77,
+     -2.72
+    ]
+   },
+   "quadratic + sms": {
+    "families": 44,
+    "mean": 1.88,
+    "ours_minus": [
+     -3.24,
+     -3.77,
+     -2.72
+    ]
+   },
+   "quadratic + svs": {
+    "families": 44,
+    "mean": 1.88,
+    "ours_minus": [
+     -3.24,
+     -3.77,
+     -2.72
+    ]
+   },
+   "raw": {
+    "families": 44,
+    "mean": 0.0,
+    "ours_minus": [
+     -1.36,
+     -2.34,
+     -0.61
+    ]
+   },
+   "temperature": {
+    "families": 44,
+    "mean": -0.32,
+    "ours_minus": [
+     -1.04,
+     -1.94,
+     -0.49
+    ]
+   },
+   "venn_abers": {
+    "families": 44,
+    "mean": 5.24,
+    "ours_minus": [
+     -6.6,
+     -7.17,
+     -6.03
+    ]
+   }
+  }
+ },
+ "by_size": {
+  "0": {
+   "brier": {
+    "anchored": {
+     "families": 67,
+     "mean": -5.22,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": -4.7,
+     "ours_minus": [
+      -0.52,
+      -1.07,
+      -0.13
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": -4.43,
+     "ours_minus": [
+      -0.79,
+      -1.12,
+      -0.52
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": -4.99,
+     "ours_minus": [
+      -0.23,
+      -0.48,
+      -0.07
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": -5.09,
+     "ours_minus": [
+      -0.14,
+      -0.35,
+      -0.01
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": -4.74,
+     "ours_minus": [
+      -0.48,
+      -1.14,
+      -0.11
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": -5.24,
+     "ours_minus": [
+      0.01,
+      0.0,
+      0.02
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": -5.19,
+     "ours_minus": [
+      -0.04,
+      -0.25,
+      0.15
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": -4.9,
+     "ours_minus": [
+      -0.33,
+      -0.69,
+      -0.07
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": -4.88,
+     "ours_minus": [
+      -0.34,
+      -0.7,
+      -0.09
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": -4.43,
+     "ours_minus": [
+      -0.79,
+      -1.4,
+      -0.34
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": -1.89,
+     "ours_minus": [
+      -0.29,
+      -0.65,
+      -0.02
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": -5.39,
+     "ours_minus": [
+      0.17,
+      -0.41,
+      0.72
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": -4.95,
+     "ours_minus": [
+      -0.28,
+      -0.78,
+      0.07
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      -5.22,
+      -8.6,
+      -2.68
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": -11.56,
+     "ours_minus": [
+      0.99,
+      -0.56,
+      2.44
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": -10.35,
+     "ours_minus": [
+      -0.22,
+      -1.59,
+      0.89
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": -3.7,
+     "ours_minus": [
+      -1.52,
+      -2.68,
+      -0.66
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": -1.42,
+     "ours_minus": [
+      -0.75,
+      -1.12,
+      -0.46
+     ]
+    }
+   },
+   "worse": {
+    "anchored": {
+     "families": 67,
+     "mean": 24.87,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 28.11,
+     "ours_minus": [
+      -3.24,
+      -6.93,
+      0.31
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 48.99,
+     "ours_minus": [
+      -24.11,
+      -31.18,
+      -17.13
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 30.78,
+     "ours_minus": [
+      -5.91,
+      -10.87,
+      -1.21
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 25.3,
+     "ours_minus": [
+      -0.43,
+      -1.74,
+      0.75
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 26.89,
+     "ours_minus": [
+      -2.02,
+      -3.81,
+      -0.21
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 26.57,
+     "ours_minus": [
+      -1.7,
+      -2.76,
+      -0.78
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 30.32,
+     "ours_minus": [
+      -5.45,
+      -11.13,
+      -0.3
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 21.31,
+     "ours_minus": [
+      3.56,
+      -0.71,
+      8.16
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 10.52,
+     "ours_minus": [
+      14.35,
+      9.66,
+      19.46
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 35.48,
+     "ours_minus": [
+      -10.61,
+      -15.09,
+      -6.22
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 29.13,
+     "ours_minus": [
+      -4.6,
+      -9.84,
+      0.45
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 28.6,
+     "ours_minus": [
+      -3.73,
+      -7.96,
+      0.27
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 28.51,
+     "ours_minus": [
+      -3.64,
+      -7.94,
+      0.33
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      24.87,
+      19.83,
+      30.27
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 26.91,
+     "ours_minus": [
+      -2.5,
+      -9.57,
+      3.69
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 26.4,
+     "ours_minus": [
+      -1.99,
+      -9.01,
+      4.01
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 34.69,
+     "ours_minus": [
+      -9.82,
+      -13.14,
+      -6.52
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 51.15,
+     "ours_minus": [
+      -26.61,
+      -34.41,
+      -18.07
+     ]
+    }
+   },
+   "worse_by_1": {
+    "anchored": {
+     "families": 67,
+     "mean": 1.93,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 5.28,
+     "ours_minus": [
+      -3.36,
+      -5.5,
+      -1.63
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 19.22,
+     "ours_minus": [
+      -17.29,
+      -22.74,
+      -12.03
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 5.48,
+     "ours_minus": [
+      -3.56,
+      -5.44,
+      -1.82
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 1.85,
+     "ours_minus": [
+      0.08,
+      0.0,
+      0.24
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 2.22,
+     "ours_minus": [
+      -0.29,
+      -1.41,
+      0.64
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 2.06,
+     "ours_minus": [
+      -0.14,
+      -0.41,
+      0.0
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 5.76,
+     "ours_minus": [
+      -3.83,
+      -6.33,
+      -1.72
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 4.41,
+     "ours_minus": [
+      -2.49,
+      -3.91,
+      -1.19
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 3.11,
+     "ours_minus": [
+      -1.19,
+      -2.3,
+      -0.17
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 4.65,
+     "ours_minus": [
+      -2.72,
+      -4.37,
+      -1.23
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 2.22,
+     "ours_minus": [
+      -1.27,
+      -2.86,
+      0.08
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 3.83,
+     "ours_minus": [
+      -1.9,
+      -3.53,
+      -0.48
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 3.13,
+     "ours_minus": [
+      -1.21,
+      -2.6,
+      -0.0
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      1.93,
+      0.73,
+      3.42
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 6.36,
+     "ours_minus": [
+      -2.86,
+      -6.09,
+      0.0
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 4.5,
+     "ours_minus": [
+      -1.0,
+      -3.5,
+      1.0
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 3.06,
+     "ours_minus": [
+      -1.14,
+      -2.74,
+      0.27
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 16.58,
+     "ours_minus": [
+      -15.63,
+      -21.5,
+      -10.23
+     ]
+    }
+   }
+  },
+  "100": {
+   "brier": {
+    "anchored": {
+     "families": 67,
+     "mean": -3.44,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 4.78,
+     "ours_minus": [
+      -8.22,
+      -10.07,
+      -6.66
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 10.36,
+     "ours_minus": [
+      -13.8,
+      -15.77,
+      -11.89
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": -0.41,
+     "ours_minus": [
+      -3.03,
+      -3.83,
+      -2.27
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": -3.36,
+     "ours_minus": [
+      -0.08,
+      -0.27,
+      0.08
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": -3.39,
+     "ours_minus": [
+      -0.05,
+      -0.19,
+      0.03
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": -3.29,
+     "ours_minus": [
+      -0.15,
+      -0.25,
+      -0.06
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 4.03,
+     "ours_minus": [
+      -7.47,
+      -9.47,
+      -5.74
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 0.61,
+     "ours_minus": [
+      -4.05,
+      -4.88,
+      -3.31
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": -1.52,
+     "ours_minus": [
+      -1.93,
+      -2.89,
+      -1.26
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 9.94,
+     "ours_minus": [
+      -13.38,
+      -20.02,
+      -8.31
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 6.79,
+     "ours_minus": [
+      -7.83,
+      -9.09,
+      -6.62
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 3.12,
+     "ours_minus": [
+      -6.56,
+      -7.68,
+      -5.45
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 2.14,
+     "ours_minus": [
+      -5.58,
+      -6.78,
+      -4.41
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      -3.44,
+      -6.01,
+      -1.46
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": -3.6,
+     "ours_minus": [
+      -3.93,
+      -5.77,
+      -2.06
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": -6.27,
+     "ours_minus": [
+      -1.25,
+      -2.63,
+      0.24
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": -1.96,
+     "ours_minus": [
+      -1.48,
+      -2.16,
+      -0.97
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 11.64,
+     "ours_minus": [
+      -12.69,
+      -14.12,
+      -11.35
+     ]
+    }
+   },
+   "worse": {
+    "anchored": {
+     "families": 67,
+     "mean": 45.52,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 82.54,
+     "ours_minus": [
+      -37.03,
+      -41.11,
+      -32.75
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 88.35,
+     "ours_minus": [
+      -42.83,
+      -47.61,
+      -37.84
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 71.33,
+     "ours_minus": [
+      -25.82,
+      -30.18,
+      -21.35
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 43.86,
+     "ours_minus": [
+      1.66,
+      0.11,
+      3.35
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 44.84,
+     "ours_minus": [
+      0.67,
+      -0.62,
+      2.04
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 50.81,
+     "ours_minus": [
+      -5.3,
+      -6.58,
+      -4.08
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 79.91,
+     "ours_minus": [
+      -34.4,
+      -38.4,
+      -30.21
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 37.64,
+     "ours_minus": [
+      7.88,
+      3.22,
+      12.6
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 13.17,
+     "ours_minus": [
+      32.35,
+      26.72,
+      37.91
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 86.47,
+     "ours_minus": [
+      -40.95,
+      -46.22,
+      -35.64
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 84.55,
+     "ours_minus": [
+      -37.96,
+      -42.88,
+      -32.63
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 80.16,
+     "ours_minus": [
+      -34.64,
+      -38.98,
+      -30.07
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 76.74,
+     "ours_minus": [
+      -31.22,
+      -35.75,
+      -26.57
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      45.52,
+      40.61,
+      50.63
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 71.14,
+     "ours_minus": [
+      -28.35,
+      -36.49,
+      -20.03
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 61.99,
+     "ours_minus": [
+      -19.19,
+      -26.2,
+      -11.85
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 62.4,
+     "ours_minus": [
+      -16.88,
+      -20.06,
+      -13.62
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 95.61,
+     "ours_minus": [
+      -49.01,
+      -54.69,
+      -43.13
+     ]
+    }
+   },
+   "worse_by_1": {
+    "anchored": {
+     "families": 67,
+     "mean": 4.76,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 75.4,
+     "ours_minus": [
+      -70.65,
+      -75.87,
+      -65.22
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 83.45,
+     "ours_minus": [
+      -78.7,
+      -83.82,
+      -72.95
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 55.72,
+     "ours_minus": [
+      -50.96,
+      -57.82,
+      -44.06
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 3.57,
+     "ours_minus": [
+      1.19,
+      0.17,
+      2.5
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 5.0,
+     "ours_minus": [
+      -0.24,
+      -0.71,
+      0.21
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 11.53,
+     "ours_minus": [
+      -6.77,
+      -8.89,
+      -4.87
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 69.31,
+     "ours_minus": [
+      -64.56,
+      -70.17,
+      -58.75
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 34.04,
+     "ours_minus": [
+      -29.28,
+      -34.07,
+      -24.86
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 12.02,
+     "ours_minus": [
+      -7.26,
+      -11.99,
+      -3.14
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 78.84,
+     "ours_minus": [
+      -74.08,
+      -79.74,
+      -68.02
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 76.3,
+     "ours_minus": [
+      -70.86,
+      -76.3,
+      -64.76
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 69.8,
+     "ours_minus": [
+      -65.04,
+      -70.74,
+      -59.16
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 64.41,
+     "ours_minus": [
+      -59.65,
+      -66.04,
+      -53.22
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      4.76,
+      3.03,
+      6.71
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 56.99,
+     "ours_minus": [
+      -53.74,
+      -64.87,
+      -42.14
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 42.54,
+     "ours_minus": [
+      -39.29,
+      -50.42,
+      -28.75
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 35.49,
+     "ours_minus": [
+      -30.73,
+      -35.28,
+      -26.18
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 92.92,
+     "ours_minus": [
+      -87.48,
+      -90.88,
+      -84.01
+     ]
+    }
+   }
+  },
+  "1000": {
+   "brier": {
+    "anchored": {
+     "families": 67,
+     "mean": -4.58,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": -3.87,
+     "ours_minus": [
+      -0.71,
+      -1.09,
+      -0.39
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": -2.26,
+     "ours_minus": [
+      -2.32,
+      -2.73,
+      -1.94
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": -4.27,
+     "ours_minus": [
+      -0.3,
+      -0.49,
+      -0.1
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": -4.36,
+     "ours_minus": [
+      -0.22,
+      -0.5,
+      -0.05
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": -4.37,
+     "ours_minus": [
+      -0.21,
+      -0.46,
+      -0.03
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": -4.61,
+     "ours_minus": [
+      0.03,
+      0.01,
+      0.05
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": -4.16,
+     "ours_minus": [
+      -0.42,
+      -0.94,
+      0.3
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": -4.04,
+     "ours_minus": [
+      -0.54,
+      -0.76,
+      -0.36
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": -4.18,
+     "ours_minus": [
+      -0.4,
+      -0.64,
+      -0.21
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": -3.31,
+     "ours_minus": [
+      -1.27,
+      -1.95,
+      -0.7
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": -1.41,
+     "ours_minus": [
+      -0.42,
+      -0.74,
+      -0.18
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": -4.36,
+     "ours_minus": [
+      -0.22,
+      -0.77,
+      0.45
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": -4.31,
+     "ours_minus": [
+      -0.27,
+      -0.69,
+      0.13
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      -4.58,
+      -7.55,
+      -2.3
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": -9.54,
+     "ours_minus": [
+      0.18,
+      -1.34,
+      1.99
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": -9.41,
+     "ours_minus": [
+      0.05,
+      -1.1,
+      1.23
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": -3.57,
+     "ours_minus": [
+      -1.0,
+      -1.78,
+      -0.43
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 0.28,
+     "ours_minus": [
+      -2.11,
+      -2.46,
+      -1.8
+     ]
+    }
+   },
+   "worse": {
+    "anchored": {
+     "families": 67,
+     "mean": 30.37,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 50.35,
+     "ours_minus": [
+      -19.99,
+      -24.88,
+      -15.52
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 70.26,
+     "ours_minus": [
+      -39.9,
+      -45.43,
+      -34.43
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 48.02,
+     "ours_minus": [
+      -17.66,
+      -21.83,
+      -13.48
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 31.67,
+     "ours_minus": [
+      -1.3,
+      -2.81,
+      0.02
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 31.97,
+     "ours_minus": [
+      -1.6,
+      -3.25,
+      -0.12
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 33.16,
+     "ours_minus": [
+      -2.8,
+      -3.57,
+      -2.07
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 50.28,
+     "ours_minus": [
+      -19.91,
+      -24.93,
+      -15.19
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 26.98,
+     "ours_minus": [
+      3.39,
+      -1.67,
+      7.84
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 7.98,
+     "ours_minus": [
+      22.39,
+      16.55,
+      27.61
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 55.37,
+     "ours_minus": [
+      -25.0,
+      -30.3,
+      -19.93
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 48.47,
+     "ours_minus": [
+      -17.87,
+      -22.19,
+      -13.62
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 49.21,
+     "ours_minus": [
+      -18.84,
+      -23.25,
+      -14.79
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 46.9,
+     "ours_minus": [
+      -16.54,
+      -20.69,
+      -12.5
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      30.37,
+      25.95,
+      34.87
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 49.65,
+     "ours_minus": [
+      -20.89,
+      -30.2,
+      -12.22
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 43.3,
+     "ours_minus": [
+      -14.54,
+      -23.15,
+      -6.22
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 42.67,
+     "ours_minus": [
+      -12.31,
+      -15.21,
+      -9.59
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 76.82,
+     "ours_minus": [
+      -46.21,
+      -52.02,
+      -40.27
+     ]
+    }
+   },
+   "worse_by_1": {
+    "anchored": {
+     "families": 67,
+     "mean": 2.17,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 21.37,
+     "ours_minus": [
+      -19.2,
+      -23.3,
+      -15.4
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 57.0,
+     "ours_minus": [
+      -54.83,
+      -60.74,
+      -48.75
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 17.75,
+     "ours_minus": [
+      -15.58,
+      -19.15,
+      -12.12
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 2.05,
+     "ours_minus": [
+      0.12,
+      -0.24,
+      0.43
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 1.43,
+     "ours_minus": [
+      0.74,
+      -0.12,
+      2.0
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 2.96,
+     "ours_minus": [
+      -0.79,
+      -1.7,
+      -0.2
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 23.83,
+     "ours_minus": [
+      -21.66,
+      -27.14,
+      -16.53
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 14.07,
+     "ours_minus": [
+      -11.9,
+      -14.97,
+      -9.2
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 4.68,
+     "ours_minus": [
+      -2.51,
+      -5.09,
+      -0.62
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 22.98,
+     "ours_minus": [
+      -20.8,
+      -26.06,
+      -15.97
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 14.25,
+     "ours_minus": [
+      -11.96,
+      -15.23,
+      -8.98
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 18.75,
+     "ours_minus": [
+      -16.58,
+      -20.71,
+      -12.83
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 14.46,
+     "ours_minus": [
+      -12.29,
+      -15.33,
+      -9.43
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      2.17,
+      1.11,
+      3.58
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 26.3,
+     "ours_minus": [
+      -24.51,
+      -33.24,
+      -15.94
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 14.45,
+     "ours_minus": [
+      -12.67,
+      -19.0,
+      -6.59
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 6.26,
+     "ours_minus": [
+      -4.09,
+      -5.84,
+      -2.53
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 59.01,
+     "ours_minus": [
+      -56.72,
+      -61.72,
+      -51.67
+     ]
+    }
+   }
+  },
+  "300": {
+   "brier": {
+    "anchored": {
+     "families": 67,
+     "mean": -4.13,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": -1.74,
+     "ours_minus": [
+      -2.39,
+      -3.08,
+      -1.82
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 1.72,
+     "ours_minus": [
+      -5.85,
+      -6.72,
+      -5.01
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": -3.07,
+     "ours_minus": [
+      -1.07,
+      -1.44,
+      -0.68
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": -3.93,
+     "ours_minus": [
+      -0.21,
+      -0.39,
+      -0.06
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": -4.03,
+     "ours_minus": [
+      -0.1,
+      -0.24,
+      -0.0
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": -4.14,
+     "ours_minus": [
+      0.01,
+      -0.04,
+      0.06
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": -1.88,
+     "ours_minus": [
+      -2.25,
+      -3.29,
+      -1.21
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": -2.8,
+     "ours_minus": [
+      -1.33,
+      -1.69,
+      -1.03
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": -3.2,
+     "ours_minus": [
+      -0.94,
+      -1.5,
+      -0.57
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 0.01,
+     "ours_minus": [
+      -4.15,
+      -6.38,
+      -2.42
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 0.26,
+     "ours_minus": [
+      -1.77,
+      -2.25,
+      -1.33
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": -2.67,
+     "ours_minus": [
+      -1.46,
+      -2.14,
+      -0.61
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": -2.93,
+     "ours_minus": [
+      -1.21,
+      -1.66,
+      -0.71
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      -4.13,
+      -6.98,
+      -1.94
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": -7.79,
+     "ours_minus": [
+      -0.9,
+      -2.63,
+      1.33
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": -8.52,
+     "ours_minus": [
+      -0.16,
+      -1.18,
+      1.03
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": -3.29,
+     "ours_minus": [
+      -0.84,
+      -1.5,
+      -0.42
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 3.79,
+     "ours_minus": [
+      -5.31,
+      -5.98,
+      -4.66
+     ]
+    }
+   },
+   "worse": {
+    "anchored": {
+     "families": 67,
+     "mean": 37.05,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 66.56,
+     "ours_minus": [
+      -29.51,
+      -34.04,
+      -25.05
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 81.63,
+     "ours_minus": [
+      -44.57,
+      -49.41,
+      -39.69
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 60.73,
+     "ours_minus": [
+      -23.68,
+      -27.8,
+      -19.47
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 37.63,
+     "ours_minus": [
+      -0.57,
+      -1.82,
+      0.55
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 38.39,
+     "ours_minus": [
+      -1.33,
+      -2.8,
+      0.29
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 41.52,
+     "ours_minus": [
+      -4.47,
+      -5.74,
+      -3.28
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 66.81,
+     "ours_minus": [
+      -29.76,
+      -34.33,
+      -25.17
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 27.39,
+     "ours_minus": [
+      9.66,
+      4.8,
+      14.48
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 7.78,
+     "ours_minus": [
+      29.27,
+      24.71,
+      34.06
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 73.63,
+     "ours_minus": [
+      -36.58,
+      -41.69,
+      -31.51
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 67.27,
+     "ours_minus": [
+      -28.68,
+      -33.07,
+      -24.15
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 65.03,
+     "ours_minus": [
+      -27.98,
+      -31.85,
+      -24.17
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 62.04,
+     "ours_minus": [
+      -24.99,
+      -28.8,
+      -21.22
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      37.05,
+      32.58,
+      41.55
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 59.84,
+     "ours_minus": [
+      -26.61,
+      -33.76,
+      -19.71
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 51.67,
+     "ours_minus": [
+      -18.43,
+      -24.75,
+      -12.21
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 51.72,
+     "ours_minus": [
+      -14.67,
+      -17.6,
+      -11.75
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 88.94,
+     "ours_minus": [
+      -50.35,
+      -55.76,
+      -44.96
+     ]
+    }
+   },
+   "worse_by_1": {
+    "anchored": {
+     "families": 67,
+     "mean": 2.76,
+     "ours_minus": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "beta": {
+     "families": 67,
+     "mean": 48.06,
+     "ours_minus": [
+      -45.31,
+      -50.86,
+      -39.68
+     ]
+    },
+    "isotonic": {
+     "families": 67,
+     "mean": 75.06,
+     "ours_minus": [
+      -72.3,
+      -77.88,
+      -66.33
+     ]
+    },
+    "no_averaging": {
+     "families": 67,
+     "mean": 36.63,
+     "ours_minus": [
+      -33.88,
+      -39.85,
+      -27.99
+     ]
+    },
+    "no_bends": {
+     "families": 67,
+     "mean": 2.2,
+     "ours_minus": [
+      0.56,
+      0.08,
+      1.3
+     ]
+    },
+    "no_class_terms": {
+     "families": 67,
+     "mean": 2.65,
+     "ours_minus": [
+      0.11,
+      -0.12,
+      0.35
+     ]
+    },
+    "no_keep": {
+     "families": 67,
+     "mean": 4.84,
+     "ours_minus": [
+      -2.08,
+      -3.02,
+      -1.25
+     ]
+    },
+    "no_prior": {
+     "families": 67,
+     "mean": 47.79,
+     "ours_minus": [
+      -45.04,
+      -51.14,
+      -38.92
+     ]
+    },
+    "picker": {
+     "families": 67,
+     "mean": 19.97,
+     "ours_minus": [
+      -17.21,
+      -20.65,
+      -13.95
+     ]
+    },
+    "picker_cautious": {
+     "families": 67,
+     "mean": 6.0,
+     "ours_minus": [
+      -3.24,
+      -4.93,
+      -1.68
+     ]
+    },
+    "platt": {
+     "families": 67,
+     "mean": 53.02,
+     "ours_minus": [
+      -50.26,
+      -57.16,
+      -43.33
+     ]
+    },
+    "quadratic": {
+     "families": 44,
+     "mean": 45.33,
+     "ours_minus": [
+      -42.22,
+      -49.06,
+      -35.44
+     ]
+    },
+    "quadratic + sms": {
+     "families": 67,
+     "mean": 43.73,
+     "ours_minus": [
+      -40.97,
+      -46.7,
+      -35.31
+     ]
+    },
+    "quadratic + svs": {
+     "families": 67,
+     "mean": 38.46,
+     "ours_minus": [
+      -35.7,
+      -41.37,
+      -30.14
+     ]
+    },
+    "raw": {
+     "families": 67,
+     "mean": 0.0,
+     "ours_minus": [
+      2.76,
+      1.6,
+      4.12
+     ]
+    },
+    "sms": {
+     "families": 25,
+     "mean": 40.6,
+     "ours_minus": [
+      -38.69,
+      -48.9,
+      -28.3
+     ]
+    },
+    "svs": {
+     "families": 25,
+     "mean": 26.22,
+     "ours_minus": [
+      -24.31,
+      -32.53,
+      -16.31
+     ]
+    },
+    "temperature": {
+     "families": 67,
+     "mean": 15.77,
+     "ours_minus": [
+      -13.01,
+      -15.88,
+      -10.37
+     ]
+    },
+    "venn_abers": {
+     "families": 44,
+     "mean": 83.24,
+     "ours_minus": [
+      -80.13,
+      -84.95,
+      -74.98
+     ]
+    }
+   }
+  }
+ },
+ "calibration_error": {
+  "anchored": {
+   "families": 67,
+   "mean": 0.86,
+   "ours_minus": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "beta": {
+   "families": 67,
+   "mean": 2.48,
+   "ours_minus": [
+    -1.62,
+    -2.96,
+    -0.85
+   ]
+  },
+  "isotonic": {
+   "families": 67,
+   "mean": 14.44,
+   "ours_minus": [
+    -13.58,
+    -20.33,
+    -8.34
+   ]
+  },
+  "no_averaging": {
+   "families": 67,
+   "mean": 1.44,
+   "ours_minus": [
+    -0.58,
+    -0.76,
+    -0.39
+   ]
+  },
+  "no_bends": {
+   "families": 67,
+   "mean": 0.95,
+   "ours_minus": [
+    -0.09,
+    -0.18,
+    -0.02
+   ]
+  },
+  "no_class_terms": {
+   "families": 67,
+   "mean": 0.9,
+   "ours_minus": [
+    -0.04,
+    -0.08,
+    -0.0
+   ]
+  },
+  "no_keep": {
+   "families": 67,
+   "mean": 0.88,
+   "ours_minus": [
+    -0.02,
+    -0.04,
+    0.0
+   ]
+  },
+  "no_prior": {
+   "families": 67,
+   "mean": 1.57,
+   "ours_minus": [
+    -0.71,
+    -0.85,
+    -0.58
+   ]
+  },
+  "picker": {
+   "families": 67,
+   "mean": 2.98,
+   "ours_minus": [
+    -2.12,
+    -2.86,
+    -1.48
+   ]
+  },
+  "picker_cautious": {
+   "families": 67,
+   "mean": 1.69,
+   "ours_minus": [
+    -0.82,
+    -1.14,
+    -0.57
+   ]
+  },
+  "platt": {
+   "families": 67,
+   "mean": 4.09,
+   "ours_minus": [
+    -3.23,
+    -5.35,
+    -1.64
+   ]
+  },
+  "quadratic": {
+   "families": 44,
+   "mean": 1.58,
+   "ours_minus": [
+    -1.17,
+    -1.42,
+    -0.94
+   ]
+  },
+  "quadratic + sms": {
+   "families": 67,
+   "mean": 1.65,
+   "ours_minus": [
+    -0.79,
+    -1.03,
+    -0.54
+   ]
+  },
+  "quadratic + svs": {
+   "families": 67,
+   "mean": 1.68,
+   "ours_minus": [
+    -0.82,
+    -1.07,
+    -0.56
+   ]
+  },
+  "raw": {
+   "families": 67,
+   "mean": 3.4,
+   "ours_minus": [
+    -2.54,
+    -4.43,
+    -1.1
+   ]
+  },
+  "sms": {
+   "families": 25,
+   "mean": 1.68,
+   "ours_minus": [
+    -0.05,
+    -0.39,
+    0.37
+   ]
+  },
+  "svs": {
+   "families": 25,
+   "mean": 1.75,
+   "ours_minus": [
+    -0.12,
+    -0.52,
+    0.33
+   ]
+  },
+  "temperature": {
+   "families": 67,
+   "mean": 1.36,
+   "ours_minus": [
+    -0.5,
+    -0.82,
+    -0.29
+   ]
+  },
+  "venn_abers": {
+   "families": 44,
+   "mean": 14.12,
+   "ours_minus": [
+    -13.71,
+    -21.83,
+    -7.76
+   ]
+  }
+ },
+ "calibration_error_removed": {
+  "anchored": [
+   74.7,
+   59.8,
+   86.3
+  ],
+  "beta": [
+   27.0,
+   -53.7,
+   61.4
+  ],
+  "isotonic": [
+   -324.6,
+   -902.5,
+   -111.4
+  ],
+  "picker_cautious": [
+   50.4,
+   20.7,
+   68.6
+  ],
+  "temperature": [
+   59.9,
+   37.1,
+   74.8
+  ]
+ },
+ "logloss": {
+  "anchored": {
+   "families": 67,
+   "mean": -30.54,
+   "ours_minus": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "beta": {
+   "families": 67,
+   "mean": -4.52,
+   "ours_minus": [
+    -26.02,
+    -36.8,
+    -17.01
+   ]
+  },
+  "isotonic": {
+   "families": 67,
+   "mean": 71.31,
+   "ours_minus": [
+    -101.85,
+    -123.46,
+    -83.55
+   ]
+  },
+  "no_averaging": {
+   "families": 67,
+   "mean": -27.23,
+   "ours_minus": [
+    -3.31,
+    -3.96,
+    -2.65
+   ]
+  },
+  "no_bends": {
+   "families": 67,
+   "mean": -30.21,
+   "ours_minus": [
+    -0.33,
+    -0.65,
+    -0.08
+   ]
+  },
+  "no_class_terms": {
+   "families": 67,
+   "mean": -30.21,
+   "ours_minus": [
+    -0.33,
+    -0.73,
+    -0.04
+   ]
+  },
+  "no_keep": {
+   "families": 67,
+   "mean": -30.49,
+   "ours_minus": [
+    -0.05,
+    -0.2,
+    0.13
+   ]
+  },
+  "no_prior": {
+   "families": 67,
+   "mean": -18.24,
+   "ours_minus": [
+    -12.3,
+    -16.48,
+    -8.78
+   ]
+  },
+  "picker": {
+   "families": 67,
+   "mean": -13.57,
+   "ours_minus": [
+    -16.97,
+    -22.09,
+    -13.15
+   ]
+  },
+  "picker_cautious": {
+   "families": 67,
+   "mean": -18.1,
+   "ours_minus": [
+    -12.44,
+    -21.04,
+    -7.12
+   ]
+  },
+  "platt": {
+   "families": 67,
+   "mean": -13.13,
+   "ours_minus": [
+    -17.4,
+    -27.33,
+    -9.47
+   ]
+  },
+  "quadratic": {
+   "families": 44,
+   "mean": 5.86,
+   "ours_minus": [
+    -12.92,
+    -16.79,
+    -9.59
+   ]
+  },
+  "quadratic + sms": {
+   "families": 67,
+   "mean": -21.45,
+   "ours_minus": [
+    -9.09,
+    -11.97,
+    -6.02
+   ]
+  },
+  "quadratic + svs": {
+   "families": 67,
+   "mean": -22.28,
+   "ours_minus": [
+    -8.26,
+    -11.12,
+    -5.3
+   ]
+  },
+  "raw": {
+   "families": 67,
+   "mean": 0.0,
+   "ours_minus": [
+    -30.54,
+    -62.62,
+    -7.8
+   ]
+  },
+  "sms": {
+   "families": 25,
+   "mean": -70.16,
+   "ours_minus": [
+    -1.68,
+    -8.38,
+    6.72
+   ]
+  },
+  "svs": {
+   "families": 25,
+   "mean": -72.45,
+   "ours_minus": [
+    0.61,
+    -5.77,
+    8.67
+   ]
+  },
+  "temperature": {
+   "families": 67,
+   "mean": -25.13,
+   "ours_minus": [
+    -5.4,
+    -7.43,
+    -3.73
+   ]
+  },
+  "venn_abers": {
+   "families": 44,
+   "mean": 8.66,
+   "ours_minus": [
+    -15.72,
+    -19.38,
+    -12.97
+   ]
+  }
+ },
+ "worse": {
+  "anchored": {
+   "families": 67,
+   "mean": 37.65,
+   "ours_minus": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "beta": {
+   "families": 67,
+   "mean": 66.48,
+   "ours_minus": [
+    -28.84,
+    -31.93,
+    -25.77
+   ]
+  },
+  "isotonic": {
+   "families": 67,
+   "mean": 80.08,
+   "ours_minus": [
+    -42.43,
+    -46.22,
+    -38.58
+   ]
+  },
+  "no_averaging": {
+   "families": 67,
+   "mean": 60.03,
+   "ours_minus": [
+    -22.38,
+    -25.8,
+    -18.9
+   ]
+  },
+  "no_bends": {
+   "families": 67,
+   "mean": 37.72,
+   "ours_minus": [
+    -0.07,
+    -1.18,
+    0.94
+   ]
+  },
+  "no_class_terms": {
+   "families": 67,
+   "mean": 38.4,
+   "ours_minus": [
+    -0.75,
+    -1.8,
+    0.29
+   ]
+  },
+  "no_keep": {
+   "families": 67,
+   "mean": 41.83,
+   "ours_minus": [
+    -4.19,
+    -4.96,
+    -3.42
+   ]
+  },
+  "no_prior": {
+   "families": 67,
+   "mean": 65.67,
+   "ours_minus": [
+    -28.02,
+    -31.3,
+    -24.76
+   ]
+  },
+  "picker": {
+   "families": 67,
+   "mean": 30.67,
+   "ours_minus": [
+    6.98,
+    3.85,
+    10.0
+   ]
+  },
+  "picker_cautious": {
+   "families": 67,
+   "mean": 9.64,
+   "ours_minus": [
+    28.0,
+    23.81,
+    32.23
+   ]
+  },
+  "platt": {
+   "families": 67,
+   "mean": 71.82,
+   "ours_minus": [
+    -34.18,
+    -38.24,
+    -30.17
+   ]
+  },
+  "quadratic": {
+   "families": 44,
+   "mean": 66.77,
+   "ours_minus": [
+    -28.17,
+    -31.38,
+    -24.69
+   ]
+  },
+  "quadratic + sms": {
+   "families": 67,
+   "mean": 64.8,
+   "ours_minus": [
+    -27.15,
+    -30.2,
+    -24.13
+   ]
+  },
+  "quadratic + svs": {
+   "families": 67,
+   "mean": 61.9,
+   "ours_minus": [
+    -24.25,
+    -27.47,
+    -21.02
+   ]
+  },
+  "raw": {
+   "families": 67,
+   "mean": 0.0,
+   "ours_minus": [
+    37.65,
+    33.95,
+    41.37
+   ]
+  },
+  "sms": {
+   "families": 25,
+   "mean": 60.21,
+   "ours_minus": [
+    -25.28,
+    -31.6,
+    -18.95
+   ]
+  },
+  "svs": {
+   "families": 25,
+   "mean": 52.32,
+   "ours_minus": [
+    -17.39,
+    -23.65,
+    -11.32
+   ]
+  },
+  "temperature": {
+   "families": 67,
+   "mean": 52.26,
+   "ours_minus": [
+    -14.62,
+    -16.96,
+    -12.3
+   ]
+  },
+  "venn_abers": {
+   "families": 44,
+   "mean": 87.12,
+   "ours_minus": [
+    -48.52,
+    -52.72,
+    -44.31
+   ]
+  }
+ },
+ "worse_by_1": {
+  "anchored": {
+   "families": 67,
+   "mean": 3.23,
+   "ours_minus": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "beta": {
+   "families": 67,
+   "mean": 48.28,
+   "ours_minus": [
+    -45.05,
+    -48.93,
+    -41.0
+   ]
+  },
+  "isotonic": {
+   "families": 67,
+   "mean": 71.84,
+   "ours_minus": [
+    -68.61,
+    -73.58,
+    -63.21
+   ]
+  },
+  "no_averaging": {
+   "families": 67,
+   "mean": 36.7,
+   "ours_minus": [
+    -33.47,
+    -38.0,
+    -28.94
+   ]
+  },
+  "no_bends": {
+   "families": 67,
+   "mean": 2.61,
+   "ours_minus": [
+    0.62,
+    0.19,
+    1.15
+   ]
+  },
+  "no_class_terms": {
+   "families": 67,
+   "mean": 3.03,
+   "ours_minus": [
+    0.2,
+    -0.11,
+    0.6
+   ]
+  },
+  "no_keep": {
+   "families": 67,
+   "mean": 6.45,
+   "ours_minus": [
+    -3.22,
+    -3.98,
+    -2.49
+   ]
+  },
+  "no_prior": {
+   "families": 67,
+   "mean": 46.98,
+   "ours_minus": [
+    -43.75,
+    -48.42,
+    -39.03
+   ]
+  },
+  "picker": {
+   "families": 67,
+   "mean": 22.69,
+   "ours_minus": [
+    -19.46,
+    -21.96,
+    -17.08
+   ]
+  },
+  "picker_cautious": {
+   "families": 67,
+   "mean": 7.57,
+   "ours_minus": [
+    -4.34,
+    -6.71,
+    -2.38
+   ]
+  },
+  "platt": {
+   "families": 67,
+   "mean": 51.61,
+   "ours_minus": [
+    -48.38,
+    -53.56,
+    -43.2
+   ]
+  },
+  "quadratic": {
+   "families": 44,
+   "mean": 45.29,
+   "ours_minus": [
+    -41.68,
+    -45.64,
+    -37.62
+   ]
+  },
+  "quadratic + sms": {
+   "families": 67,
+   "mean": 44.09,
+   "ours_minus": [
+    -40.86,
+    -44.91,
+    -36.79
+   ]
+  },
+  "quadratic + svs": {
+   "families": 67,
+   "mean": 39.11,
+   "ours_minus": [
+    -35.88,
+    -39.91,
+    -31.93
+   ]
+  },
+  "raw": {
+   "families": 67,
+   "mean": 0.0,
+   "ours_minus": [
+    3.23,
+    2.33,
+    4.23
+   ]
+  },
+  "sms": {
+   "families": 25,
+   "mean": 41.3,
+   "ours_minus": [
+    -38.98,
+    -47.89,
+    -29.76
+   ]
+  },
+  "svs": {
+   "families": 25,
+   "mean": 27.74,
+   "ours_minus": [
+    -25.42,
+    -32.47,
+    -18.37
+   ]
+  },
+  "temperature": {
+   "families": 67,
+   "mean": 19.17,
+   "ours_minus": [
+    -15.94,
+    -18.01,
+    -13.84
+   ]
+  },
+  "venn_abers": {
+   "families": 44,
+   "mean": 78.39,
+   "ours_minus": [
+    -74.78,
+    -78.0,
+    -71.31
+   ]
+  }
+ }
+}

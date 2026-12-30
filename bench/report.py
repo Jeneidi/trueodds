@@ -1,6 +1,7 @@
 """Turn saved scores into the published tables. Intervals resample whole dataset families."""
 
 import csv
+import gzip
 import json
 import sys
 from collections import defaultdict
@@ -13,8 +14,8 @@ JOINED = {"quadratic + sms": ("quadratic", "sms"), "quadratic + svs": ("quadrati
 
 
 def read(path):
-    with open(path) as handle:
-        rows = [r for r in csv.DictReader(handle)]
+    with (gzip.open if str(path).endswith(".gz") else open)(path, "rt") as handle:
+        rows = list(csv.DictReader(handle))
     for r in rows:
         r["size"], r["classes"] = int(r["size"]), int(r["classes"])
         for k in ("brier", "logloss", "cal_error"):
@@ -50,6 +51,15 @@ def compare(rows, value, ours, sizes=SMALL):
                        "ours_minus": interval([table[ours][f] - families[f] for f in shared]),
                        "families": len(shared)}
     return out
+
+
+def share_removed(rows, method, seed=0):
+    """Percent of the squared calibration error of the raw odds that a method removes."""
+    table = by_family(rows, lambda r: r["cal_error"])
+    raw, new = (np.array([table[m][f] for f in sorted(table["raw"])]) for m in ("raw", method))
+    pick = np.random.default_rng(seed).integers(0, len(raw), (10_000, len(raw)))
+    draws = 100 * (1 - new[pick].mean(1) / raw[pick].mean(1))
+    return [round(float(v), 1) for v in (100 * (1 - new.mean() / raw.mean()), *np.percentile(draws, [2.5, 97.5]))]
 
 
 def summarise(rows, ours="anchored"):
@@ -91,6 +101,10 @@ if __name__ == "__main__":
     all_rows = [r for path in paths for r in read(path)]
     main = "chained anchored" if any(r["method"] == "chained anchored" for r in all_rows) else "anchored"
     result = summarise(all_rows, main)
+    if main == "anchored":
+        result["calibration_error_removed"] = {
+            m: share_removed(all_rows, m) for m in ("anchored", "temperature", "picker_cautious", "beta", "isotonic")}
+        print(result["calibration_error_removed"])
     for name in ("brier", "logloss", "calibration_error", "worse", "worse_by_1"):
         show(name, result[name])
     for size, tables in result["by_size"].items():

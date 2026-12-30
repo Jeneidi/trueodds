@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TrueOdds | How close are the odds?</title>
-  <meta name="description" content="See how closely four models predicted the share of people earning over $50K before and after adjusting the odds.">
+  <title>TrueOdds | Should you adjust your model’s odds?</title>
+  <meta name="description" content="Paste a model’s odds and what happened. TrueOdds tells you whether to adjust them, and corrects them without trusting a small sample too much.">
   <meta name="theme-color" content="#8CC9FF">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%238CC9FF'/%3E%3Cg transform='translate(3 3) scale(.75)' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 14 4-4'/%3E%3Cpath d='M3.34 19a10 10 0 1 1 17.32 0'/%3E%3C/g%3E%3C/svg%3E">
@@ -23,11 +23,11 @@
       </a>
       <nav class="desk-nav" aria-label="Sections">
         <ul class="nav-links">
-          <li><a href="#lab">Lab</a></li>
+          <li><a href="#check">Check yours</a></li>
+          <li><a href="#results">Results</a></li>
           <li><a href="#method">Method</a></li>
-          <li><a href="#data">Data</a></li>
           <li><a href="#limitations">Limits</a></li>
-          <li><a href="#technical">Technical details</a></li>
+          <li><a href="#lab">Lab</a></li>
         </ul>
       </nav>
       <div class="header-actions">
@@ -39,14 +39,14 @@
     <div class="mobile-nav" id="mobile-menu">
       <div class="mobile-nav-inner">
         <ul class="mobile-nav-links">
-          <li><a href="#lab">Lab</a></li>
+          <li><a href="#check">Check yours</a></li>
+          <li><a href="#results">Results</a></li>
           <li><a href="#method">Method</a></li>
-          <li><a href="#data">Data</a></li>
           <li><a href="#limitations">Limits</a></li>
-          <li><a href="#technical">Technical details</a></li>
+          <li><a href="#lab">Lab</a></li>
           <li><a href="https://github.com/Jeneidi/trueodds" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
-        <a class="btn btn-primary mobile-nav-cta" href="#lab">Open the lab</a>
+        <a class="btn btn-primary mobile-nav-cta" href="#check">Check your model</a>
       </div>
     </div>
   </header>
@@ -58,10 +58,10 @@
         <span class="line"><span>Can you trust</span></span>
         <span class="line"><span>the odds?</span></span>
       </h1>
-      <p class="lead hero-sub">TrueOdds shows analysts how often a forecast comes true. In one group, the original forecast said 75% would earn over $50K. The adjusted forecast said 39%. The actual share was 39%.</p>
+      <p class="lead hero-sub">Fixing a model’s odds with a small sample often makes them worse. With 100 to 1,000 past cases, a common fix made them clearly worse 72% of the time. TrueOdds did so 3% of the time, and cut the average error.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#lab">Run the analysis</a>
-        <a class="btn btn-ghost" href="#method">See the method</a>
+        <a class="btn btn-primary" href="#check">Check your model</a>
+        <a class="btn btn-ghost" href="#results">See the test</a>
       </div>
       </div>
 <svg class="hero-scene scene" viewBox="0 -56 800 696" aria-hidden="true">
@@ -155,8 +155,8 @@
       <div class="split">
         <div>
           <h2 id="meaning-title" class="h2">If it says 75%, it should happen 75% of the time.</h2>
-          <p class="prose">TrueOdds uses past results to adjust the odds. We set aside 9,752 records for testing. We sorted the forecasts into 10 equal ranges from low to high odds. For the model with the largest error, adjusting by group cut the average gap between forecast and reality by 91.6%. It got slightly worse at spotting who was more likely to earn over $50K.</p>
-          <p class="prose">Both rows show the same 335 people. The original forecast gave each person at least a 70% chance but less than 80%. Each forecast below is the average for that group. Four of the ten umbrellas are open because roughly four in ten earned over $50K.</p>
+          <p class="prose">A model can rank people well and still give poor odds. Here one model said 75% for a group of 335 people. Only 39% of them earned over $50K. TrueOdds learns the gap from past results and corrects the odds.</p>
+          <p class="prose">Both rows show the same people, and none of them were used to learn the correction. The original forecast gave each person at least a 70% chance but less than 80%. Each forecast below is the average for that group. Four of the ten umbrellas are open because roughly four in ten earned over $50K.</p>
         </div>
         <div class="said">
           <figure><figcaption><b>Before adjustment, the forecast was 75%. The actual share was 39%.</b> Income exceeded $50K in 130 of 335 cases.</figcaption>
@@ -241,28 +241,93 @@
       </div>
     </section>
 
+    <section class="section" id="check" aria-labelledby="check-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="check-title" class="h2">Should you adjust your model?</h2>
+          <p class="prose">Paste what your model said and what happened. You get one answer: adjust the odds or leave them alone. If adjusting helps, you can download the new odds.</p>
+          <p class="prose">Everything runs in your browser. Nothing is uploaded. Works for yes or no outcomes with 50 to 20,000 cases. The Python version also takes more than two outcomes.</p>
+        </div>
+        <form id="own-form" class="own-form">
+          <label class="label" for="own-cases">One case per line: probability, outcome (1 or 0)</label>
+          <textarea id="own-cases" class="control mono" rows="7" spellcheck="false" autocomplete="off" placeholder="0.73,1&#10;0.12,0&#10;0.55,0"></textarea>
+          <label class="label" for="own-file">Or open a CSV file</label>
+          <input id="own-file" class="control" type="file" accept=".csv,.txt,text/csv,text/plain">
+          <div class="own-actions">
+            <button class="btn btn-primary" type="submit">Check these odds</button>
+            <button class="btn btn-ghost" type="button" id="own-example">Try 300 example cases</button>
+          </div>
+          <p id="own-message" class="own-message h3" role="status"></p>
+          <div id="own-result" hidden>
+            <div class="fit-strip own-strip">
+              <div><span>Error before</span><strong id="own-before"></strong></div>
+              <div><span>Error after</span><strong id="own-after"></strong></div>
+            </div>
+            <p id="own-range" class="annotation"></p>
+            <p class="annotation">Error is the Brier score times 1,000. Lower is better.</p>
+            <table class="data-table" id="own-map">
+              <caption>What each original chance becomes</caption>
+              <thead><tr><th scope="col">Your model says</th><th scope="col">Adjusted</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <a class="btn btn-ghost" id="own-download" download="adjusted-odds.csv" href="#check">Download adjusted odds</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section band" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <h2 id="results-title" class="h2">Small samples fool most fixes</h2>
+        <p class="lead">We tried each method on 716 trained models it had never been tuned on, from boosted trees to TabPFN and deep vision networks. Each method learned from 100, 300 or 1,000 past cases.</p>
+        <div class="stats">
+          <div class="stat"><b>3%</b><span>of the time, TrueOdds made a model clearly worse</span></div>
+          <div class="stat"><b>19%</b><span>for temperature scaling, a standard fix</span></div>
+          <div class="stat"><b>72%</b><span>for isotonic regression, another standard fix</span></div>
+          <div class="stat"><b>75%</b><span>of squared calibration error removed by TrueOdds (60% to 86%)</span></div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+          <table class="data-table result-table">
+            <caption>Average result with 100 to 1,000 labelled cases on 67 dataset families</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Change in error</th><th scope="col">Made worse</th><th scope="col">Clearly worse</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">TrueOdds</th><td>-4.05</td><td>38%</td><td>3%</td></tr>
+              <tr><th scope="row">Best of five by cross-validation, only if clearly better</th><td>-2.96</td><td>10%</td><td>8%</td></tr>
+              <tr><th scope="row">Temperature scaling</th><td>-2.94</td><td>52%</td><td>19%</td></tr>
+              <tr><th scope="row">Quadratic and vector scaling</th><td>-1.70</td><td>62%</td><td>39%</td></tr>
+              <tr><th scope="row">Beta calibration</th><td>-0.28</td><td>66%</td><td>48%</td></tr>
+              <tr><th scope="row">Leave the model alone</th><td>0.00</td><td>0%</td><td>0%</td></tr>
+              <tr><th scope="row">Isotonic regression</th><td>+3.27</td><td>80%</td><td>72%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="annotation">Error is the Brier score times 1,000, summed over classes. Lower is better. Clearly worse means by more than 1 point. TrueOdds leads the closest method by 1.09 points (95% range 0.73 to 1.65).</p>
+      </div>
+    </section>
+
     <section class="section" id="method" aria-labelledby="method-title">
       <div class="wrap">
         <div class="method-heading">
-          <h2 id="method-title" class="h2">How to check a forecast</h2>
-          <p class="lead">Two questions matter. Did the model identify who was more likely to earn over $50K? And did it get the odds right?</p>
+          <h2 id="method-title" class="h2">How the correction works</h2>
+          <p class="lead">The usual fixes trust a small sample too much. This one has to be convinced.</p>
         </div>
 
         <div class="method-list">
-          <article><h3 class="h3">Start with the original forecast</h3><p>Group people who got similar forecasts. Compare each group’s average forecast with the share who actually earned over $50K.</p></article>
-          <article><h3 class="h3">Try two adjustments</h3><p>One method makes predictions more or less confident by the same rule for everyone. The other looks at past results for people with similar forecasts and uses their actual rate.</p></article>
-          <article><h3 class="h3">Check on separate records</h3><p>Compare both adjustments with the original forecast on the same people. We kept these people’s actual earnings out of the adjustment process.</p></article>
-          <article><h3 class="h3">Check the order, too</h3><p>A model can correctly tell which of two people is more likely to earn over $50K but overstate both chances. Sometimes the adjustment gives two people the same odds even though their original forecasts differed.</p></article>
-          <article><h3 class="h3">Count the cost of mistakes</h3><p>Decide what each kind of mistake costs. You might pay more for missing a high earner than for wrongly predicting a high income. Compare the predicted cost with the cost of the actual mistakes.</p></article>
+          <article><h3 class="h3">Start from the model, not from zero</h3><p>The model has already learned a lot. TrueOdds keeps its odds as the starting point and learns only a correction.</p></article>
+          <article><h3 class="h3">Few cases, small change</h3><p>The correction is pulled toward “change nothing”. With 100 cases it moves only when the evidence is strong. With 10,000 it can bend freely.</p></article>
+          <article><h3 class="h3">Average, do not gamble</h3><p>Most tools pick one fix and hope. TrueOdds fits 18 corrections from timid to bold, adds “leave it alone”, and weights each by how well it explains the past results.</p></article>
+          <article><h3 class="h3">Score on cases it never saw</h3><p>Every number here comes from separate cases. A good correction makes the squared gap between forecast and outcome smaller.</p></article>
+          <article><h3 class="h3">Count the cost of mistakes</h3><p>Better odds mean cheaper decisions. The lab lets you set what a false alarm and a missed case cost.</p></article>
         </div>
       </div>
     </section>
 
     <section class="section band" id="data" aria-labelledby="data-title">
       <div class="wrap split">
-        <h2 id="data-title" class="h2">Income in 1994</h2>
+        <h2 id="data-title" class="h2">Where the data comes from</h2>
         <div class="prose data-copy">
-          <p>The records come from the 1994 U.S. Census. Each prediction estimates the chance that a person earned more than $50K that year. Your browser receives saved forecasts and results without the personal details used to make the forecasts.</p>
+          <p>The test uses predictions that other researchers saved in <a href="https://huggingface.co/datasets/probkit/CalArena">CalArena</a>. We chose every setting on 24 other groups of datasets, then ran the test once.</p>
+          <p>The example and the lab use the 1994 U.S. Census. Each prediction estimates the chance that a person earned more than $50K that year. Your browser receives saved forecasts and results without the personal details used to make the forecasts.</p>
           <p>We checked for repeated details such as age and hours worked. If every detail used for prediction matched an earlier record, we left the later one out. The project files include instructions and sources.</p>
           <p><a href="https://archive.ics.uci.edu/dataset/2/adult">See the original records and license</a></p>
         </div>
@@ -273,11 +338,12 @@
       <div class="wrap split">
         <h2 id="limitations-title" class="h2">What these results do not prove</h2>
         <ul class="limitations-list">
-          <li>You can group similar forecasts together in different ways. The same model may look better in one comparison and worse in another.</li>
-          <li>Results for small groups can vary widely by chance. The chart and table show group sizes without estimating how much the results could vary.</li>
-          <li>We used one group to learn the adjustments and another to test them. We did this once. Results could change if we regrouped the records or studied different people.</li>
-          <li>With few examples, an adjustment may follow a pattern that never repeats. It may also give the same odds to people who previously had different forecasts. Two models scored worse after the group adjustment on a test that penalizes confident mistakes most heavily.</li>
-          <li>These historical records have known limits in how they represent society and different groups. These models are unsuitable for making decisions about anyone’s income.</li>
+          <li>TrueOdds still made the model worse 38% of the time, mostly by a little. It is safer, not free.</li>
+          <li>With more than two outcomes, structured vector scaling comes close. On four vision datasets it did better.</li>
+          <li>With thousands of past cases the best published methods do about as well.</li>
+          <li>When the world changes, old cases mislead. In ten city record sets, learning from old and then fresh cases had the lowest average error, but its lead over a simple refit on fresh cases was not clear.</li>
+          <li>Average odds can be right while the odds for one group are wrong. This does not check groups.</li>
+          <li>The income records in the lab have known limits in how they represent people. Do not use these models for decisions about anyone’s income.</li>
         </ul>
       </div>
     </section>
@@ -307,7 +373,7 @@
       <div class="wrap">
         <div class="lab-heading">
           <h2 id="lab-title" class="h2">Compare forecasts</h2>
-          <p class="lead">Your browser compares saved forecasts without an account. Choose Gaussian naive Bayes to see the model from the example above.</p>
+          <p class="lead">Change how many past cases each method learns from and watch the small samples go wrong. Gaussian naive Bayes is the model from the example above.</p>
         </div>
 
         <div class="analysis-shell">
@@ -317,8 +383,18 @@
               <select id="model-select" class="control" name="model" autocomplete="off">
                 <option value="logistic">Logistic regression</option>
                 <option value="forest">Random forest</option>
-                <option value="boosting">Gradient boosting</option>
+                <option value="boosting" selected>Gradient boosting</option>
                 <option value="naive_bayes">Gaussian naive Bayes</option>
+              </select>
+            </div>
+
+            <div class="control-field">
+              <label class="label" for="label-count">Past cases to learn from</label>
+              <select id="label-count" class="control" name="labels" autocomplete="off">
+                <option value="100">100</option>
+                <option value="300" selected>300</option>
+                <option value="1000">1,000</option>
+                <option value="0">All 9,754</option>
               </select>
             </div>
 
@@ -354,6 +430,7 @@
                 <li><span class="swatch raw"></span>Raw</li>
                 <li><span class="swatch temperature"></span>Temperature</li>
                 <li><span class="swatch isotonic"></span>Isotonic</li>
+                <li><span class="swatch anchored"></span>Anchored (TrueOdds)</li>
                 <li><span class="swatch reference"></span>Perfect calibration</li>
               </ul>
             </div>
@@ -361,7 +438,7 @@
             </div>
             <details>
               <summary>Reliability Data Table</summary>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
                 <table class="data-table" id="reliability-table">
                   <caption>Values plotted in the reliability diagram</caption>
                   <thead><tr><th scope="col">Method</th><th scope="col">Bin</th><th scope="col">Mean probability</th><th scope="col">Observed rate</th><th scope="col">Count</th></tr></thead>
@@ -374,10 +451,10 @@
           <article class="analysis-block" aria-labelledby="metrics-title">
             <h3 id="metrics-title" class="h3">Held-Out Probability Metrics</h3>
             <p class="annotation">Changes are relative to the original predictions. Higher resolution and AUC are better. Uncertainty depends only on the labels. The reconstruction gap checks the arithmetic. Lower is better for the other scores.</p>
-            <div class="table-scroll">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
               <table class="data-table metrics-table" id="metrics-table">
                 <caption>Raw and recalibrated metrics on the held-out test split</caption>
-                <thead><tr><th scope="col">Metric</th><th scope="col">Raw</th><th scope="col">Temperature</th><th scope="col">Change</th><th scope="col">Isotonic</th><th scope="col">Change</th></tr></thead>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Raw</th><th scope="col">Temperature</th><th scope="col">Change</th><th scope="col">Isotonic</th><th scope="col">Change</th><th scope="col">Anchored</th><th scope="col">Change</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
@@ -402,7 +479,7 @@
               </div>
             </div>
 
-            <div class="table-scroll">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
               <table class="data-table" id="decision-table">
                 <caption>Expected and observed cost per 100 test cases</caption>
                 <thead><tr><th scope="col">Method</th><th scope="col">Predicted positive</th><th scope="col">False positive</th><th scope="col">False negative</th><th scope="col">Expected cost / 100</th><th scope="col">Observed cost / 100</th><th scope="col">Change in actual cost</th></tr></thead>
@@ -419,6 +496,7 @@
           <article><h3 class="h3">Reliability, ECE, and MCE</h3><p>Each bin compares its observed positive rate <var>acc(B<sub>m</sub>)</var> with its mean probability <var>conf(B<sub>m</sub>)</var>. <code>ECE = sum |B_m|/n * |acc(B_m) - conf(B_m)|</code>. Both estimators depend on bin edges, bin count, and sample size.</p></article>
           <article><h3 class="h3">Brier score and Murphy decomposition</h3><p><code>BS = n^-1 sum (p_i - y_i)^2 = REL - RES + UNC</code>. The browser groups identical issued probabilities so the three terms reconstruct Brier exactly within floating-point tolerance.</p></article>
           <article><h3 class="h3">Temperature scaling</h3><p>The browser applies <code>sigmoid(logit(p) / T)</code> and selects the single positive scalar <var>T</var> that minimizes calibration-split negative log likelihood with a bounded search over <code>T in [0.05, 20]</code>.</p></article>
+          <article><h3 class="h3">Anchored calibration</h3><p>Penalised logistic regression on the model’s log odds with a prior centred on no change. 18 prior strengths and bend settings plus the untouched odds are averaged by Laplace evidence. The browser and Python versions give the same odds.</p></article>
           <article><h3 class="h3">Isotonic regression</h3><p>PAVA sorts calibration probabilities, pools adjacent blocks whenever their fitted event rates decrease, and returns a non-decreasing step function. Its flexibility can overfit small calibration sets. Isotonic regression raised log loss for logistic regression and gradient boosting here.</p></article>
           <article><h3 class="h3">Log loss, AUC, and decisions</h3><p>Log loss is mean binary negative log likelihood. AUC uses average ranks with ties. Temperature scaling preserved AUC here. Isotonic steps can create ties. The decision threshold follows the supplied false-positive and false-negative costs.</p></article>
         </div>

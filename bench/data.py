@@ -10,7 +10,6 @@ import re
 import urllib.request
 from pathlib import Path
 
-import h5py
 import numpy as np
 
 CACHE = Path(__file__).resolve().parent / "cache"
@@ -70,6 +69,7 @@ def task_index():
 
 
 def load(task):
+    import h5py
     with h5py.File(CACHE / f"{task['source']}.h5") as handle:
         group = handle[task["dataset"]][task["model"]]
         out = [group[k][()] for k in ("probas_cal", "labels_cal", "probas_test", "labels_test")]
@@ -91,3 +91,7 @@ if __name__ == "__main__":
             chosen = [t for t in tasks if t["split"] == side and t["source"] == source]
             print(side, source, len(chosen), "tasks", sorted({t["dataset"] for t in chosen}))
         print(side, "families:", len({t["family"] for t in tasks if t["split"] == side}))
+    with open(Path(__file__).with_name("split.csv"), "w", newline="") as out:
+        writer = csv.DictWriter(out, tasks[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(tasks)

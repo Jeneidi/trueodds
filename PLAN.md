@@ -61,3 +61,14 @@ Win: interval below zero against the best of keeping the old correction, refitti
 ## Rules
 
 One final run. A change to the method after it needs new data and a note here. No paid model calls.
+
+## After the final run
+
+- The method did not change. The win condition was met against all four named rivals (README has the table).
+- Structured vector scaling, above two classes, is not clearly beaten. On four vision datasets it is better.
+- Drift: the win condition was not met. The lead over beta calibration refitted on fresh labels is 1.29 points
+  (-0.79 to 3.50).
+- Drift, one fix: the first run gave no scores for Chicago crashes. The label looked for "injury", which also
+  matches "NO INJURY / DRIVE AWAY", so every case was positive. The label now looks for "injury and". The other
+  nine sources gave identical scores before and after, and the method was not touched. With nine sources the
+  lead was 1.22 (-1.04 to 3.68).

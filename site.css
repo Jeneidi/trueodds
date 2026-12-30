@@ -1,5 +1,5 @@
 /* TrueOdds on kit v2: rain blue, ten umbrellas under a 70% cloud. */
-:root { --field: #8CC9FF; --temp: #8A8A83; --iso: #0B4A94; --grid: #C9C8C2; } /* two extra chart series, nothing else */
+:root { --field: #8CC9FF; --temp: #8A8A83; --iso: #0B4A94; --anchor: #C2410C; --grid: #C9C8C2; } /* extra chart series, nothing else */
 
 /* Said and happened: one umbrella per case in ten */
 .said { display: grid; gap: 2.5rem; }
@@ -8,7 +8,7 @@
 .said figcaption b { display: block; margin-bottom: 0.3rem; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.6rem); font-stretch: 68%; font-weight: 800; line-height: 0.95; letter-spacing: -0.015em; text-transform: uppercase; }
 
 /* Controls */
-.analysis-controls { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 2.5rem; padding-block: 1.5rem; border-block: var(--rule); }
+.analysis-controls { display: grid; grid-template-columns: 1.2fr 1fr 1.3fr 1fr; gap: 1.5rem clamp(1.25rem, 2vw, 2rem); margin-top: 2.5rem; padding-block: 1.5rem; border-block: var(--rule); }
 .control-field { min-width: 0; }
 .control-field output { float: right; font-size: 2rem; font-stretch: 68%; font-weight: 800; line-height: 0.75; }
 #bin-count { display: block; width: 100%; min-height: 54px; cursor: pointer; }
@@ -35,6 +35,7 @@
 .swatch { width: 2.25rem; height: 7px; background: var(--ink); }
 .swatch.temperature { background: var(--temp); }
 .swatch.isotonic { background: var(--iso); }
+.swatch.anchored { background: var(--anchor); }
 .swatch.reference { height: 0; border-top: 2px dashed var(--ink); background: none; }
 .chart { width: 100%; height: auto; }
 .chart text { font-size: 9px; font-weight: 600; font-stretch: 88%; }
@@ -52,6 +53,21 @@ summary { min-height: 44px; padding-block: 0.6rem; font-weight: 700; cursor: poi
 .cost-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1.5rem 2rem; align-items: end; max-width: 48rem; margin-top: 1.75rem; }
 .threshold-readout span { display: block; font-weight: 700; font-stretch: 88%; }
 .threshold-readout strong { display: block; margin-top: 0.4rem; font-size: 4rem; font-stretch: 68%; font-weight: 800; line-height: 0.8; letter-spacing: -0.02em; }
+
+/* Check your own model */
+.own-form .label:not(:first-child) { margin-top: 1.25rem; }
+.own-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.own-actions .btn { flex: 1 1 14rem; }
+.own-message { margin-top: 1.5rem; }
+.own-message:empty { display: none; }
+.own-message.error { color: var(--red); }
+.own-strip { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+#own-map { width: 100%; margin-block: 1.5rem; }
+.stats + .table-scroll { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.result-table { width: 100%; }
+.result-table :is(th, td) { white-space: normal; vertical-align: bottom; }
+.result-table :is(th, td):not(:first-child) { padding-left: 0.75rem; }
+.result-table tbody tr:first-child { font-weight: 800; }
 
 /* Method, data, limits */
 .method-list { margin-top: clamp(2rem, 4vw, 3rem); }

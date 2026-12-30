@@ -7,6 +7,7 @@ const SERIES = [
   { key: "raw", label: "Raw", color: "var(--ink)" },
   { key: "temperature", label: "Temperature", color: "var(--temp)" },
   { key: "isotonic", label: "Isotonic", color: "var(--iso)" },
+  { key: "anchored", label: "Anchored", color: "var(--anchor)" },
 ];
 
 let data;
@@ -99,6 +100,192 @@ function applyIsotonic(probability, blocks) {
     }
     return blocks[left].value;
   });
+}
+
+// Anchored calibration for two classes: the same method and settings as trueodds.py.
+// A test checks that both give the same odds.
+const ANCHOR = {
+  eps: 1e-6, knots: 8, keep: 5, bent: 0.1,
+  spread: [0.05, 0.5, 0.05, 0.1],
+  scales: [0.03, 0.1, 0.3, 1, 3, 10],
+  bends: [0, 1, 10],
+};
+
+const clipOdds = (p) => Math.min(1 - ANCHOR.eps, Math.max(ANCHOR.eps, p));
+const sigmoid = (s) => 1 / (1 + Math.exp(-s));
+
+function anchorKnots(probability) {
+  const cases = probability.map((value) => {
+    const p = clipOdds(value);
+    return { odds: Math.log(p / (1 - p)), weight: p * (1 - p) };
+  }).sort((a, b) => a.odds - b.odds);
+  const total = cases.reduce((sum, c) => sum + c.weight, 0);
+  const mean = cases.reduce((sum, c) => sum + c.weight * c.odds, 0) / total;
+  const variance = cases.reduce((sum, c) => sum + c.weight * (c.odds - mean) ** 2, 0) / total;
+  const at = [];
+  let share = 0;
+  for (const c of cases) {
+    share += c.weight / total;
+    while (at.length < ANCHOR.knots && share >= (at.length + 1) / (ANCHOR.knots + 1)) at.push(c.odds);
+  }
+  return { at, width: Math.max(Math.sqrt(variance), 0.1) };
+}
+
+function anchorFeatures(value, { at, width }) {
+  const p = clipOdds(value);
+  const odds = Math.log(p / (1 - p));
+  return [1, odds, Math.log(p) + Math.log(1 - p), p - 0.5, ...at.map((k) => Math.max(odds - k, 0) / width)];
+}
+
+// Cholesky solve of a symmetric positive system. Returns the solution and the log determinant.
+function solve(matrix, vector) {
+  const n = vector.length;
+  const low = matrix.map((row) => row.slice());
+  const out = vector.slice();
+  let logDet = 0;
+  for (let i = 0; i < n; i += 1) {
+    for (let j = 0; j <= i; j += 1) {
+      let sum = low[i][j];
+      for (let k = 0; k < j; k += 1) sum -= low[i][k] * low[j][k];
+      low[i][j] = i === j ? Math.sqrt(sum) : sum / low[j][j];
+    }
+    logDet += 2 * Math.log(low[i][i]);
+    for (let k = 0; k < i; k += 1) out[i] -= low[i][k] * out[k];
+    out[i] /= low[i][i];
+  }
+  for (let i = n - 1; i >= 0; i -= 1) {
+    for (let k = i + 1; k < n; k += 1) out[i] -= low[k][i] * out[k];
+    out[i] /= low[i][i];
+  }
+  return { out, logDet };
+}
+
+function anchorFit(rows, yTrue, spread, start) {
+  const d = spread.length;
+  const dot = (row, w) => {
+    let s = row[1]; // the model's own log odds
+    for (let i = 0; i < d; i += 1) s += row[i] * w[i];
+    return s;
+  };
+  const objective = (w) => {
+    let f = 0;
+    for (let i = 0; i < d; i += 1) f += 0.5 * (w[i] / spread[i]) ** 2;
+    rows.forEach((row, n) => {
+      const s = yTrue[n] ? -dot(row, w) : dot(row, w);
+      f += Math.max(s, 0) + Math.log1p(Math.exp(-Math.abs(s)));
+    });
+    return f;
+  };
+  let w = start;
+  let f = objective(w);
+  let logDet = 0;
+  for (let round = 0; round < 50; round += 1) {
+    const gradient = w.map((v, i) => v / spread[i] ** 2);
+    const hessian = spread.map((s, i) => spread.map((_, j) => (i === j ? 1 / s ** 2 : 0)));
+    rows.forEach((row, n) => {
+      const q = sigmoid(dot(row, w));
+      const pull = q - yTrue[n];
+      const weight = q * (1 - q);
+      for (let i = 0; i < d; i += 1) {
+        gradient[i] += pull * row[i];
+        const scaled = weight * row[i];
+        for (let j = 0; j <= i; j += 1) hessian[i][j] += scaled * row[j];
+      }
+    });
+    const step = solve(hessian, gradient);
+    logDet = step.logDet;
+    const slope = gradient.reduce((sum, g, i) => sum + g * step.out[i], 0);
+    if (slope < 1e-6) break;
+    let size = 1;
+    let next;
+    let fNext;
+    do {
+      next = w.map((v, i) => v - size * step.out[i]);
+      fNext = objective(next);
+      size /= 2;
+    } while (size > 5e-7 && fNext > f - 2e-4 * size * slope);
+    w = next;
+    f = fNext;
+  }
+  return { w, evidence: -f - logDet / 2 - spread.reduce((sum, s) => sum + Math.log(s), 0) };
+}
+
+function fitAnchored(probability, yTrue) {
+  const knots = anchorKnots(probability);
+  const rows = probability.map((p) => anchorFeatures(p, knots));
+  const plain = ANCHOR.spread.length;
+  const blank = new Array(plain + ANCHOR.knots).fill(0);
+  const same = rows.reduce((sum, row, n) => sum + Math.log(sigmoid(yTrue[n] ? row[1] : -row[1])), 0);
+  const fits = [{ w: blank, evidence: same + Math.log(ANCHOR.keep) }];
+  for (const bend of ANCHOR.bends) {
+    let w = blank.slice(0, bend ? blank.length : plain);
+    for (const scale of ANCHOR.scales) {
+      const spread = w.map((_, i) => (i < plain ? ANCHOR.spread[i] * scale : bend));
+      const fit = anchorFit(rows, yTrue, spread, w);
+      w = fit.w;
+      fits.push({ w, evidence: fit.evidence + (bend ? Math.log(ANCHOR.bent) : 0) });
+    }
+  }
+  const top = Math.max(...fits.map((fit) => fit.evidence));
+  const total = fits.reduce((sum, fit) => sum + Math.exp(fit.evidence - top), 0);
+  return {
+    knots,
+    fits: fits.map((fit) => ({ w: fit.w, weight: Math.exp(fit.evidence - top) / total })).filter((fit) => fit.weight > 1e-4),
+  };
+}
+
+function applyAnchored(probability, { knots, fits }) {
+  const total = fits.reduce((sum, fit) => sum + fit.weight, 0);
+  return probability.map((p) => {
+    const row = anchorFeatures(p, knots);
+    let out = 0;
+    for (const { w, weight } of fits) {
+      let s = row[1];
+      for (let i = 0; i < w.length; i += 1) s += row[i] * w[i];
+      out += weight * sigmoid(s);
+    }
+    return out / total;
+  });
+}
+
+// Reads "probability, outcome" lines. A first line that is not numbers is a header.
+function parseCases(text) {
+  const p = [];
+  const y = [];
+  text.split(/\r?\n/).forEach((line, index) => {
+    if (!line.trim()) return;
+    const cells = line.split(/[,;\t]/).map((cell) => cell.trim());
+    const [score, label] = cells.map(Number);
+    if (index === 0 && !Number.isFinite(score)) return;
+    if (cells.length !== 2 || !cells[0] || !(score >= 0 && score <= 1) || !["0", "1"].includes(cells[1])) {
+      throw new Error(`Line ${index + 1} should look like 0.73,1`);
+    }
+    p.push(score);
+    y.push(label);
+  });
+  if (p.length < 50) throw new Error("Paste at least 50 cases");
+  if (p.length > 20000) throw new Error("Paste at most 20,000 cases");
+  if (!y.includes(0) || !y.includes(1)) throw new Error("Include cases that happened and cases that did not");
+  return { p, y };
+}
+
+// Five-fold check: every case is scored by a correction that never saw it.
+function checkCases({ p, y }) {
+  const held = new Array(p.length);
+  // Position alone could follow a sorted file, so folds use a fixed scramble.
+  const fold = p.map((_, i) => (Math.imul(i + 1, 2654435761) >>> 0) % 5);
+  for (let f = 0; f < 5; f += 1) {
+    const train = p.map((_, i) => i).filter((i) => fold[i] !== f);
+    const labels = train.map((i) => y[i]);
+    if (!labels.includes(0) || !labels.includes(1)) throw new Error("Too few cases of one kind to check");
+    const model = fitAnchored(train.map((i) => p[i]), labels);
+    const test = p.map((_, i) => i).filter((i) => fold[i] === f);
+    applyAnchored(test.map((i) => p[i]), model).forEach((value, j) => { held[test[j]] = value; });
+  }
+  const lead = p.map((value, i) => (value - y[i]) ** 2 - (held[i] - y[i]) ** 2);
+  const mean = lead.reduce((a, b) => a + b, 0) / lead.length;
+  const spread = Math.sqrt(lead.reduce((a, b) => a + (b - mean) ** 2, 0) / lead.length / lead.length);
+  return { held, before: brierScore(y, p), after: brierScore(y, held), low: mean - 1.96 * spread, high: mean + 1.96 * spread };
 }
 
 function calibrationBins(yTrue, probability, binCount, scheme) {
@@ -230,7 +417,10 @@ function validateData(artifact, modelKeys) {
   }
 }
 
-function computeAnalysis(model, calibrationY, testY) {
+function computeAnalysis(allCases, allLabels, testY, labels = allLabels.length) {
+  // Rows are already in random order, so the first ones are a fair small sample.
+  const model = { ...allCases, calibration_prob: allCases.calibration_prob.slice(0, labels) };
+  const calibrationY = allLabels.slice(0, labels);
   const temperature = fitTemperature(model.calibration_prob, calibrationY);
   const blocks = fitIsotonic(model.calibration_prob, calibrationY);
   return {
@@ -246,6 +436,7 @@ function computeAnalysis(model, calibrationY, testY) {
       raw: model.test_prob,
       temperature: temperatureScale(model.test_prob, temperature),
       isotonic: applyIsotonic(model.test_prob, blocks),
+      anchored: applyAnchored(model.test_prob, fitAnchored(model.calibration_prob, calibrationY)),
     },
     yTrue: testY,
   };
@@ -313,7 +504,7 @@ function renderChart(metricSets) {
   );
   const binCount = metricSets.raw.bins.length;
   const groupWidth = plotSize / binCount;
-  const barWidth = Math.max(1.5, (groupWidth - 4) / SERIES.length);
+  const barWidth = Math.max(1.5, (groupWidth - 3) / SERIES.length);
 
   SERIES.forEach((series, seriesIndex) => {
     const bins = metricSets[series.key].bins;
@@ -414,31 +605,18 @@ function renderMetrics(metricSets) {
   body.textContent = "";
   rows.forEach(([label, key, direction]) => {
     const raw = metricSets.raw[key];
-    const temperature = metricSets.temperature[key];
-    const isotonic = metricSets.isotonic[key];
     const row = document.createElement("tr");
     const heading = document.createElement("th");
     heading.scope = "row";
     heading.textContent = label;
     row.appendChild(heading);
-
-    const values = [
-      formatMetric(raw, key),
-      formatMetric(temperature, key),
-      formatDelta(temperature - raw),
-      formatMetric(isotonic, key),
-      formatDelta(isotonic - raw),
-    ];
-    values.forEach((value, index) => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      if ((index === 2 || index === 4) && direction) {
-        const delta = index === 2 ? temperature - raw : isotonic - raw;
-        if (Math.abs(delta) >= 5e-8) {
-          cell.className = delta * direction > 0 ? "delta-better" : "delta-worse";
-        }
+    appendCells(row, [formatMetric(raw, key)]);
+    SERIES.slice(1).forEach((series) => {
+      const delta = metricSets[series.key][key] - raw;
+      appendCells(row, [formatMetric(metricSets[series.key][key], key), formatDelta(delta)]);
+      if (direction && Math.abs(delta) >= 5e-8) {
+        row.lastElementChild.className = delta * direction > 0 ? "delta-better" : "delta-worse";
       }
-      row.appendChild(cell);
     });
     body.appendChild(row);
   });
@@ -523,6 +701,7 @@ function syncUrl() {
   url.searchParams.set("model", $("model-select").value);
   url.searchParams.set("binning", currentBinning());
   url.searchParams.set("bins", $("bin-count").value);
+  url.searchParams.set("labels", $("label-count").value);
   url.searchParams.set("fp", $("false-positive-cost").value);
   url.searchParams.set("fn", $("false-negative-cost").value);
   history.replaceState(null, "", url);
@@ -534,6 +713,9 @@ function restoreControlsFromUrl() {
 
   const bins = Number(params.get("bins"));
   if (bins >= 5 && bins <= 20) $("bin-count").value = String(Math.round(bins));
+
+  const labels = params.get("labels");
+  if (Array.from($("label-count").options, (option) => option.value).includes(labels)) $("label-count").value = labels;
 
   const binning = params.get("binning");
   if (binning === "width" || binning === "quantile") {
@@ -571,13 +753,14 @@ function render() {
 
 function selectModel() {
   const key = $("model-select").value;
-  cache[key] ??= computeAnalysis(data.models[key], data.calibration.y_true, data.test.y_true);
-  currentAnalysis = cache[key];
+  const labels = Number($("label-count").value) || data.calibration.y_true.length;
+  cache[`${key}/${labels}`] ??= computeAnalysis(data.models[key], data.calibration.y_true, data.test.y_true, labels);
+  currentAnalysis = cache[`${key}/${labels}`];
   $("temperature-value").textContent = `T = ${currentAnalysis.temperature.toFixed(4)}`;
   $("temperature-nll").textContent =
     `${currentAnalysis.calibrationNllRaw.toFixed(4)} to ${currentAnalysis.calibrationNllTemperature.toFixed(4)}`;
   $("isotonic-blocks").textContent = String(currentAnalysis.blocks.length);
-  $("calibration-count").textContent = data.calibration.y_true.length.toLocaleString();
+  $("calibration-count").textContent = labels.toLocaleString("en-US");
   $("fit-strip").hidden = false;
   $("status").textContent = `${currentAnalysis.model.label}, evaluated on ${data.test.y_true.length.toLocaleString()} cases set aside for testing.`;
   render();
@@ -630,7 +813,58 @@ function runSelfTests() {
   return failed === 0;
 }
 
+function runOwnCheck(event) {
+  event.preventDefault();
+  const message = $("own-message");
+  $("own-result").hidden = true;
+  message.classList.remove("error");
+  let cases;
+  try {
+    cases = parseCases($("own-cases").value);
+    const result = checkCases(cases);
+    const model = fitAnchored(cases.p, cases.y);
+    const verdict = result.low > 0 ? "Adjust these odds." : result.high < 0 ? "Leave these odds alone." : "No clear gain. Leave these odds alone for now.";
+    message.textContent = verdict;
+    const change = 1000 * (result.after - result.before);
+    $("own-before").textContent = (1000 * result.before).toFixed(1);
+    $("own-after").textContent = (1000 * result.after).toFixed(1);
+    $("own-range").textContent = `Change ${change > 0 ? "+" : ""}${change.toFixed(1)} points, 95% range ${(-1000 * result.high).toFixed(1)} to ${(-1000 * result.low).toFixed(1)}. ${cases.p.length.toLocaleString("en-US")} cases, each scored by a correction that never saw it.`;
+    const steps = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95];
+    const moved = applyAnchored(steps, model);
+    const body = document.querySelector("#own-map tbody");
+    body.textContent = "";
+    steps.forEach((value, i) => {
+      const row = document.createElement("tr");
+      appendCells(row, [`${Math.round(100 * value)}%`, `${(100 * moved[i]).toFixed(1)}%`]);
+      body.appendChild(row);
+    });
+    const adjusted = applyAnchored(cases.p, model);
+    const lines = ["original,adjusted,outcome", ...cases.p.map((value, i) => `${value},${adjusted[i].toFixed(6)},${cases.y[i]}`)];
+    URL.revokeObjectURL($("own-download").href);
+    $("own-download").href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
+    $("own-result").hidden = false;
+  } catch (error) {
+    message.textContent = `${error.message}.`;
+    message.classList.add("error");
+  }
+}
+
+function initOwnCheck() {
+  $("own-form").addEventListener("submit", runOwnCheck);
+  $("own-file").addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    if (file) $("own-cases").value = await file.text();
+  });
+  $("own-example").addEventListener("click", () => {
+    if (!data) return;
+    const p = data.models.naive_bayes.calibration_prob;
+    $("own-cases").value = ["probability,outcome", ...p.slice(0, 300).map((v, i) => `${v},${data.calibration.y_true[i]}`)].join("\n");
+    $("own-form").requestSubmit();
+  });
+}
+
 async function init() {
+  initOwnCheck();
   try {
     const response = await fetch("data/adult.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -645,6 +879,7 @@ async function init() {
   }
 
   $("model-select").addEventListener("change", selectModel);
+  $("label-count").addEventListener("change", selectModel);
   $("bin-count").addEventListener("input", render);
   document.querySelectorAll('input[name="binning"]').forEach((input) => input.addEventListener("change", render));
   $("false-positive-cost").addEventListener("input", renderDecision);
@@ -659,6 +894,10 @@ if (!hasDOM && typeof module !== "undefined" && require.main === module) {
 }
 if (typeof module !== "undefined") {
   module.exports = {
+    applyAnchored,
+    checkCases,
+    fitAnchored,
+    parseCases,
     applyIsotonic,
     aucByRank,
     binaryNll,

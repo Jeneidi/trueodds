@@ -64,9 +64,9 @@ summary { min-height: 44px; padding-block: 0.6rem; font-weight: 700; cursor: poi
 .own-strip { grid-template-columns: 1fr 1fr; justify-content: stretch; }
 #own-map { width: 100%; margin-block: 1.5rem; }
 .stats + .table-scroll { margin-top: clamp(2rem, 4vw, 3.25rem); }
-.result-table { width: 100%; }
-.result-table :is(th, td) { white-space: normal; vertical-align: bottom; }
-.result-table :is(th, td):not(:first-child) { padding-left: 0.75rem; }
+.data-table.result-table { width: 100%; }
+.data-table.result-table :is(th, td) { white-space: normal; vertical-align: bottom; }
+.data-table.result-table :is(th, td):not(:first-child) { padding-left: 0.75rem; }
 .result-table tbody tr:first-child { font-weight: 800; }
 
 /* Method, data, limits */

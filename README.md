@@ -188,6 +188,7 @@ The first column indexes the test arrays from zero.
 - The benchmark is tabular data plus four vision datasets, with 2 to 26 classes and at least 1,000 calibration cases to draw from.
 - Brier points are summed over classes. For two classes that is twice the usual Brier score, which the site shows.
 - The labels used to adjust must look like the cases you will score. The drift test shows how much old labels can miss.
+- The correction may bend in ways that change the ranking of cases. It is not forced to keep it.
 - It corrects average odds. It does not check calibration inside subgroups of people.
 - UCI Adult is a historical benchmark with known social limits. Nothing here is a system for decisions about people's income.
 

@@ -214,7 +214,7 @@ function fitAnchored(probability, yTrue) {
   const knots = anchorKnots(probability);
   const rows = probability.map((p) => anchorFeatures(p, knots));
   const plain = ANCHOR.spread.length;
-  const blank = new Array(plain + ANCHOR.knots).fill(0);
+  const blank = Array.from({ length: plain + ANCHOR.knots }, () => 0);
   const same = rows.reduce((sum, row, n) => sum + Math.log(sigmoid(yTrue[n] ? row[1] : -row[1])), 0);
   const fits = [{ w: blank, evidence: same + Math.log(ANCHOR.keep) }];
   for (const bend of ANCHOR.bends) {
@@ -271,7 +271,7 @@ function parseCases(text) {
 
 // Five-fold check: every case is scored by a correction that never saw it.
 function checkCases({ p, y }) {
-  const held = new Array(p.length);
+  const held = p.slice();
   // Position alone could follow a sorted file, so folds use a fixed scramble.
   const fold = p.map((_, i) => (Math.imul(i + 1, 2654435761) >>> 0) % 5);
   for (let f = 0; f < 5; f += 1) {
